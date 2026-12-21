@@ -1,0 +1,12 @@
+[package]
+name = "cosmic-sql"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "苍穹只读 SQL 工具：词法只读守卫、SQL API 客户端、结果模型"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+cosmic-common = { path = "../cosmic-common" }

@@ -1,0 +1,17 @@
+[package]
+name = "cosmic-common"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "苍穹开发辅助工具公共能力：配置、错误、路径、HTTP、鉴权、日志"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+reqwest.workspace = true
+chrono.workspace = true
+sha2.workspace = true

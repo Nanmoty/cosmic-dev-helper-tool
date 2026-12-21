@@ -1,0 +1,23 @@
+[package]
+name = "cosmic-lib"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "苍穹 Lib 工具：JAR 扫描、SQLite 索引、源码获取、CFR 反编译"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+rusqlite.workspace = true
+rayon.workspace = true
+walkdir.workspace = true
+sha2.workspace = true
+zip.workspace = true
+tempfile.workspace = true
+chrono.workspace = true
+cosmic-common = { path = "../cosmic-common" }
+
+[dev-dependencies]
+tempfile.workspace = true
+zip.workspace = true

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cmhk_uat",
+    "name": "招商局UAT",
+    "domain": "https://cosmic-hk-uat-intra.uat.cmhk.com/ierp",
+    "sql_api_url": "/kapi/v2/8b4t/8b4t_devportal_ext/AI-Tool",
+    "user": "<登录用户>",
+    "appId": "Develop_Tool",
+    "appSecret": "<应用密钥>",
+    "tenantid": "cmhk-ierp",
+    "accountId": "<accountId>",
+    "lib_dir": "D:/Kingdee/Project/Merchants/8.0.9/mservice-cosmic/lib"
+  },
+  {
+    "id": "local_barcode",
+    "name": "本地条码环境",
+    "domain": "http://127.0.0.1:8081/ierp",
+    "sql_api_url": "/kapi/v2/word/devportal/mcp_api",
+    "user": "",
+    "appId": "",
+    "appSecret": null,
+    "tenantid": "ierp",
+    "accountId": "<accountId>",
+    "lib_dir": "D:/Kingdee/LocalEnvironment/BarCode/mservice-cosmic/lib"
+  }
+]

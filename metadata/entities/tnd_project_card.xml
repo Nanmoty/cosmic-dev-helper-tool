@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EntityMetadata>
+  <DevType>0</DevType>
+  <Isv>kingdee</Isv>
+  <Id>0Q0Y=T9+N9+T</Id>
+  <ModelType>WidgetFormModel</ModelType>
+  <ParentId>1UZ+Z=UKB3BG</ParentId>
+  <MasterId></MasterId>
+  <BizappId>0DUMFA=HL9S1</BizappId>
+  <IsvSign>VzDAs+HgsOw0SCO7OIanN8ZS/8rO4adVvDAa8MxUdAUjN1bDgBGzvylmqo7XuYGs/kjkrcuMlKGVAJOp7EdhHOO/PuqgKQSxRM6yJbLuoJ4MbjtqvnuO0Q7RtUfTV8V1oYNi1TLDxV6JaT4pZbiM8MjZZ7dL9vc/FDGmREMF5lM=</IsvSign>
+  <Name>寻源项目卡片</Name>
+  <InheritPath>/910EZ6ZX680,1UZ+Z=UKB3BG</InheritPath>
+  <Items>
+    <MainEntity>
+      <PermissionDimension>
+        <PermissionDimension>
+          <DataAssistDimension></DataAssistDimension>
+          <DataDimensionField></DataDimensionField>
+          <PublishApps>[]</PublishApps>
+          <Name>维度控制</Name>
+          <DataAssistDimensionField></DataAssistDimensionField>
+          <Id>2C9Yy53E</Id>
+          <DataDimension></DataDimension>
+          <DimensionControl>DIM_NULL</DimensionControl>
+          <Key>permissiondimension</Key>
+        </PermissionDimension>
+      </PermissionDimension>
+      <PkId>/910EZ7550=A</PkId>
+      <dbRoute>scm</dbRoute>
+      <PermissionControl>
+        <PermissionControl>
+          <Name>控制功能权限</Name>
+          <Id>PfBmJcRG</Id>
+          <ControlFunction>true</ControlFunction>
+          <Key>permissioncontrol</Key>
+        </PermissionControl>
+      </PermissionControl>
+      <PermissionItems>
+        <PermissionItem>
+          <ItemId>47150e89000000ac</ItemId>
+          <Index>0</Index>
+        </PermissionItem>
+      </PermissionItems>
+      <Id>0Q0Y=T9+N9+T</Id>
+      <Key>tnd_project_card</Key>
+      <Name>寻源项目卡片</Name>
+    </MainEntity>
+  </Items>
+</EntityMetadata>

@@ -1,0 +1,14 @@
+[package]
+name = "cosmic-metadata"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "苍穹元数据工具：在线元数据获取与统一 JSON 结构转换"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+roxmltree.workspace = true
+chrono.workspace = true
+cosmic-common = { path = "../cosmic-common" }

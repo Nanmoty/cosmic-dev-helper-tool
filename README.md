@@ -1,2 +1,99 @@
 # cosmic-dev-helper-tool
-金蝶云苍穹开发帮助工具
+
+金蝶云苍穹开发辅助工具：环境验证、元数据获取、只读 SQL 查询与 Lib 源码检索。
+
+> **平台限制：仅支持 Windows 10/11 x64。** 工具使用 Windows 路径与进程语义，
+> 不提供 Linux/macOS 支持。
+
+完整使用说明见 [docs/使用文档.md](docs/使用文档.md)。
+
+## 构建
+
+需要 Rust 1.100.0（edition 2024）与 C 工具链（`rusqlite` bundled 需要编译 SQLite）。
+Windows 上可用 Visual Studio Build Tools（MSVC），也可使用便携 MinGW-w64：解压后仅把
+其 `bin` 目录加入当前 shell 的 `PATH` 再构建，无需安装或修改系统环境变量。
+
+```powershell
+$env:PATH = "C:\path\to\mingw64\bin;$env:PATH"
+cargo build --release
+```
+
+产物：`target/release/cosmic.exe`。也可用 `cargo run -- <args>` 调试。
+
+## 配置
+
+运行时读取工具目录（`COSMIC_HOME` → 可执行文件向上查找 `config/config.json`）
+下的三份配置：
+
+| 文件 | 用途 |
+|---|---|
+| `config/config.json` | 全局：user/appId/appSecret、默认环境、线程数、超时、javaPath；可选 `cfrJar` 覆盖内置 CFR |
+| `config/environments.json` | 环境列表：id/name/domain/sql_api_url/tenantid/accountId/lib_dir |
+| `config/workspaces-registry.json` | 环境 id ↔ 本地项目工作区路径 |
+
+仓库只提交 `config/*.example.json`；实际配置被 `.gitignore` 忽略，请复制示例后填写。
+`appSecret` 允许以明文存放在本地配置中，但**不会**出现在日志与 stdout（`env show` 例外，
+它用于回显配置）。
+
+```powershell
+copy config\config.example.json config\config.json
+copy config\environments.example.json config\environments.json
+copy config\workspaces-registry.example.json config\workspaces-registry.json
+cosmic env test --id cmhk_uat
+```
+
+环境选择优先级：`--env` → `COSMIC_ENV` → 工作区（`--workspace`/`COSMIC_WORKSPACE`）
+注册表反查 → `defaultEnv` → 唯一环境；多个候选且未显式指定时报错，不静默选择。
+
+## 命令
+
+```text
+cosmic env init|add|list|show|test
+cosmic workspace list|show|add
+cosmic metadata form|entity|local
+cosmic sql query|preset
+cosmic lib init|sync|find|source
+```
+
+- `metadata` 提供三个命令：`form`/`entity`（远程，必须显式传入 `--env` 或
+  `--workspace`）与 `local`（仅 `--file`，不依赖环境）。默认输出统一 JSON 文档；
+  `--format xml` 输出原始 XML，未指定 `--output` 时直接写 stdout。
+- `metadata form` 从表单元数据根节点的 `EntityId` 解析实体元数据标识，再获取实体，
+  合并输出为一份统一文档；不使用扩展标识或布局标识代替实体标识。
+- `metadata` 标识检索走 `sql preset --type getMetaInfoByNumberOrNameLike` 返回候选，
+  多个候选须显式选择，不默认取第一条。
+- `sql` 仅允许单条 SELECT/WITH；守卫拒绝 DML/DDL、多语句、参数占位符。
+- `lib` 需要环境配置 `lib_dir`；`lib source` 顺序：项目源码 → 缓存 → sources.jar → 内置 CFR（反编译需要本机 Java；可用 `cfrJar` 指向外部 CFR）。
+- `env remove/default`、`workspace remove/scan`、`lib methods/fields/hierarchy/references/
+  annotations/dependencies` 为设计文档保留的规划能力，当前返回
+  `COMMAND_NOT_IMPLEMENTED`（exit 2）。
+
+## 输出协议
+
+- stdout：成功/失败均为单个 JSON 信封 `{success,data,error,execution}`。
+  失败时 `data` 为 `{}`，`error` 为 `{code,message,details,hint}`；
+  例外：`metadata ... --format xml` 在**未指定** `--output` 时直接输出原始 XML 字节。
+- `--output <path>`：JSON 结果把同一信封写入文件；XML 结果把内容写入文件，
+  stdout 返回 `{output, bytes, format}` 摘要。
+- stderr：NDJSON 进度/告警/调试（`--verbose`），`--quiet`/`--no-progress` 可抑制。
+- 退出码：0 成功；1 内部错误；2 参数/命令未实现；3 配置缺失/环境/鉴权配置；
+  4 网络/HTTP/API；5 响应/文件/数据库解析；6 资源不存在；7 SQL 守卫拒绝；
+  8 部分成功；9 反编译超时；130 取消。
+
+## 日志与安全
+
+- 日志文件：`<tool_dir>/logs/cosmic.log`（默认只写 warn/error，`--verbose` 提升到 debug）。
+- token、Cookie、appSecret、SQL 结果行与源码不会写入日志。
+- SQL 文本仅在 `--verbose` 调试日志中出现，且截断到 2KB。
+- 不提供跳过 TLS 校验的选项；HTTP 仅用于本地回环地址（其余会告警）。
+
+## 测试
+
+```powershell
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
+
+真实环境冒烟测试不在默认测试内，需自行准备 `cmhk_uat` 配置后运行
+`cosmic env test --id cmhk_uat`。

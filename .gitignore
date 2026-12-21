@@ -1,0 +1,50 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+*.profraw
+*.profdata
+
+# Local binaries (the packaged skill binary is tracked explicitly)
+*.exe
+!.qoder/skills/cosmic-dev-helper/scripts/cosmic/cosmic.exe
+
+# Runtime data, release output, and local-only assets
+/db/
+/logs/
+/dist/
+/tools/
+/docs/references/
+/docs/samples/datamodel/
+/.qoder/skills/cosmic-dev-helper/scripts/cosmic/db/
+/.qoder/skills/cosmic-dev-helper/scripts/cosmic/logs/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Local configuration and secrets; only *.example.json files are tracked
+/config/*.json
+!/config/*.example.json
+/.qoder/skills/cosmic-dev-helper/scripts/cosmic/config/*.json
+!/.qoder/skills/cosmic-dev-helper/scripts/cosmic/config/*.example.json
+/config/.write.lock
+/config/.*.tmp.*
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary and archive files
+*.bak
+*.tmp
+*.swp
+*~
+/*.zip

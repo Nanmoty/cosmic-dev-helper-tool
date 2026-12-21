@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<DeployMetadata>
+  <Multilanguage>false</Multilanguage>
+  <MasterId>0KWFDCFNUU6Q</MasterId>
+  <BizappId>2P5PS4V2O0LW</BizappId>
+  <Id>64KR43K5T4NT</Id>
+  <DesignMetas>
+    <DesignFormMeta>
+      <DevType>2</DevType>
+      <ModifyDate>1794983282000</ModifyDate>
+      <DataXml>
+        <FormMetadata>
+          <DevType>2</DevType>
+          <Isv>8b4t</Isv>
+          <Id>64KR43K5T4NT</Id>
+          <Key>8b4t_bei_crosstrantyp_ext</Key>
+          <EntityId>64KR43K5T4NT</EntityId>
+          <ParentId>0KWFDCFNUU6Q</ParentId>
+          <MasterId>0KWFDCFNUU6Q</MasterId>
+          <BizappId>2P5PS4V2O0LW</BizappId>
+          <InheritPath>1942c188000065ac,/L4WUHKG4+61,0KWFDCFNUU6Q</InheritPath>
+          <Items>
+            <BasedataFormAp action="edit" oid="1942c188000064ac">
+              <MobListMeta>
+                <FormMetadata>
+                  <Items>
+                    <MobileListFormAp action="edit" oid="b252b844000004ac">
+                      <JsPlugins>
+                        <Plugin>
+                          <FPK>JiW8g0jO</FPK>
+                          <ClassName>64KR43K5T4NT_moblist_JiW8g0jO</ClassName>
+                          <SourceNumber>8b4t_bei_crosstrantyp_ext_moblist</SourceNumber>
+                          <Enabled>true</Enabled>
+                          <SourceName>跨境交易类型</SourceName>
+                        </Plugin>
+                      </JsPlugins>
+                    </MobileListFormAp>
+                    <BillListAp action="edit" oid="_BillList_">
+                      <EntityId>64KR43K5T4NT</EntityId>
+                    </BillListAp>
+                  </Items>
+                </FormMetadata>
+              </MobListMeta>
+              <Id>64KR43K5T4NT</Id>
+              <JsPlugins>
+                <Plugin>
+                  <FPK>49vRxwdD</FPK>
+                  <ClassName>64KR43K5T4NT_49vRxwdD</ClassName>
+                  <SourceNumber>8b4t_bei_crosstrantyp_ext</SourceNumber>
+                  <Enabled>true</Enabled>
+                  <SourceName>跨境交易类型</SourceName>
+                  <RowKey>2</RowKey>
+                </Plugin>
+              </JsPlugins>
+              <Key>8b4t_bei_crosstrantyp_ext</Key>
+              <MobMeta>
+                <FormMetadata>
+                  <Items>
+                    <MobileBillFormAp action="edit" oid="cc7e360600000aac">
+                      <JsPlugins>
+                        <Plugin>
+                          <FPK>72g2GtX2</FPK>
+                          <ClassName>64KR43K5T4NT_mob_72g2GtX2</ClassName>
+                          <SourceNumber>8b4t_bei_crosstrantyp_ext_mob</SourceNumber>
+                          <Enabled>true</Enabled>
+                          <SourceName>跨境交易类型</SourceName>
+                          <RowKey>2</RowKey>
+                        </Plugin>
+                      </JsPlugins>
+                    </MobileBillFormAp>
+                  </Items>
+                </FormMetadata>
+              </MobMeta>
+              <ListMeta>
+                <FormMetadata>
+                  <DevType>2</DevType>
+                  <Isv>8b4t</Isv>
+                  <EnableGlobalExtLimits>true</EnableGlobalExtLimits>
+                  <Items>
+                    <FormAp action="edit" oid="b5994054000024ac">
+                      <JsPlugins>
+                        <Plugin>
+                          <FPK>E5gGJtqA</FPK>
+                          <ClassName>64KR43K5T4NT_list_E5gGJtqA</ClassName>
+                          <SourceNumber>8b4t_bei_crosstrantyp_ext_list</SourceNumber>
+                          <Enabled>true</Enabled>
+                          <SourceName>跨境交易类型</SourceName>
+                        </Plugin>
+                      </JsPlugins>
+                    </FormAp>
+                    <FilterGridViewAp action="edit" oid="filtergridview">
+                      <NewFilter>true</NewFilter>
+                    </FilterGridViewAp>
+                    <BarItemAp action="edit" oid="v71lQcKgcH">
+                      <Visible action="reset"/>
+                    </BarItemAp>
+                    <FilterContainerAp action="edit" oid="_FilterContainer_">
+                      <EntityId>64KR43K5T4NT</EntityId>
+                    </FilterContainerAp>
+                    <BillListAp action="edit" oid="_BillList_">
+                      <EntityId>64KR43K5T4NT</EntityId>
+                    </BillListAp>
+                    <ListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>6759M7ABYRN9</Id>
+                      <Key>listcolumnap13</Key>
+                      <Order>NotOrder</Order>
+                      <Index>12</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>tradescene_ext</ListFieldId>
+                      <Name>交易场景说明</Name>
+                    </ListColumnAp>
+                    <DateListColumnAp action="edit" oid="0LE9UGV8NYQD">
+                      <Index>13</Index>
+                    </DateListColumnAp>
+                    <DateListColumnAp action="edit" oid="0LE9W/==TG18">
+                      <Index>14</Index>
+                    </DateListColumnAp>
+                    <ListColumnAp action="edit" oid="0LE9VEWM+VV9">
+                      <Index>15</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="0LE9VGKF9ZQ4">
+                      <Index>16</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="0LE9VLECAHOD">
+                      <Index>17</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="0LE9VMR51XFU">
+                      <Index>18</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="0LE9X2NGCH71">
+                      <Index>19</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="0LE9X41LNUXZ">
+                      <Index>20</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="0LE9X57LLNOC">
+                      <Index>21</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="0LE9X6L+/3QI">
+                      <Index>22</Index>
+                    </ListColumnAp>
+                    <DateListColumnAp action="edit" oid="0LE9XHRPFZV6">
+                      <Index>23</Index>
+                    </DateListColumnAp>
+                    <DateListColumnAp action="edit" oid="0LE9XK1I96EC">
+                      <Index>24</Index>
+                    </DateListColumnAp>
+                    <CheckBoxListColumnAp action="edit" oid="0LE9YUFVYH5P">
+                      <Index>25</Index>
+                    </CheckBoxListColumnAp>
+                  </Items>
+                </FormMetadata>
+              </ListMeta>
+            </BasedataFormAp>
+            <EntryFieldAp>
+              <Lock/>
+              <Id>RzW0sm9vokJ2dcLrTK</Id>
+              <FieldId>RzW0sm9vokJ2dcLrTK</FieldId>
+              <Index>15</Index>
+              <Key>isnotnullflow_ext</Key>
+              <ParentId>3He31Rct78</ParentId>
+              <Name>流程是否校验必填</Name>
+            </EntryFieldAp>
+            <FieldAp>
+              <Lock/>
+              <Id>82ts9Pa6CmXdMt9FN5</Id>
+              <FieldId>82ts9Pa6CmXdMt9FN5</FieldId>
+              <Index>14</Index>
+              <Name>交易场景说明</Name>
+              <Key>tradescene_ext</Key>
+              <CtlTips>
+                <Tips>
+                  <Title/>
+                  <Type>text</Type>
+                  <Content>对交易场景的简短说明，用于付款处理单等单据对跨境交易类型的业务说明</Content>
+                  <TriggerType>hover</TriggerType>
+                </Tips>
+              </CtlTips>
+              <ParentId>I8M9X0FOPr</ParentId>
+            </FieldAp>
+            <FieldAp action="edit" oid="O75mQrM58q">
+              <Index>15</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="0D4Bkt1VNp">
+              <Index>16</Index>
+            </FieldAp>
+          </Items>
+        </FormMetadata>
+      </DataXml>
+      <ModifierId>1591957624881004544</ModifierId>
+      <EntityId>64KR43K5T4NT</EntityId>
+      <ModelType>BaseFormModel</ModelType>
+      <Isv>8b4t</Isv>
+      <Version>1794983281862</Version>
+      <ParentId>0KWFDCFNUU6Q</ParentId>
+      <MasterId>0KWFDCFNUU6Q</MasterId>
+      <Number>8b4t_bei_crosstrantyp_ext</Number>
+      <BizappId>2P5PS4V2O0LW</BizappId>
+      <IsvSign>Y2N5quuUezC2fWLbmL1D2x1DI0QnZiikqf49DZBkTeu+6duxXCknyvHKmTV3uAAD8bnVhnEu/GF3aLbK1RG89uVsn2N7WOnsOkFvnqz5Q/d37Iy99+qDNHgPzrvK5whmUTqOR0bBir4j+5iaTYM5UhTYZqBxzsHfw4wXJCvhKyk=</IsvSign>
+      <Id>64KR43K5T4NT</Id>
+      <InheritPath>1942c188000065ac,/L4WUHKG4+61,0KWFDCFNUU6Q</InheritPath>
+    </DesignFormMeta>
+    <DesignEntityMeta>
+      <DevType>2</DevType>
+      <ModifyDate>1794983287000</ModifyDate>
+      <DataXml>
+        <EntityMetadata>
+          <DevType>2</DevType>
+          <Isv>8b4t</Isv>
+          <Id>64KR43K5T4NT</Id>
+          <ParentId>0KWFDCFNUU6Q</ParentId>
+          <MasterId>0KWFDCFNUU6Q</MasterId>
+          <BizappId>2P5PS4V2O0LW</BizappId>
+          <InheritPath>1942c188000065ac,/L4WUHKG4+61,0KWFDCFNUU6Q</InheritPath>
+          <Items>
+            <BaseEntity action="edit" oid="1942c188000066ac">
+              <Id>64KR43K5T4NT</Id>
+              <Operations>
+                <Operation action="edit" oid="b599405400001aac">
+                  <Validations>
+                    <GrpfieldsuniqueValidation action="edit" oid="0M4LG3WP6D5G">
+                      <Enabled action="reset"/>
+                    </GrpfieldsuniqueValidation>
+                  </Validations>
+                </Operation>
+              </Operations>
+              <Key>8b4t_bei_crosstrantyp_ext</Key>
+            </BaseEntity>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>82ts9Pa6CmXdMt9FN5</Id>
+              <Name>交易场景说明</Name>
+              <FieldName>fk_tradescene</FieldName>
+              <Key>tradescene_ext</Key>
+            </TextField>
+            <CheckBoxField>
+              <FieldName>fk_isnotnullflow</FieldName>
+              <ShowStyle>2</ShowStyle>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>RzW0sm9vokJ2dcLrTK</Id>
+              <Key>isnotnullflow_ext</Key>
+              <ParentId>3He31Rct78</ParentId>
+              <Name>流程是否校验必填</Name>
+            </CheckBoxField>
+          </Items>
+        </EntityMetadata>
+      </DataXml>
+      <ModelType>BaseFormModel</ModelType>
+      <Isv>8b4t</Isv>
+      <Version>1794983287109</Version>
+      <ParentId>0KWFDCFNUU6Q</ParentId>
+      <MasterId>0KWFDCFNUU6Q</MasterId>
+      <Number>8b4t_bei_crosstrantyp_ext</Number>
+      <BizappId>2P5PS4V2O0LW</BizappId>
+      <Id>64KR43K5T4NT</Id>
+      <InheritPath>1942c188000065ac,/L4WUHKG4+61,0KWFDCFNUU6Q</InheritPath>
+    </DesignEntityMeta>
+  </DesignMetas>
+  <Version>1794983281862</Version>
+  <BOSVersion>1.0</BOSVersion>
+  <BizunitId>/MCWCPA9/463</BizunitId>
+</DeployMetadata>

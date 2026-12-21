@@ -1,0 +1,2920 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<DeployMetadata>
+  <Multilanguage>false</Multilanguage>
+  <MasterId>10V385/GZYBB</MasterId>
+  <BizappId>2P5PS4V2O0LW</BizappId>
+  <Id>2QV6G2WMD822</Id>
+  <DesignMetas>
+    <DesignFormMeta>
+      <DevType>2</DevType>
+      <ModifyDate>1795579325000</ModifyDate>
+      <DataXml>
+        <FormMetadata>
+          <DevType>2</DevType>
+          <Isv>8b4t</Isv>
+          <Id>2QV6G2WMD822</Id>
+          <Key>8b4t_bei_intelrec_ext</Key>
+          <EntityId>2QV6G2WMD822</EntityId>
+          <ParentId>10V385/GZYBB</ParentId>
+          <MasterId>10V385/GZYBB</MasterId>
+          <BizappId>2P5PS4V2O0LW</BizappId>
+          <InheritPath>00305e8b000006ac,ab7efc31000010ac,/J=4URV8VJ4RNONLANG,/LDWX+FYE=WKNONLANG,/NUIQU6BEI5XNONLANG,/O5ZTS+Y+NLE,0732DJ+FIQ/W,10V385/GZYBB</InheritPath>
+          <Items>
+            <BillFormAp action="edit" oid="00305e8b000005ac">
+              <MobListMeta>
+                <FormMetadata>
+                  <Items>
+                    <MobileListFormAp action="edit" oid="b1fbc6f8000008ac">
+                      <JsPlugins>
+                        <Plugin>
+                          <FPK>1qs5kS5o</FPK>
+                          <ClassName>2QV6G2WMD822_moblist_1qs5kS5o</ClassName>
+                          <SourceNumber>8b4t_bei_intelrec_ext_moblist</SourceNumber>
+                          <Enabled>true</Enabled>
+                          <SourceName>收款入账中心</SourceName>
+                          <RowKey>2</RowKey>
+                        </Plugin>
+                      </JsPlugins>
+                    </MobileListFormAp>
+                    <BillListAp action="edit" oid="_BillList_">
+                      <EntityId>2QV6G2WMD822</EntityId>
+                    </BillListAp>
+                  </Items>
+                </FormMetadata>
+              </MobListMeta>
+              <Id>2QV6G2WMD822</Id>
+              <JsPlugins>
+                <Plugin>
+                  <FPK>odzLW4eV</FPK>
+                  <ClassName>2QV6G2WMD822_odzLW4eV</ClassName>
+                  <SourceNumber>8b4t_bei_intelrec_ext</SourceNumber>
+                  <Enabled>true</Enabled>
+                  <SourceName>收款入账中心</SourceName>
+                  <RowKey>5</RowKey>
+                </Plugin>
+              </JsPlugins>
+              <Key>8b4t_bei_intelrec_ext</Key>
+              <MobMeta>
+                <FormMetadata>
+                  <Id>2QV6G2WMD822</Id>
+                  <Key>8b4t_bei_intelrec_ext_mob</Key>
+                  <EntityId>2QV6G2WMD822</EntityId>
+                  <Name>收款入账中心</Name>
+                  <Items>
+                    <MobileBillFormAp action="edit" oid="c11cd0e8000008ac">
+                      <Id>2QV6G2WMD822</Id>
+                      <Name>收款入账中心</Name>
+                      <JsPlugins>
+                        <Plugin>
+                          <FPK>v2CodzkS</FPK>
+                          <ClassName>2QV6G2WMD822_mob_v2CodzkS</ClassName>
+                          <SourceNumber>8b4t_bei_intelrec_ext_mob</SourceNumber>
+                          <Enabled>true</Enabled>
+                          <SourceName>收款入账中心</SourceName>
+                          <RowKey>5</RowKey>
+                        </Plugin>
+                      </JsPlugins>
+                      <Key>8b4t_bei_intelrec_ext_mob</Key>
+                    </MobileBillFormAp>
+                    <FieldAp action="edit" oid="l0yky0Xm63">
+                      <ParentId>2QV6G2WMD822</ParentId>
+                    </FieldAp>
+                    <MToolbarAp action="edit" oid="PbiHIUwCY6">
+                      <ParentId>2QV6G2WMD822</ParentId>
+                    </MToolbarAp>
+                  </Items>
+                </FormMetadata>
+              </MobMeta>
+              <ListMeta>
+                <FormMetadata>
+                  <Items>
+                    <FormAp action="edit" oid="b5994054000008ac">
+                      <Plugins>
+                        <Plugin action="edit" oid="cmhk.tmc.bei.formplugin.BeiTransDetailListExtPlugin">
+                          <RowKey>8</RowKey>
+                        </Plugin>
+                        <Plugin action="edit" oid="cmhk.tmc.fcs.formplugin.RiskTradeSkipListClearFiltrPlugin">
+                          <RowKey>10</RowKey>
+                        </Plugin>
+                        <Plugin action="edit" oid="cmhk.tmc.fcs.formplugin.ImageOperateListExtPlugin">
+                          <RowKey>14</RowKey>
+                        </Plugin>
+                        <Plugin action="edit" oid="cmhk.tmc.fbd.formplugin.ClearCommonFilterListPlugin">
+                          <RowKey>12</RowKey>
+                        </Plugin>
+                        <Plugin action="edit" oid="cmhk.tmc.bei.formplugin.TransdeTailListPlugin">
+                          <RowKey>11</RowKey>
+                        </Plugin>
+                        <Plugin action="edit" oid="cmhk.tmc.bei.formplugin.TransdeTaiHDlListPlugin">
+                          <RowKey>13</RowKey>
+                        </Plugin>
+                        <Plugin action="edit" oid="kd.tmc.bei.formplugin.detail.TransDetailRenoteList">
+                          <RowKey>9</RowKey>
+                        </Plugin>
+                        <Plugin action="edit" oid="kd.tmc.bei.formplugin.workbench.WorkbenchCardBaseListPlugin">
+                          <RowKey>6</RowKey>
+                        </Plugin>
+                        <Plugin action="edit" oid="kd.tmc.bei.formplugin.workbench.RecWorkbenchList">
+                          <RowKey>7</RowKey>
+                        </Plugin>
+                        <Plugin action="edit" oid="kd.tmc.bei.formplugin.workbench.RecWorkCardDealList">
+                          <RowKey>15</RowKey>
+                        </Plugin>
+                        <Plugin action="edit" oid="kd.tmc.bei.formplugin.workbench.ClaimRecWorkbenchList">
+                          <RowKey>16</RowKey>
+                        </Plugin>
+                        <Plugin>
+                          <FPK/>
+                          <ClassName>kd.cmhk.zh.listplugin.RecWorkCardDealListExt</ClassName>
+                          <Enabled>true</Enabled>
+                          <BizAppId/>
+                          <Description>全部页签添加</Description>
+                          <RowKey>17</RowKey>
+                        </Plugin>
+                        <Plugin>
+                          <FPK/>
+                          <ClassName>kd.cmhk.zh.formplugin.ComprehensivecollectionPlugin</ClassName>
+                          <Enabled>true</Enabled>
+                          <BizAppId/>
+                          <Description>星瀚出纳-收款入账中心改造-当前处理人</Description>
+                          <RowKey>18</RowKey>
+                        </Plugin>
+                        <Plugin>
+                          <FPK/>
+                          <ClassName>kd.cmhk.zh.formplugin.ComprehensivevoucherPlugin</ClassName>
+                          <Enabled>true</Enabled>
+                          <BizAppId/>
+                          <Description>星瀚凭证号,核算凭证号反写</Description>
+                          <RowKey>19</RowKey>
+                        </Plugin>
+                        <Plugin>
+                          <FPK/>
+                          <ClassName>kd.cmhk.zh.listplugin.BeiIntelrecListPlugin</ClassName>
+                          <BizAppId/>
+                          <Description>疑似退款插件</Description>
+                          <RowKey>20</RowKey>
+                        </Plugin>
+                        <Plugin>
+                          <FPK/>
+                          <ClassName>kd.cmhk.wyfuse.listformplugin.IntelBMSListPlugin</ClassName>
+                          <Enabled>true</Enabled>
+                          <BizAppId/>
+                          <Description>手工匹配,自动匹配校验BMS</Description>
+                          <RowKey>21</RowKey>
+                        </Plugin>
+                        <Plugin>
+                          <FPK/>
+                          <ClassName>kd.cmhk.wyfuse.listformplugin.IntelListPlugin</ClassName>
+                          <Enabled>true</Enabled>
+                          <BizAppId/>
+                          <Description>外运插件</Description>
+                          <RowKey>22</RowKey>
+                        </Plugin>
+                        <Plugin>
+                          <FPK/>
+                          <ClassName>kd.cmhk.zh.listplugin.UpdatetypeClickCheck</ClassName>
+                          <Enabled>true</Enabled>
+                          <BizAppId/>
+                          <Description>收款变更前置校验</Description>
+                          <RowKey>23</RowKey>
+                        </Plugin>
+                        <Plugin>
+                          <FPK/>
+                          <ClassName>kd.cmhk.wyfuse.listformplugin.DoHandClickListPlugin</ClassName>
+                          <Enabled>true</Enabled>
+                          <BizAppId/>
+                          <Description>手工入账弹框提示</Description>
+                          <RowKey>24</RowKey>
+                        </Plugin>
+                        <Plugin>
+                          <FPK/>
+                          <ClassName>kd.cmhk.zh.listplugin.BeiIntelrecListV2Plugin</ClassName>
+                          <Enabled>true</Enabled>
+                          <BizAppId/>
+                          <Description>疑似退票插件v2</Description>
+                          <RowKey>25</RowKey>
+                        </Plugin>
+                      </Plugins>
+                      <JsPlugins>
+                        <Plugin>
+                          <FPK>tLjf0mXP</FPK>
+                          <ClassName>2QV6G2WMD822_list_tLjf0mXP</ClassName>
+                          <SourceNumber>8b4t_bei_intelrec_ext_list</SourceNumber>
+                          <Enabled>true</Enabled>
+                          <SourceName>收款入账中心</SourceName>
+                          <RowKey>2</RowKey>
+                        </Plugin>
+                      </JsPlugins>
+                    </FormAp>
+                    <SchemeFilterViewAp action="edit" oid="schemefilterview">
+                      <BatchSetFilter>[{"Value":"seniorfilter","TextField":"company.name","Id":"company.name","Name":"资金组织.名称"},{"Value":"seniorfilter","TextField":"accountbank.bankaccountnumber","Id":"accountbank.bankaccountnumber","Name":"银行账号.银行账号"},{"Value":"seniorfilter","TextField":"currency.name","Id":"currency.name","Name":"币别.名称"},{"Value":"seniorfilter","TextField":"bizdate","Id":"bizdate","Name":"交易日期"},{"Value":"seniorfilter","TextField":"billno","Id":"billno","Name":"交易明细编号"},{"Value":"seniorfilter","TextField":"businessbillnum","Id":"businessbillnum","Name":"票据号"},{"Value":"seniorfilter","TextField":"creator.name","Id":"creator.name","Name":"创建人.姓名"},{"Value":"seniorfilter","TextField":"creator.number","Id":"creator.number","Name":"创建人.工号"},{"Value":"seniorfilter","TextField":"auditor.number","Id":"auditor.number","Name":"审核人.工号"},{"Value":"seniorfilter","TextField":"modifier.name","Id":"modifier.name","Name":"修改人.姓名"},{"Value":"seniorfilter","TextField":"auditor.name","Id":"auditor.name","Name":"审核人.姓名"},{"Value":"seniorfilter","TextField":"auditdate","Id":"auditdate","Name":"审核日期"},{"Value":"seniorfilter","TextField":"billstatus","Id":"billstatus","Name":"单据状态"},{"Value":"seniorfilter","TextField":"modifytime","Id":"modifytime","Name":"最后更新时间"},{"Value":"seniorfilter","TextField":"createtime","Id":"createtime","Name":"创建时间"},{"Value":"seniorfilter","TextField":"sourcebillid","Id":"sourcebillid","Name":"源单id"},{"Value":"seniorfilter","TextField":"accountbank.name","Id":"accountbank.name","Name":"银行账号.账户简称"},{"Value":"seniorfilter","TextField":"accountbank.bank.name","Id":"accountbank.bank.name","Name":"银行账号.开户行.名称"},{"Value":"seniorfilter","TextField":"transbalance","Id":"transbalance","Name":"余额"},{"Value":"seniorfilter","TextField":"creditamount","Id":"creditamount","Name":"收款金额"},{"Value":"seniorfilter","TextField":"debitamount","Id":"debitamount","Name":"付款金额"},{"Value":"seniorfilter","TextField":"oppunit","Id":"oppunit","Name":"对方户名"},{"Value":"seniorfilter","TextField":"oppbanknumber","Id":"oppbanknumber","Name":"对方账号"},{"Value":"seniorfilter","TextField":"oppbank","Id":"oppbank","Name":"对方开户行"},{"Value":"seniorfilter","TextField":"ismatchereceipt","Id":"ismatchereceipt","Name":"跟电子回单匹配"},{"Value":"seniorfilter","TextField":"bankcheckflag","Id":"bankcheckflag","Name":"对账标识码"},{"Value":"seniorfilter","TextField":"isdataimport","Id":"isdataimport","Name":"是否导入"},{"Value":"seniorfilter","TextField":"detailid","Id":"detailid","Name":"明细流水号"},{"Value":"seniorfilter","TextField":"isdowntobankstate","Id":"isdowntobankstate","Name":"已经或无须下载到银行对账单"},{"Value":"seniorfilter","TextField":"isnoreceipt","Id":"isnoreceipt","Name":"确认无回单"},{"Value":"seniorfilter","TextField":"receiptno","Id":"receiptno","Name":"电子回单关联标记"},{"Value":"seniorfilter","TextField":"originalbankcheckflag","Id":"originalbankcheckflag","Name":"对账标识码(银行返回)"},{"Value":"seniorfilter","TextField":"datasource","Id":"datasource","Name":"数据来源"},{"Value":"seniorfilter","TextField":"biztype","Id":"biztype","Name":"业务类型"},{"Value":"seniorfilter","TextField":"isrefund","Id":"isrefund","Name":"是否退票"},{"Value":"seniorfilter","TextField":"bankinterface","Id":"bankinterface","Name":"银行接口"},{"Value":"seniorfilter","TextField":"isreced","Id":"isreced","Name":"是否接收"},{"Value":"seniorfilter","TextField":"biztime","Id":"biztime","Name":"交易时间"},{"Value":"seniorfilter","TextField":"iskdretflag","Id":"iskdretflag","Name":"是否银企付款"},{"Value":"seniorfilter","TextField":"istransup","Id":"istransup","Name":"银行上划"},{"Value":"seniorfilter","TextField":"istransdown","Id":"istransdown","Name":"银行下拨"},{"Value":"seniorfilter","TextField":"isbankwithholding","Id":"isbankwithholding","Name":"银行代扣"},{"Value":"seniorfilter","TextField":"recedbilltype","Id":"recedbilltype","Name":"接收单据类型"},{"Value":"seniorfilter","TextField":"recedbillnumber","Id":"recedbillnumber","Name":"接收单据编号"},{"Value":"seniorfilter","TextField":"rulename","Id":"rulename","Name":"适配规则"},{"Value":"seniorfilter","TextField":"receredtype","Id":"receredtype","Name":"入账状态"},{"Value":"seniorfilter","TextField":"e_recedbilltype","Id":"e_recedbilltype","Name":"接收单据类型"},{"Value":"seniorfilter","TextField":"sortno","Id":"sortno","Name":"排序号"},{"Value":"seniorfilter","TextField":"e_recedbillnumber","Id":"e_recedbillnumber","Name":"接收单据编号"},{"Value":"seniorfilter","TextField":"amount","Id":"amount","Name":"金额"},{"Value":"seniorfilter","TextField":"locamt","Id":"locamt","Name":"金额折本位币"},{"Value":"seniorfilter","TextField":"exchangerate","Id":"exchangerate","Name":"汇率"},{"Value":"seniorfilter","TextField":"accountbank.createorg.name","Id":"accountbank.createorg.name","Name":"银行账号.创建组织.名称"},{"Value":"seniorfilter","TextField":"description","Id":"description","Name":"描述"},{"Value":"seniorfilter","TextField":"claimnoticebillno","Id":"claimnoticebillno","Name":"收款认领通知"},{"Value":"seniorfilter","TextField":"transfercharge","Id":"transfercharge","Name":"手续费"},{"Value":"seniorfilter","TextField":"curapprover_ext","Id":"curapprover_ext","Name":"当前处理人"},{"Value":"seniorfilter","TextField":"crosscheck_ext","Id":"crosscheck_ext","Name":"勾对"},{"Value":"seniorfilter","TextField":"bizrefno","Id":"bizrefno","Name":"业务参考号"}]</BatchSetFilter>
+                    </SchemeFilterViewAp>
+                    <BarItemAp action="edit" oid="sLk6zbMKnE">
+                      <Index>7</Index>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="A1rAK3E1tN">
+                      <Index>8</Index>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="h68C4Sm5Ss">
+                      <Index>9</Index>
+                      <Name>自动生成收款单</Name>
+                      <DropdownItems>
+                        <DropdownItem action="edit" oid="41A9Q6OR/+HP">
+                          <Visible/>
+                        </DropdownItem>
+                        <DropdownItem action="edit" oid="2OJ6C3U8+KIR">
+                          <Title>入账规则设置</Title>
+                        </DropdownItem>
+                      </DropdownItems>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="iTygQNMT0W">
+                      <Index>10</Index>
+                    </BarItemAp>
+                    <BarItemAp>
+                      <Id>lEeklzbWCK</Id>
+                      <Index>11</Index>
+                      <Name>修改预分类类型</Name>
+                      <OperationKey>updatetype</OperationKey>
+                      <Key>updatetype</Key>
+                      <OperationStyle>0</OperationStyle>
+                      <ParentId>_toolbar_</ParentId>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="T2tmD5aNGr">
+                      <Index>12</Index>
+                      <Hidden>true</Hidden>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="BnX1b3Gz3w">
+                      <Index>13</Index>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="z4Y3b2jKxW">
+                      <Index>14</Index>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="8V3MW5EKPl">
+                      <Index>15</Index>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="vxL3Ok5Ggt">
+                      <Index>17</Index>
+                      <Name>手工入账</Name>
+                      <DropdownItems>
+                        <DropdownItem action="edit" oid="1TSW/O03BGPU">
+                          <Title>手工合并生成收款单</Title>
+                        </DropdownItem>
+                      </DropdownItems>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="eWtEwlS9ir">
+                      <Index>18</Index>
+                      <Name>自动匹配收款单</Name>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="vg7QkXZ1Qw">
+                      <Index>19</Index>
+                      <Name>手工匹配收款单</Name>
+                      <DropdownItems>
+                        <DropdownItem>
+                          <Visible>,init,new,edit,view,submit,audit,</Visible>
+                          <Index>1</Index>
+                          <Title>取消入账</Title>
+                          <OperationKey>cancelrecered</OperationKey>
+                          <SubTitle/>
+                          <Background/>
+                          <IsSwitch>true</IsSwitch>
+                          <Lock>,,</Lock>
+                          <Id>63ZYE9/RXXHE</Id>
+                          <Key>cancelrecered</Key>
+                        </DropdownItem>
+                      </DropdownItems>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="b7wpBgRv4i">
+                      <Index>20</Index>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="mrEwHt56WB">
+                      <Visible/>
+                      <Index>21</Index>
+                      <Name>手工匹配收款单</Name>
+                      <DropdownItems>
+                        <DropdownItem action="edit" oid="11ROXNJETZQ7">
+                          <Index>1</Index>
+                        </DropdownItem>
+                      </DropdownItems>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="Uzfroi1Ymz">
+                      <Visible/>
+                      <Index>22</Index>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="apFi7mnHQ8">
+                      <Index>23</Index>
+                      <Name>按列表引出</Name>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="NIfDjwmnm2">
+                      <Index>24</Index>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="ICaxDdcCcS">
+                      <Index>25</Index>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="foruboRPOC">
+                      <Index>26</Index>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="63959T1HZ7">
+                      <Index>27</Index>
+                    </BarItemAp>
+                    <BarItemAp>
+                      <Id>hnrKBpMHYr</Id>
+                      <Index>28</Index>
+                      <Name>匹配收付入账规则</Name>
+                      <OperationKey>matchrule</OperationKey>
+                      <Key>btn_matchrule</Key>
+                      <OperationStyle>0</OperationStyle>
+                      <ParentId>_toolbar_</ParentId>
+                    </BarItemAp>
+                    <BarItemAp action="edit" oid="L5KjoFATBJ">
+                      <Index>29</Index>
+                    </BarItemAp>
+                    <BarItemAp>
+                      <Id>5Sqinx3lQP</Id>
+                      <Index>30</Index>
+                      <Name>手工匹配疑似退票</Name>
+                      <OperationKey>donothing</OperationKey>
+                      <Key>btn_refund</Key>
+                      <OperationStyle>0</OperationStyle>
+                      <ParentId>_toolbar_</ParentId>
+                    </BarItemAp>
+                    <BarItemAp>
+                      <Id>Aja38OHGxU</Id>
+                      <Visible/>
+                      <Index>31</Index>
+                      <Name>手工匹配疑似退票(执行方案专用)</Name>
+                      <OperationKey>refund_v2</OperationKey>
+                      <Key>btn_refund_v2</Key>
+                      <OperationStyle>0</OperationStyle>
+                      <ParentId>_toolbar_</ParentId>
+                    </BarItemAp>
+                    <FilterContainerAp action="edit" oid="_FilterContainer_">
+                      <EntityId>2QV6G2WMD822</EntityId>
+                    </FilterContainerAp>
+                    <BillListAp action="edit" oid="_BillList_">
+                      <EntityId>2QV6G2WMD822</EntityId>
+                    </BillListAp>
+                    <FilterColumnAp>
+                      <Id>3HDYMWQAZMIH</Id>
+                      <Index>1</Index>
+                      <Name>结算号</Name>
+                      <FieldName>bizrefno</FieldName>
+                      <Key>filtercolumnap3</Key>
+                      <ParentId>fastsearchgridview</ParentId>
+                    </FilterColumnAp>
+                    <FilterColumnAp action="edit" oid="0QKS6HQLW2WL">
+                      <Index>3</Index>
+                    </FilterColumnAp>
+                    <CommonFilterColumnAp>
+                      <Type>enum</Type>
+                      <Id>6/LXQNC1D0H=</Id>
+                      <Index>1</Index>
+                      <Name>单据状态</Name>
+                      <FieldName>billstatus</FieldName>
+                      <Key>commonfiltercolumnap3</Key>
+                      <ParentId>filtergridview</ParentId>
+                    </CommonFilterColumnAp>
+                    <CommonFilterColumnAp action="edit" oid="/NN/R7R2O2WE">
+                      <Index>2</Index>
+                    </CommonFilterColumnAp>
+                    <CommonDateFilterColumnAp action="edit" oid="/NN/TZ+F2WIR">
+                      <Index>3</Index>
+                      <DateConst>13,10,63,24,66</DateConst>
+                    </CommonDateFilterColumnAp>
+                    <CommonFilterColumnAp>
+                      <Type>enum</Type>
+                      <Id>3HDZ/YMHUMXL</Id>
+                      <Index>4</Index>
+                      <Name>入账状态</Name>
+                      <FieldName>receredtype</FieldName>
+                      <Key>commonfiltercolumnap2</Key>
+                      <ComboItems>
+                        <ComboItem>
+                          <Caption>已入账</Caption>
+                          <Value>3</Value>
+                        </ComboItem>
+                        <ComboItem>
+                          <Caption>待入账</Caption>
+                          <Value>0</Value>
+                          <Seq>1</Seq>
+                        </ComboItem>
+                        <ComboItem>
+                          <Caption>入账中</Caption>
+                          <Value>1</Value>
+                          <Seq>2</Seq>
+                        </ComboItem>
+                      </ComboItems>
+                      <ParentId>filtergridview</ParentId>
+                    </CommonFilterColumnAp>
+                    <ListColumnAp>
+                      <SeqColumnType>EntitySeq</SeqColumnType>
+                      <Id>3HD22YVI8E6F</Id>
+                      <Key>listcolumnap11</Key>
+                      <Order>NotOrder</Order>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>fseq</ListFieldId>
+                      <Name>序号</Name>
+                    </ListColumnAp>
+                    <ComboListColumnAp action="edit" oid="11RP4EQM3QNI">
+                      <Index>1</Index>
+                      <Name>入账状态</Name>
+                    </ComboListColumnAp>
+                    <ListOperationColumnAp action="edit" oid="4BJGQIL5SET0">
+                      <Visible/>
+                      <Index>2</Index>
+                    </ListOperationColumnAp>
+                    <ComboListColumnAp action="edit" oid="18BPKC1LGYXD">
+                      <Index>3</Index>
+                      <Name>入账方式</Name>
+                    </ComboListColumnAp>
+                    <ListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>4TMU7+T0WQE=</Id>
+                      <Key>listcolumnap58</Key>
+                      <Order>NotOrder</Order>
+                      <Index>4</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>cmhk_frecievingtype.name</ListFieldId>
+                      <Name>手工收款类型.名称</Name>
+                    </ListColumnAp>
+                    <ListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>4TMU7=U=ECM1</Id>
+                      <Key>listcolumnap59</Key>
+                      <Order>NotOrder</Order>
+                      <Index>5</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>cmhk_frecievingtype.number</ListFieldId>
+                      <Name>手工收款类型.编码</Name>
+                    </ListColumnAp>
+                    <CheckBoxListColumnAp>
+                      <Id>4MG408EUK7II</Id>
+                      <Order>NotOrder</Order>
+                      <Index>6</Index>
+                      <Name>勾兑单据已审核</Name>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Key>checkboxlistcolumnap10</Key>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>blend_bill_audit</ListFieldId>
+                    </CheckBoxListColumnAp>
+                    <ListColumnAp action="edit" oid="11RPC5K637UB">
+                      <Index>7</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="11RPCLVMAP1Z">
+                      <Index>8</Index>
+                    </ListColumnAp>
+                    <CheckBoxListColumnAp action="edit" oid="3WTM40H33=YV">
+                      <Index>9</Index>
+                    </CheckBoxListColumnAp>
+                    <ListColumnAp action="edit" oid="2S32CBXELDDF">
+                      <Index>10</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="0RQ6MMKHG13M">
+                      <Index>11</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="fM3WYoOEVM">
+                      <Index>12</Index>
+                    </ListColumnAp>
+                    <ComboListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>4KXKL13NUI/U</Id>
+                      <Key>combolistcolumnap12</Key>
+                      <Order>NotOrder</Order>
+                      <Index>13</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>classificationtype</ListFieldId>
+                      <Name>预分类类型</Name>
+                    </ComboListColumnAp>
+                    <ComboListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>4KXKI4LCK5NR</Id>
+                      <Key>combolistcolumnap11</Key>
+                      <Order>NotOrder</Order>
+                      <Index>14</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>bmsstatus</ListFieldId>
+                      <Name>bms下发状态</Name>
+                    </ComboListColumnAp>
+                    <ComboListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>4KXL12H4JXX4</Id>
+                      <Key>combolistcolumnap13</Key>
+                      <Order>NotOrder</Order>
+                      <Index>15</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>egrrreceiptstatus</ListFieldId>
+                      <Name>操作类型</Name>
+                    </ComboListColumnAp>
+                    <ComboListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>4KXL1KYXIMA/</Id>
+                      <Key>combolistcolumnap14</Key>
+                      <Order>NotOrder</Order>
+                      <Index>16</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>egrrwriteoffstatus</ListFieldId>
+                      <Name>核销状态</Name>
+                    </ComboListColumnAp>
+                    <ListColumnAp action="edit" oid="/U0FQYOLW2MO">
+                      <Index>17</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="/NN/LIXYRZFH">
+                      <Index>18</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="0+078/RBDCH7">
+                      <Index>19</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="/NN/LPID8MVH">
+                      <Index>20</Index>
+                    </ListColumnAp>
+                    <DateListColumnAp action="edit" oid="0+D72ZL=P93U">
+                      <Index>21</Index>
+                    </DateListColumnAp>
+                    <DateListColumnAp action="edit" oid="0R3EH3Z9CBX5">
+                      <Index>22</Index>
+                    </DateListColumnAp>
+                    <ListColumnAp action="edit" oid="/POD411YUCV3">
+                      <Index>23</Index>
+                    </ListColumnAp>
+                    <DecimalListColumnAp action="edit" oid="/POD7HZ=DAUG">
+                      <Index>24</Index>
+                      <Summary>1</Summary>
+                    </DecimalListColumnAp>
+                    <ListColumnAp action="edit" oid="45AE0SAUB=Q/">
+                      <Visible/>
+                      <Index>25</Index>
+                    </ListColumnAp>
+                    <DecimalListColumnAp action="edit" oid="/PODHR8ZCXEJ">
+                      <Index>26</Index>
+                    </DecimalListColumnAp>
+                    <DecimalListColumnAp action="edit" oid="1H=WVWAZ7B6M">
+                      <Index>27</Index>
+                    </DecimalListColumnAp>
+                    <ListColumnAp action="edit" oid="0QKS595ICQHE">
+                      <Index>28</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="37QE/7BY09UE">
+                      <Visible/>
+                      <Index>29</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="/PODKK+LKCGO">
+                      <Index>30</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="/PODPC4TC4SO">
+                      <Index>31</Index>
+                    </ListColumnAp>
+                    <ComboListColumnAp action="edit" oid="03BGGTQQAD2H">
+                      <Index>32</Index>
+                    </ComboListColumnAp>
+                    <ListColumnAp action="edit" oid="03BGHK6F+M1A">
+                      <Index>33</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="01EKTKLZM9ZL">
+                      <Index>34</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="0PZM5C3CMXHF">
+                      <Index>35</Index>
+                    </ListColumnAp>
+                    <CheckBoxListColumnAp action="edit" oid="11RPUV4L72WK">
+                      <Index>36</Index>
+                    </CheckBoxListColumnAp>
+                    <ListColumnAp action="edit" oid="0RQ6Y2P5RVG4">
+                      <Index>37</Index>
+                    </ListColumnAp>
+                    <ComboListColumnAp action="edit" oid="11RPU64PBRAN">
+                      <Index>38</Index>
+                    </ComboListColumnAp>
+                    <ComboListColumnAp action="edit" oid="/U1XMJAVZLRM">
+                      <Index>39</Index>
+                    </ComboListColumnAp>
+                    <ComboListColumnAp action="edit" oid="2QH22AT21EK1">
+                      <Index>40</Index>
+                    </ComboListColumnAp>
+                    <DateListColumnAp action="edit" oid="0P9D4X2I1+UB">
+                      <Index>41</Index>
+                    </DateListColumnAp>
+                    <ListColumnAp action="edit" oid="0RYLUJZUXR/+">
+                      <Visible/>
+                      <Index>42</Index>
+                    </ListColumnAp>
+                    <DateListColumnAp action="edit" oid="/POEIM0Z6D/D">
+                      <Index>43</Index>
+                    </DateListColumnAp>
+                    <CheckBoxListColumnAp action="edit" oid="05220PJGPPZN">
+                      <Index>44</Index>
+                    </CheckBoxListColumnAp>
+                    <CheckBoxListColumnAp action="edit" oid="05220RVD1/SV">
+                      <Index>45</Index>
+                    </CheckBoxListColumnAp>
+                    <CheckBoxListColumnAp action="edit" oid="05221+4GJ/NL">
+                      <Index>46</Index>
+                    </CheckBoxListColumnAp>
+                    <ListColumnAp action="edit" oid="1LDLF8UXGH7T">
+                      <Index>47</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="1LDLFBHX9D6N">
+                      <Index>48</Index>
+                    </ListColumnAp>
+                    <DateListColumnAp action="edit" oid="1LDLG6XGZ=09">
+                      <Index>49</Index>
+                    </DateListColumnAp>
+                    <ListColumnAp action="edit" oid="1LDLFE42AC73">
+                      <Index>50</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="1LDLFFHXR2F5">
+                      <Index>51</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="1LDLFI=P8J40">
+                      <Index>52</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="1LDLFJSBB=93">
+                      <Index>53</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="1LDLFTCK53Y2">
+                      <Index>54</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="1LDLFY0I9+LT">
+                      <Index>55</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="1LDLFZKDG0ZY">
+                      <Index>57</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="1LDLG/=WXTIC">
+                      <Index>58</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="1LDLGGH/P61I">
+                      <Index>59</Index>
+                    </ListColumnAp>
+                    <ListOperationColumnAp action="edit" oid="4I3=GUFJBCBY">
+                      <Index>60</Index>
+                    </ListOperationColumnAp>
+                    <ListColumnAp action="edit" oid="33BFELTIHV+0">
+                      <Index>61</Index>
+                    </ListColumnAp>
+                    <ComboListColumnAp action="edit" oid="389N1YHSGU+E">
+                      <Index>62</Index>
+                    </ComboListColumnAp>
+                    <ListColumnAp action="edit" oid="3H3T/Q2P9WB6">
+                      <Index>63</Index>
+                    </ListColumnAp>
+                    <CheckBoxListColumnAp action="edit" oid="5IXWX5S+=WLT">
+                      <Index>64</Index>
+                    </CheckBoxListColumnAp>
+                    <ListColumnAp action="edit" oid="3Y4G945N1HMY">
+                      <Index>65</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="2J/FE5BV+M8X">
+                      <Index>66</Index>
+                    </ListColumnAp>
+                    <ComboListColumnAp action="edit" oid="4I=GNLR4BWKB">
+                      <Index>67</Index>
+                    </ComboListColumnAp>
+                    <ListColumnAp action="edit" oid="5EU9+TEXLR4U">
+                      <Index>68</Index>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="2JFPVY3YUZ84">
+                      <Index>69</Index>
+                    </ListColumnAp>
+                    <CheckBoxListColumnAp action="edit" oid="3ZGV0/H4P+VQ">
+                      <Index>70</Index>
+                    </CheckBoxListColumnAp>
+                    <ListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>3I3WRS5HPCNW</Id>
+                      <Key>listcolumnap51</Key>
+                      <Order>NotOrder</Order>
+                      <Index>71</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>cmhk_curapprover</ListFieldId>
+                      <Name>当前处理人</Name>
+                    </ListColumnAp>
+                    <ListColumnAp action="edit" oid="43=MB=0I5VDD">
+                      <Index>72</Index>
+                    </ListColumnAp>
+                    <ListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>5OIHWXJTZ91D</Id>
+                      <Key>listcolumnap60</Key>
+                      <Order>NotOrder</Order>
+                      <Index>73</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>cmhk_blendbillname</ListFieldId>
+                      <Name>勾兑单据名称</Name>
+                    </ListColumnAp>
+                    <ListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>3I3WSPECRHHY</Id>
+                      <Key>listcolumnap52</Key>
+                      <Order>NotOrder</Order>
+                      <Hyperlink>true</Hyperlink>
+                      <Index>74</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>cmhk_cosvoucherno</ListFieldId>
+                      <Name>星瀚凭证号</Name>
+                    </ListColumnAp>
+                    <ComboListColumnAp action="edit" oid="49OK9YMATU2=">
+                      <Index>75</Index>
+                    </ComboListColumnAp>
+                    <ListColumnAp action="edit" oid="5JLVDZ72RO78">
+                      <Index>76</Index>
+                    </ListColumnAp>
+                    <ListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>3I3WT7KD7O2V</Id>
+                      <Key>listcolumnap53</Key>
+                      <Order>NotOrder</Order>
+                      <Index>77</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>cmhk_assvoucherno</ListFieldId>
+                      <Name>核算凭证号</Name>
+                    </ListColumnAp>
+                    <ListColumnAp>
+                      <ColumnOrderAndFilter>1</ColumnOrderAndFilter>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>3IMTB664VAUS</Id>
+                      <Key>listcolumnap54</Key>
+                      <Order>NotOrder</Order>
+                      <Index>78</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>claimusers</ListFieldId>
+                      <Name>参与认领用户</Name>
+                    </ListColumnAp>
+                    <ComboListColumnAp action="edit" oid="4A=R/63OAJC+">
+                      <Index>79</Index>
+                    </ComboListColumnAp>
+                    <ListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>3U89NP8PZD2U</Id>
+                      <Key>listcolumnap10</Key>
+                      <Order>NotOrder</Order>
+                      <Index>80</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>bizrefno</ListFieldId>
+                      <Name>业务参考号</Name>
+                    </ListColumnAp>
+                    <CheckBoxListColumnAp action="edit" oid="4BJH0J4WBR/V">
+                      <Index>81</Index>
+                    </CheckBoxListColumnAp>
+                    <CheckBoxListColumnAp>
+                      <Id>3YWOK4G26+Q3</Id>
+                      <Order>NotOrder</Order>
+                      <Index>82</Index>
+                      <Name>疑似退票</Name>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Key>checkboxlistcolumnap6</Key>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>cmhk_isrefundable</ListFieldId>
+                    </CheckBoxListColumnAp>
+                    <ListColumnAp action="edit" oid="4BJH0MATR38O">
+                      <Index>83</Index>
+                    </ListColumnAp>
+                    <ListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>3YWOK78H67GB</Id>
+                      <Key>listcolumnap55</Key>
+                      <Order>NotOrder</Order>
+                      <Index>84</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>settletype.name</ListFieldId>
+                      <Name>结算方式.名称</Name>
+                    </ListColumnAp>
+                    <ListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>3YWOK8K2OQ5Q</Id>
+                      <Key>listcolumnap56</Key>
+                      <Order>NotOrder</Order>
+                      <Index>85</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>cmhk_preinvoicebill</ListFieldId>
+                      <Name>上游单据编号</Name>
+                    </ListColumnAp>
+                    <ListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>3YWOK==ZKNJ=</Id>
+                      <Key>listcolumnap57</Key>
+                      <Order>NotOrder</Order>
+                      <Hyperlink>true</Hyperlink>
+                      <Index>86</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>cmhk_linked_paybill.number</ListFieldId>
+                      <Name>付款单号.付款单编号</Name>
+                    </ListColumnAp>
+                    <ComboListColumnAp>
+                      <ColumnOrderAndFilter>3</ColumnOrderAndFilter>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>4KX8F0QPMCMI</Id>
+                      <Key>combolistcolumnap7</Key>
+                      <Order>NotOrder</Order>
+                      <Index>87</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>refundsource</ListFieldId>
+                      <Name>退票来源</Name>
+                    </ComboListColumnAp>
+                    <ComboListColumnAp>
+                      <SeqColumnType>NotSeq</SeqColumnType>
+                      <Id>5I9FL6STJX95</Id>
+                      <Key>combolistcolumnap15</Key>
+                      <Order>NotOrder</Order>
+                      <Index>88</Index>
+                      <ParentId>gridview</ParentId>
+                      <ListFieldId>cmhk_isexecutedmatch</ListFieldId>
+                      <Name>是否已执行疑似退票匹配</Name>
+                    </ComboListColumnAp>
+                    <SchemeBaseDataFilterColumnAp>
+                      <Id>5JSOPY79ZWBG</Id>
+                      <Index>1</Index>
+                      <Name>资金组织.编码</Name>
+                      <FieldName>company.number</FieldName>
+                      <Key>schemebasedatafiltercolumnap</Key>
+                      <ParentId>schemefilterview</ParentId>
+                      <BaseEntityId>73f9bf0200001dac</BaseEntityId>
+                    </SchemeBaseDataFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIN">
+                      <Index>2</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIO">
+                      <Index>3</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIP">
+                      <Index>4</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIQ">
+                      <Index>5</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIR">
+                      <Index>6</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIS">
+                      <Index>7</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIT">
+                      <Index>8</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIU">
+                      <Index>9</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIV">
+                      <Index>10</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIW">
+                      <Index>11</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIX">
+                      <Index>12</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIY">
+                      <Index>13</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTIZ">
+                      <Index>14</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ+">
+                      <Index>15</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ/">
+                      <Index>16</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ0">
+                      <Index>17</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ1">
+                      <Index>18</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ2">
+                      <Index>19</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ3">
+                      <Index>20</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ4">
+                      <Index>21</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ5">
+                      <Index>22</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ6">
+                      <Index>23</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ7">
+                      <Index>24</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ8">
+                      <Index>25</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ9">
+                      <Index>26</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJ=">
+                      <Index>27</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJA">
+                      <Index>28</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="5BLTL+=QER0Q">
+                      <Index>29</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/TQTJB">
+                      <Index>30</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7Q4">
+                      <Index>31</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7Q5">
+                      <Index>32</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7Q6">
+                      <Index>33</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7Q7">
+                      <Index>34</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7Q8">
+                      <Index>35</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7Q9">
+                      <Index>36</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7Q=">
+                      <Index>37</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7QA">
+                      <Index>38</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7QB">
+                      <Index>39</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7QC">
+                      <Index>40</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7QD">
+                      <Index>41</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7QE">
+                      <Index>42</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7QF">
+                      <Index>43</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7QG">
+                      <Index>44</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A/XC7QH">
+                      <Index>45</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeComboFilterColumnAp>
+                      <Id>613ODW8JVMT/</Id>
+                      <Index>46</Index>
+                      <Name>入账状态</Name>
+                      <FieldName>receredtype</FieldName>
+                      <Key>schemecombofiltercolumna1</Key>
+                      <ComboItems>
+                        <ComboItem>
+                          <Caption>已入账</Caption>
+                          <Value>3</Value>
+                        </ComboItem>
+                        <ComboItem>
+                          <Caption>待入账</Caption>
+                          <Value>0</Value>
+                          <Seq>1</Seq>
+                        </ComboItem>
+                        <ComboItem>
+                          <Caption>入账中</Caption>
+                          <Value>1</Value>
+                          <Seq>2</Seq>
+                        </ComboItem>
+                      </ComboItems>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeComboFilterColumnAp>
+                    <SchemeComboFilterColumnAp>
+                      <Id>4IUNMBS8BLCQ</Id>
+                      <Index>47</Index>
+                      <Name>入账方式</Name>
+                      <FieldName>receredway</FieldName>
+                      <Key>schemecombofiltercolumnap</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeComboFilterColumnAp>
+                    <SchemeFilterColumnAp>
+                      <Id>4IUNN1KP9=PQ</Id>
+                      <Index>48</Index>
+                      <Name>星瀚凭证号</Name>
+                      <FieldName>cmhk_cosvoucherno</FieldName>
+                      <Key>schemefiltercolumnap59</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp>
+                      <Id>4IUNN2Q4JWLD</Id>
+                      <Index>49</Index>
+                      <Name>核算凭证号</Name>
+                      <FieldName>cmhk_assvoucherno</FieldName>
+                      <Key>schemefiltercolumnap60</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp>
+                      <Id>48T27YWSP2N5</Id>
+                      <Index>50</Index>
+                      <Name>适配规则</Name>
+                      <FieldName>rulename</FieldName>
+                      <Key>schemefiltercolumnap44</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2AN/QG">
+                      <Index>51</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2E9EY+">
+                      <Index>52</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp>
+                      <Id>48T27YWSP2N7</Id>
+                      <Index>53</Index>
+                      <Name>接收单据类型</Name>
+                      <FieldName>e_recedbilltype</FieldName>
+                      <Key>schemefiltercolumnap46</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2E9EY/">
+                      <Index>54</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2E9EY0">
+                      <Index>55</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp>
+                      <Id>48T27YWSP2N9</Id>
+                      <Index>56</Index>
+                      <Name>接收单据编号</Name>
+                      <FieldName>e_recedbillnumber</FieldName>
+                      <Key>schemefiltercolumnap48</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2E9EY1">
+                      <Index>57</Index>
+                      <Name>摘要</Name>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2E9EY2">
+                      <Index>58</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2E9EY3">
+                      <Index>59</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2E9EY4">
+                      <Index>60</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2E9EY5">
+                      <Index>61</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2E9EY6">
+                      <Index>62</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="5LGLBKWRDHU1">
+                      <Index>63</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="5LGLBNBAZBIH">
+                      <Index>64</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp>
+                      <Id>48T27YWSP2NE</Id>
+                      <Index>65</Index>
+                      <Name>收款认领通知</Name>
+                      <FieldName>claimnoticebillno</FieldName>
+                      <Key>schemefiltercolumnap54</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2E9EY7">
+                      <Index>66</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp action="edit" oid="49P95A2E9EY8">
+                      <Index>67</Index>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp>
+                      <Id>48T27YWSP2NG</Id>
+                      <Index>68</Index>
+                      <Name>当前处理人</Name>
+                      <FieldName>curapprover_ext</FieldName>
+                      <Key>schemefiltercolumnap56</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp>
+                      <Id>48T27YWSP2NH</Id>
+                      <Index>69</Index>
+                      <Name>勾对</Name>
+                      <FieldName>crosscheck_ext</FieldName>
+                      <Key>schemefiltercolumnap57</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeFilterColumnAp>
+                    <SchemeFilterColumnAp>
+                      <Id>48T27YWSP2NI</Id>
+                      <Index>70</Index>
+                      <Name>业务参考号</Name>
+                      <FieldName>bizrefno</FieldName>
+                      <Key>schemefiltercolumnap58</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeFilterColumnAp>
+                    <SchemeComboFilterColumnAp>
+                      <Id>4L4+78K1M2FJ</Id>
+                      <Index>71</Index>
+                      <Name>退票来源</Name>
+                      <FieldName>refundsource</FieldName>
+                      <Key>schemecombofiltercolumnap1</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeComboFilterColumnAp>
+                    <SchemeFilterColumnAp>
+                      <Id>4M55KYELAT+J</Id>
+                      <Index>72</Index>
+                      <Name>勾兑单据已审核</Name>
+                      <FieldName>blend_bill_audit</FieldName>
+                      <Key>schemefiltercolumnap61</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeFilterColumnAp>
+                    <SchemeComboFilterColumnAp>
+                      <Id>5IKCZWTL+/3/</Id>
+                      <Index>73</Index>
+                      <Name>是否已执行疑似退票匹配</Name>
+                      <FieldName>cmhk_isexecutedmatch</FieldName>
+                      <Key>schemecombofiltercolumnap2</Key>
+                      <ParentId>schemefilterview</ParentId>
+                    </SchemeComboFilterColumnAp>
+                    <SchemeBaseDataFilterColumnAp>
+                      <Id>5QFYPX69FU6Q</Id>
+                      <Index>74</Index>
+                      <Name>手工收款类型.编码</Name>
+                      <FieldName>cmhk_frecievingtype.number</FieldName>
+                      <Key>schemebasedatafiltercolumnap1</Key>
+                      <ParentId>schemefilterview</ParentId>
+                      <BaseEntityId>3034ae12000000ac</BaseEntityId>
+                    </SchemeBaseDataFilterColumnAp>
+                    <SchemeBaseDataFilterColumnAp>
+                      <Id>5QFYPY8XXV5Q</Id>
+                      <Index>75</Index>
+                      <Name>手工收款类型.名称</Name>
+                      <FieldName>cmhk_frecievingtype.name</FieldName>
+                      <Key>schemebasedatafiltercolumnap2</Key>
+                      <ParentId>schemefilterview</ParentId>
+                      <BaseEntityId>3034ae12000000ac</BaseEntityId>
+                    </SchemeBaseDataFilterColumnAp>
+                    <CommonFilterColumnAp action="remove" oid="3KEW2U8FQ53F"/>
+                    <ListColumnAp action="remove" oid="03BGLD8I8EAG"/>
+                    <ComboListColumnAp action="remove" oid="48HOA6G+M4L+"/>
+                    <ListColumnAp action="remove" oid="2W5OWY26K5TS"/>
+                    <ListColumnAp action="remove" oid="5JLVDXDM7YI9"/>
+                    <SchemeComboFilterColumnAp action="remove" oid="3KEW2U=A6CHO"/>
+                    <SchemeFilterColumnAp action="remove" oid="49P95A/XC7QI"/>
+                    <SchemeFilterColumnAp action="remove" oid="19DHYG12WCG2"/>
+                    <SchemeFilterColumnAp action="remove" oid="2QH2/O8LUTKC"/>
+                    <SchemeFilterColumnAp action="remove" oid="5IXWYUK81QV="/>
+                  </Items>
+                </FormMetadata>
+              </ListMeta>
+            </BillFormAp>
+            <EntryFieldAp>
+              <Id>1nw60ZqMsx</Id>
+              <FieldId>1nw60ZqMsx</FieldId>
+              <Key>cmhk_rltype</Key>
+              <ParentId>0jr6U2CUcf</ParentId>
+              <Name>认领类型</Name>
+            </EntryFieldAp>
+            <EntryFieldAp>
+              <Id>Qlsc4HJzCY</Id>
+              <FieldId>Qlsc4HJzCY</FieldId>
+              <Index>1</Index>
+              <Key>egrcconfirmpersoncode</Key>
+              <ParentId>0jr6U2CUcf</ParentId>
+              <Name>操作人编码</Name>
+            </EntryFieldAp>
+            <EntryFieldAp>
+              <Id>5IvIi7f6qc</Id>
+              <FieldId>5IvIi7f6qc</FieldId>
+              <Index>2</Index>
+              <Key>egrcconfirmperson</Key>
+              <ParentId>0jr6U2CUcf</ParentId>
+              <Name>操作人名称</Name>
+            </EntryFieldAp>
+            <EntryFieldAp>
+              <Id>zuKP64a7LQ</Id>
+              <FieldId>zuKP64a7LQ</FieldId>
+              <Index>3</Index>
+              <Key>egrcconfirmdate</Key>
+              <ParentId>0jr6U2CUcf</ParentId>
+              <Mask>YYYY-MM-DD HH:mm:ss</Mask>
+              <Name>操作时间</Name>
+            </EntryFieldAp>
+            <EntryFieldAp>
+              <Id>d2jP7wyILR</Id>
+              <FieldId>d2jP7wyILR</FieldId>
+              <Index>4</Index>
+              <Key>rlstatus</Key>
+              <ParentId>0jr6U2CUcf</ParentId>
+              <Name>认领状态</Name>
+            </EntryFieldAp>
+            <AdvConBarItemAp>
+              <Id>Tym0yCPMiF</Id>
+              <Name>增行</Name>
+              <OperationKey>newentry</OperationKey>
+              <Key>confirmdetail_add</Key>
+              <OperationStyle>0</OperationStyle>
+              <ParentId>2T9x6A9g4L</ParentId>
+            </AdvConBarItemAp>
+            <AdvConBarItemAp>
+              <Id>k3NCO7F2SV</Id>
+              <Index>1</Index>
+              <Name>删行</Name>
+              <OperationKey>deleteentry</OperationKey>
+              <Key>advconbaritemap3</Key>
+              <OperationStyle>0</OperationStyle>
+              <ParentId>2T9x6A9g4L</ParentId>
+            </AdvConBarItemAp>
+            <FieldAp action="edit" oid="86dq7qJUTj">
+              <Index>23</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="1feMJSCSUj">
+              <Index>25</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="G5BHVU2x8g">
+              <Index>27</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="IGCjGDZO0N">
+              <Index>28</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="eHg6lgWCKW">
+              <Index>29</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="tiAKDMRAXO">
+              <Index>34</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="R4YGaoimWC">
+              <Index>35</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="PgVyN45bOC">
+              <Index>36</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="rj7fynbRus">
+              <Index>37</Index>
+            </FieldAp>
+            <BarItemAp action="edit" oid="52qm5tM3D3">
+              <Hidden action="reset"/>
+            </BarItemAp>
+            <BarItemAp action="edit" oid="LTouS4Ri1Q">
+              <Hidden action="reset"/>
+            </BarItemAp>
+            <BarItemAp>
+              <Id>DjI0V3L2PD</Id>
+              <Index>12</Index>
+              <Name>下推</Name>
+              <OperationKey>push</OperationKey>
+              <Key>baritemap</Key>
+              <OperationStyle>0</OperationStyle>
+              <ParentId>KEFmJcZ1zW</ParentId>
+            </BarItemAp>
+            <BarItemAp>
+              <Id>Xmeys63Eb9</Id>
+              <Index>13</Index>
+              <Name>下推收款</Name>
+              <Hidden>true</Hidden>
+              <OperationKey>pushandsave_rec</OperationKey>
+              <Key>baritemap1</Key>
+              <OperationStyle>0</OperationStyle>
+              <ParentId>KEFmJcZ1zW</ParentId>
+            </BarItemAp>
+            <AdvConSummaryPanelAp>
+              <Id>9A9y2J9niA</Id>
+              <Name>高级面板摘要容器</Name>
+              <Key>advconsummarypanelap1</Key>
+              <ParentId>KU28EIhcN3</ParentId>
+            </AdvConSummaryPanelAp>
+            <AdvConToolbarAp>
+              <Id>2T9x6A9g4L</Id>
+              <Index>1</Index>
+              <Name>高级面板工具栏</Name>
+              <Key>advcontool_confirm</Key>
+              <ParentId>KU28EIhcN3</ParentId>
+            </AdvConToolbarAp>
+            <AdvConChildPanelAp>
+              <Id>yYB2Q8vdPy</Id>
+              <Index>2</Index>
+              <Name>高级面板子容器</Name>
+              <Key>advconchild_confirm</Key>
+              <ParentId>KU28EIhcN3</ParentId>
+            </AdvConChildPanelAp>
+            <FieldAp action="edit" oid="1ZiZCK1cs8">
+              <Index>15</Index>
+              <Name>入账方式</Name>
+            </FieldAp>
+            <FieldAp action="edit" oid="dXmKb7nd1q">
+              <Index>45</Index>
+              <Name>入账状态</Name>
+            </FieldAp>
+            <FieldAp action="edit" oid="MTYXYHJrQE">
+              <Index>48</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="cfmgrzq4vF">
+              <Index>13</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="NH0hIYrDif">
+              <Index>19</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="BHcj35rWRw">
+              <Index>32</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="ZmbqWNZPUl">
+              <Index>33</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="1xK4jF7bVO">
+              <Index>38</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="mM7VOjgdPN">
+              <Index>39</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="NkhmyrJImp">
+              <Index>40</Index>
+            </FieldAp>
+            <FieldAp>
+              <Id>U5gmI6Vxdh</Id>
+              <FieldId>U5gmI6Vxdh</FieldId>
+              <Index>41</Index>
+              <Name>勾兑单据名称</Name>
+              <Key>cmhk_blendbillname</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp action="edit" oid="bOoWOuyM20">
+              <Index>42</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="7NSS7Llqsv">
+              <Index>43</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="X5BpLSjn5b">
+              <Index>44</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="SrRbWokqPu">
+              <Index>46</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="gfq9Bvcd2l">
+              <Index>47</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="diL9OT26sA">
+              <Index>50</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="sI3522Kova">
+              <Index>51</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="mZkUywPr1m">
+              <Index>58</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="91YYVZVrCU">
+              <Index>60</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="F1SAIwIkIx">
+              <Index>61</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="4poMoKJpk6">
+              <Index>62</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="d937dgVWYf">
+              <Index>63</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="d3wXHTf4ll">
+              <Index>66</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="Cd43YbNvan">
+              <Index>67</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="Umq3qsJ2q4">
+              <Index>68</Index>
+            </FieldAp>
+            <FieldAp>
+              <Id>Y1iGo2akSX</Id>
+              <FieldId>Y1iGo2akSX</FieldId>
+              <Index>70</Index>
+              <Name>当前处理人</Name>
+              <Key>cmhk_curapprover</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp action="edit" oid="Jyk221fCsx">
+              <Index>71</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="OSI6Ki0QI1">
+              <Index>72</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="xQIqG2qGDW">
+              <Index>73</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="31k4bqTKlX">
+              <Index>74</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="pTr6uLA2VC">
+              <Index>75</Index>
+            </FieldAp>
+            <FieldAp>
+              <Id>M2MwxK2OtJ</Id>
+              <FieldId>M2MwxK2OtJ</FieldId>
+              <Index>76</Index>
+              <Name>星瀚凭证号</Name>
+              <Key>cmhk_cosvoucherno</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>WMhqr51HGA</Id>
+              <FieldId>WMhqr51HGA</FieldId>
+              <Index>77</Index>
+              <Name>核算凭证号</Name>
+              <Key>cmhk_assvoucherno</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>mghgzIJed7</Id>
+              <FieldId>mghgzIJed7</FieldId>
+              <Index>78</Index>
+              <Name>参与认领用户</Name>
+              <Key>claimusers</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>5HtVugQ7Mm</Id>
+              <FieldId>5HtVugQ7Mm</FieldId>
+              <Index>80</Index>
+              <Name>疑似退票</Name>
+              <Key>cmhk_isrefundable</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>hVcz3WAPwZ</Id>
+              <FieldId>hVcz3WAPwZ</FieldId>
+              <Index>81</Index>
+              <Name>付款单号</Name>
+              <Key>cmhk_linked_paybill</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>2RJc4yZng0</Id>
+              <FieldId>2RJc4yZng0</FieldId>
+              <Index>82</Index>
+              <Name>结算方式</Name>
+              <Key>settletype</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>qoA0YZ2w4B</Id>
+              <FieldId>qoA0YZ2w4B</FieldId>
+              <Index>83</Index>
+              <Name>上游单据编号</Name>
+              <Key>cmhk_preinvoicebill</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>aH0k6SIU6S</Id>
+              <FieldId>aH0k6SIU6S</FieldId>
+              <Index>84</Index>
+              <Name>操作类型</Name>
+              <Key>egrrreceiptstatus</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>bIPCFWIdEC</Id>
+              <FieldId>bIPCFWIdEC</FieldId>
+              <Index>85</Index>
+              <Name>实收金额</Name>
+              <Key>amountfield</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>hpjazX8jGc</Id>
+              <FieldId>hpjazX8jGc</FieldId>
+              <Index>86</Index>
+              <Name>收款类型</Name>
+              <Key>egrrreceipttype</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>rCBMcTszkr</Id>
+              <FieldId>rCBMcTszkr</FieldId>
+              <Index>87</Index>
+              <Name>影像编码</Name>
+              <Key>imageno</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>UOMb67vp50</Id>
+              <FieldId>UOMb67vp50</FieldId>
+              <Index>88</Index>
+              <Name>往来类型</Name>
+              <Key>payertype</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>O49TSNIJzz</Id>
+              <FieldId>O49TSNIJzz</FieldId>
+              <Index>89</Index>
+              <Name>bms下发状态</Name>
+              <Key>bmsstatus</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>gq6l2MnDl5</Id>
+              <FieldId>gq6l2MnDl5</FieldId>
+              <Index>90</Index>
+              <Name>预分类类型</Name>
+              <Key>classificationtype</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>ltGyjEMi4q</Id>
+              <FieldId>ltGyjEMi4q</FieldId>
+              <Index>91</Index>
+              <Name>BMS状态</Name>
+              <Key>bms</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>mzQ1LQrQ5M</Id>
+              <FieldId>mzQ1LQrQ5M</FieldId>
+              <Index>92</Index>
+              <Name>核销状态</Name>
+              <Key>egrrwriteoffstatus</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>TGXyRdPFhG</Id>
+              <FieldId>TGXyRdPFhG</FieldId>
+              <Index>93</Index>
+              <Name>是否已传电子回单</Name>
+              <Key>ifimageend</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>3LYO5N08rS</Id>
+              <FieldId>3LYO5N08rS</FieldId>
+              <Index>94</Index>
+              <Name>已勾兑金额</Name>
+              <Key>blended_amount</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Lock>submit,audit,new,edit</Lock>
+              <Id>eirA73yRhx</Id>
+              <FieldId>eirA73yRhx</FieldId>
+              <Index>95</Index>
+              <Name>勾兑单据已审核</Name>
+              <Key>blend_bill_audit</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>5ApwMcwSEx</Id>
+              <FieldId>5ApwMcwSEx</FieldId>
+              <Index>96</Index>
+              <Name>锁定取消入账单据</Name>
+              <Key>lock_cancel_check_bill</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>i1RSielDwM</Id>
+              <FieldId>i1RSielDwM</FieldId>
+              <Index>97</Index>
+              <Name>原系统代码</Name>
+              <Key>cmhk_originalsys</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>7O1pw3BXFX</Id>
+              <FieldId>7O1pw3BXFX</FieldId>
+              <Index>98</Index>
+              <Name>手工收款类型</Name>
+              <Key>cmhk_frecievingtype</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp>
+              <Id>w29qt0fODE</Id>
+              <FieldId>w29qt0fODE</FieldId>
+              <Index>99</Index>
+              <Name>是否已执行疑似退票匹配</Name>
+              <Key>cmhk_isexecutedmatch</Key>
+              <ParentId>mqK0FWAH2I</ParentId>
+            </FieldAp>
+            <FieldAp action="edit" oid="7FTEFhdGS3">
+              <Index>14</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="qEc7qC2Ga0">
+              <Index>15</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="rOtbdatGie">
+              <Index>16</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="bqPEWPMJAE">
+              <Index>17</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="q2zcmfReiO">
+              <Index>18</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="DHj54QxPUU">
+              <Index>20</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="Ds9eGyq4mm">
+              <Index>21</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="JZSQQ98ta5">
+              <Index>22</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="OZ8MLJ3Xgm">
+              <Index>24</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="ql1z7CtiuO">
+              <Index>26</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="Zqm8yHklNk">
+              <Index>30</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="oayLAc3Tqb">
+              <Index>31</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="fc1yeelKrK">
+              <Index>49</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="abjMAucVaQ">
+              <Index>52</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="TnJ6QkIqiK">
+              <Index>53</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="rfpWfHVEof">
+              <Index>54</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="sEUyS4vJvH">
+              <Index>55</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="DcyFib5Ffo">
+              <Index>56</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="BBHJn2C5vm">
+              <Index>57</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="mMwK5bOfIG">
+              <Index>59</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="ZgtASnLVay">
+              <Index>64</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="elFjbuteQ9">
+              <Index>65</Index>
+            </FieldAp>
+            <FieldAp action="edit" oid="T4b5ZO3Eqs">
+              <Index>79</Index>
+            </FieldAp>
+            <AdvConAp>
+              <Collapsible>true</Collapsible>
+              <Id>KU28EIhcN3</Id>
+              <Grow>0</Grow>
+              <Shrink>0</Shrink>
+              <Index>3</Index>
+              <BackColor>@container-bg-color</BackColor>
+              <Name>操作明细</Name>
+              <Key>fs_confirmdetail</Key>
+              <ParentId>sb5ReliwR1</ParentId>
+            </AdvConAp>
+            <AttachmentPanelAp action="edit" oid="rrz4n5821A">
+              <Index>4</Index>
+            </AttachmentPanelAp>
+            <FieldAp action="edit" oid="adizyvTTvR">
+              <Index>12</Index>
+            </FieldAp>
+            <FieldAp>
+              <Id>Yv3dyX4Tma</Id>
+              <FieldId>Yv3dyX4Tma</FieldId>
+              <Index>18</Index>
+              <Name>EAS银行交易明细ID</Name>
+              <Key>ceasbankdetailid_ext</Key>
+              <ParentId>xTQZ9d8tHa</ParentId>
+            </FieldAp>
+            <EntryAp>
+              <EntryId>0jr6U2CUcf</EntryId>
+              <ShowSeq>true</ShowSeq>
+              <Id>0jr6U2CUcf</Id>
+              <Name>操作明细</Name>
+              <PageType/>
+              <Key>confirmdetail</Key>
+              <ParentId>yYB2Q8vdPy</ParentId>
+            </EntryAp>
+          </Items>
+        </FormMetadata>
+      </DataXml>
+      <ModifierId>1037628418675471360</ModifierId>
+      <EntityId>2QV6G2WMD822</EntityId>
+      <ModelType>BillFormModel</ModelType>
+      <Isv>8b4t</Isv>
+      <Version>1795579325499</Version>
+      <ParentId>10V385/GZYBB</ParentId>
+      <MasterId>10V385/GZYBB</MasterId>
+      <Number>8b4t_bei_intelrec_ext</Number>
+      <BizappId>2P5PS4V2O0LW</BizappId>
+      <IsvSign>QfWpt5VZ+XCLR6uLGXD0obRfS6cB58lC7pJBFYj15Usp1OThrMx33jHVQaO4uWC6FgXeEk0yzyyz7wglDx9lLDMRjMOnKnne0NO97Eunq8UEg0qYWDvUuZed9Hg1Yh3giopDoRvQvTXc9AlomasNNRXc2lIg3QD5AH1hqTSZx6U=</IsvSign>
+      <Id>2QV6G2WMD822</Id>
+      <InheritPath>00305e8b000006ac,ab7efc31000010ac,/J=4URV8VJ4RNONLANG,/LDWX+FYE=WKNONLANG,/NUIQU6BEI5XNONLANG,/O5ZTS+Y+NLE,0732DJ+FIQ/W,10V385/GZYBB</InheritPath>
+    </DesignFormMeta>
+    <DesignEntityMeta>
+      <DevType>2</DevType>
+      <ModifyDate>1795579327000</ModifyDate>
+      <DataXml>
+        <EntityMetadata>
+          <DevType>2</DevType>
+          <Isv>8b4t</Isv>
+          <Id>2QV6G2WMD822</Id>
+          <ParentId>10V385/GZYBB</ParentId>
+          <MasterId>10V385/GZYBB</MasterId>
+          <BizappId>2P5PS4V2O0LW</BizappId>
+          <InheritPath>00305e8b000006ac,ab7efc31000010ac,/J=4URV8VJ4RNONLANG,/LDWX+FYE=WKNONLANG,/NUIQU6BEI5XNONLANG,/O5ZTS+Y+NLE,0732DJ+FIQ/W,10V385/GZYBB</InheritPath>
+          <Items>
+            <BillEntity action="edit" oid="00305e8b000007ac">
+              <PermissionDimension>
+                <PermissionDimension>
+                  <Id>PCnFWEZc</Id>
+                </PermissionDimension>
+              </PermissionDimension>
+              <PermissionControl>
+                <PermissionControl>
+                  <Id>B1oRsDsN</Id>
+                </PermissionControl>
+              </PermissionControl>
+              <PermissionItems>
+                <PermissionItem action="edit" oid="0PV8825N0C15">
+                  <Index>16</Index>
+                </PermissionItem>
+                <PermissionItem action="edit" oid="06V7QCE9=NAB">
+                  <Index>14</Index>
+                </PermissionItem>
+                <PermissionItem>
+                  <ItemId>4KS+KCGEA=QB</ItemId>
+                  <Index>19</Index>
+                </PermissionItem>
+              </PermissionItems>
+              <Operations>
+                <Operation action="edit" oid="/U7IABUUNCDR">
+                  <Name>查看回单</Name>
+                </Operation>
+                <Operation action="edit" oid="03X53XBISSR0">
+                  <Plugins>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>cmhk.tmc.bei.opplugin.IntelrecDohandOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>根据费用全局配置跳过校验</Description>
+                    </Plugin>
+                  </Plugins>
+                  <Validations>
+                    <ConditionValidation>
+                      <Expression>crosscheck_ext = true</Expression>
+                      <Description>合法性校验：已被勾对流水不允许手动匹配收款单</Description>
+                      <Message>已被勾对流水不允许手动匹配收款单</Message>
+                      <TrueThrow>true</TrueThrow>
+                      <RuleType>FormValidate</RuleType>
+                      <Id>5ND10UOSMZDV</Id>
+                    </ConditionValidation>
+                    <ConditionValidation>
+                      <Expression>accountbank.bankaccountnumber = '44201502800052530483'</Expression>
+                      <Description>合法性校验-招商港口华南营运母账户需增加校验，强控不允许进行收付款认领</Description>
+                      <Message>此账户为母账户，不允许进行操作</Message>
+                      <Enabled>true</Enabled>
+                      <TrueThrow>true</TrueThrow>
+                      <RuleType>FormValidate</RuleType>
+                      <Id>6+MDLBZIZVCS</Id>
+                      <PreCondition>
+                        <PreCondition>
+                          <RuleCondition>company.number = '0687'</RuleCondition>
+                          <Id>6+MDKPNEEFEY</Id>
+                          <RuleDescription>招商港口华南营运组织</RuleDescription>
+                        </PreCondition>
+                      </PreCondition>
+                    </ConditionValidation>
+                  </Validations>
+                </Operation>
+                <Operation action="edit" oid="03X5IVSSMV9C">
+                  <Plugins>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>cmhk.tmc.bei.opplugin.EasClaimExtOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>“EAS85认领”，星瀚控制该类型不允许操作：取消匹配、取消入账</Description>
+                      <RowKey>1</RowKey>
+                    </Plugin>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>cmhk.tmc.bei.opplugin.RecCancelOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>收款入账中心点击【取消入账】时删除全量收款单据</Description>
+                      <RowKey>2</RowKey>
+                    </Plugin>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>cmhk.tmc.bei.opplugin.RecCancelClearRecivingTypeOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>取消入账清空手工收款类型</Description>
+                      <RowKey>3</RowKey>
+                    </Plugin>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>kd.cmhk.ext.opplugin.cas.BeiTransDetailCancelMatchOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>取消匹配/取消入账 回写接收单据流水分录</Description>
+                      <RowKey>4</RowKey>
+                    </Plugin>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>kd.cmhk.oversea.opplugin.cas.FlowBillCancelRecedingOpPlugin</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>取消入账回写勾兑单据入账状态</Description>
+                      <RowKey>5</RowKey>
+                    </Plugin>
+                  </Plugins>
+                  <Validations>
+                    <DynamicValidation>
+                      <RuleType>DynamicValidate</RuleType>
+                      <Description>收款入账中心-取消入账验证器。针对 锁定取消入账单据 为业务收款单的单据，不允许取消入账</Description>
+                      <Id>4SD=OK/FTCYP</Id>
+                      <RunClass>kd.cmhk.zssk.opplugin.validator.TransactionCancelValidator</RunClass>
+                      <Enabled>true</Enabled>
+                    </DynamicValidation>
+                  </Validations>
+                </Operation>
+                <Operation action="edit" oid="0O/3I+XUDBTQ">
+                  <Plugins>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>cmhk.tmc.bei.opplugin.IntelrecDohandOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>根据费用全局配置跳过校验</Description>
+                    </Plugin>
+                  </Plugins>
+                  <Validations>
+                    <ConditionValidation>
+                      <Expression>crosscheck_ext = true</Expression>
+                      <Description>合法性校验：已被勾对流水不允许操作自动生成收款单</Description>
+                      <Message>已被勾对流水不允许操作自动生成收款单</Message>
+                      <TrueThrow>true</TrueThrow>
+                      <RuleType>FormValidate</RuleType>
+                      <Id>5ND0MUO+B70Q</Id>
+                    </ConditionValidation>
+                    <ConditionValidation>
+                      <Expression>accountbank.bankaccountnumber = '44201502800052530483'</Expression>
+                      <Description>合法性校验-招商港口华南营运母账户需增加校验，强控不允许进行收付款认领</Description>
+                      <Message>此账户为母账户，不允许进行操作</Message>
+                      <Enabled>true</Enabled>
+                      <TrueThrow>true</TrueThrow>
+                      <RuleType>FormValidate</RuleType>
+                      <Id>6+MD9XGWUJI+</Id>
+                      <PreCondition>
+                        <PreCondition>
+                          <RuleCondition>company.number = '0687'</RuleCondition>
+                          <Id>6+MD9BNWT+KX</Id>
+                          <RuleDescription>招商港口华南营运组织</RuleDescription>
+                        </PreCondition>
+                      </PreCondition>
+                    </ConditionValidation>
+                  </Validations>
+                </Operation>
+                <Operation action="edit" oid="0O/3L96A0K0D">
+                  <Plugins>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>cmhk.tmc.bei.opplugin.IntelrecDohandOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>已被勾对流水不允许手工入账</Description>
+                    </Plugin>
+                  </Plugins>
+                  <Validations>
+                    <ConditionValidation>
+                      <Expression>classificationtype = '0'</Expression>
+                      <Description>合法性校验</Description>
+                      <Message>业务收款不允许手工认领，请修改预分类类型后再认领</Message>
+                      <Enabled>true</Enabled>
+                      <TrueThrow>true</TrueThrow>
+                      <RuleType>FormValidate</RuleType>
+                      <Id>4KXA658UXSMJ</Id>
+                    </ConditionValidation>
+                    <ConditionValidation>
+                      <Expression>crosscheck_ext = true</Expression>
+                      <Description>合法性校验：已被勾对流水不允许手工入账</Description>
+                      <Message>已被勾对流水不允许手工入账</Message>
+                      <TrueThrow>true</TrueThrow>
+                      <RuleType>FormValidate</RuleType>
+                      <Id>5ND0SU/3BAQ1</Id>
+                    </ConditionValidation>
+                    <ConditionValidation>
+                      <Expression>accountbank.bankaccountnumber = '44201502800052530483'</Expression>
+                      <Description>合法性校验-招商港口华南营运母账户需增加校验，强控不允许进行收付款认领</Description>
+                      <Message>此账户为母账户，不允许进行操作</Message>
+                      <Enabled>true</Enabled>
+                      <TrueThrow>true</TrueThrow>
+                      <RuleType>FormValidate</RuleType>
+                      <Id>6+MDFTHRWQRQ</Id>
+                      <PreCondition>
+                        <PreCondition>
+                          <RuleCondition>company.number = '0687'</RuleCondition>
+                          <Id>6+MDC801QLFX</Id>
+                          <RuleDescription>招商港口华南营运组织</RuleDescription>
+                        </PreCondition>
+                      </PreCondition>
+                    </ConditionValidation>
+                  </Validations>
+                </Operation>
+                <Operation action="edit" oid="0O/3RWM69FL6">
+                  <Plugins>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>cmhk.tmc.bei.opplugin.EasClaimExtOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>“EAS85认领”，星瀚控制该类型不允许操作：取消匹配、取消入账</Description>
+                      <RowKey>1</RowKey>
+                    </Plugin>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>kd.cmhk.ext.opplugin.cas.BeiTransDetailCancelMatchOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>取消匹配回写接收单据流水分录</Description>
+                      <RowKey>2</RowKey>
+                    </Plugin>
+                  </Plugins>
+                </Operation>
+                <Operation action="edit" oid="13MX79OEYAZ/">
+                  <Plugins>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>kd.cmhk.ext.opplugin.cas.BeiTransDetailWriteBackReceiveBillOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>流水反写接收单据</Description>
+                      <RowKey>1</RowKey>
+                    </Plugin>
+                  </Plugins>
+                </Operation>
+                <Operation action="edit" oid="0O/B8FK1G0SZ">
+                  <Plugins>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>cmhk.tmc.bei.opplugin.IntelrecDohandOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>根据费用全局配置跳过校验</Description>
+                    </Plugin>
+                  </Plugins>
+                  <Validations>
+                    <ConditionValidation>
+                      <Expression>crosscheck_ext = true</Expression>
+                      <Description>合法性校验：已被勾对流水不允许自动匹配收款单</Description>
+                      <Message>已被勾对流水不允许自动匹配收款单</Message>
+                      <TrueThrow>true</TrueThrow>
+                      <RuleType>FormValidate</RuleType>
+                      <Id>5ND0WB3KHA6Y</Id>
+                    </ConditionValidation>
+                    <ConditionValidation>
+                      <Expression>accountbank.bankaccountnumber = '44201502800052530483'</Expression>
+                      <Description>合法性校验-招商港口华南营运母账户需增加校验，强控不允许进行收付款认领</Description>
+                      <Message>此账户为母账户，不允许进行操作</Message>
+                      <Enabled>true</Enabled>
+                      <TrueThrow>true</TrueThrow>
+                      <RuleType>FormValidate</RuleType>
+                      <Id>6+MDIO15H5E3</Id>
+                      <PreCondition>
+                        <PreCondition>
+                          <RuleCondition>company.number = '0687'</RuleCondition>
+                          <Id>6+MDI3NBCV/9</Id>
+                          <RuleDescription>招商港口华南营运组织</RuleDescription>
+                        </PreCondition>
+                      </PreCondition>
+                    </ConditionValidation>
+                  </Validations>
+                </Operation>
+                <Operation action="edit" oid="11RQ31C1RBU+">
+                  <Plugins>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>cmhk.tmc.bei.opplugin.IntelrecDohandOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>根据费用全局配置跳过校验</Description>
+                    </Plugin>
+                  </Plugins>
+                  <OpBizRules>
+                    <OpBizRuleElement>
+                      <PreconditionDesc/>
+                      <Precondition/>
+                      <RuleType>IntellCanExecute</RuleType>
+                      <Name>需要执行智能核算</Name>
+                      <Id>35YF/JQH7RF8</Id>
+                      <Key>intellcanexecute</Key>
+                    </OpBizRuleElement>
+                  </OpBizRules>
+                  <Validations>
+                    <ConditionValidation>
+                      <Expression>crosscheck_ext = true</Expression>
+                      <Description>合法性校验：已被勾对流水不允许通知认领</Description>
+                      <Message>已被勾对流水不允许通知认领</Message>
+                      <TrueThrow>true</TrueThrow>
+                      <RuleType>FormValidate</RuleType>
+                      <Id>5ND0HAG76NK7</Id>
+                    </ConditionValidation>
+                  </Validations>
+                </Operation>
+                <Operation action="edit" oid="1AJMK3LEKXAP">
+                  <Name>通知认领（测试）</Name>
+                </Operation>
+                <Operation action="edit" oid="426KQ33STREP">
+                  <Plugins>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>cmhk.tmc.bei.opplugin.IntelrecDohandOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>根据费用全局配置跳过校验</Description>
+                      <RowKey>1</RowKey>
+                    </Plugin>
+                  </Plugins>
+                  <Validations>
+                    <ConditionValidation>
+                      <Expression>accountbank.bankaccountnumber = '44201502800052530483'</Expression>
+                      <Description>合法性校验-招商港口华南营运母账户需增加校验，强控不允许进行收付款认领</Description>
+                      <Message>此账户为母账户，不允许进行操作</Message>
+                      <Enabled>true</Enabled>
+                      <TrueThrow>true</TrueThrow>
+                      <RuleType>FormValidate</RuleType>
+                      <Id>6/M+74SWBGSM</Id>
+                      <PreCondition>
+                        <PreCondition>
+                          <RuleCondition>company.number = '0687'</RuleCondition>
+                          <Id>6/M+6JIF80UZ</Id>
+                          <RuleDescription>招商港口华南营运组织</RuleDescription>
+                        </PreCondition>
+                      </PreCondition>
+                    </ConditionValidation>
+                  </Validations>
+                </Operation>
+                <Operation>
+                  <ConfirmMsg/>
+                  <Name>修改</Name>
+                  <OperationType>modify</OperationType>
+                  <Id>3UHFKBQHZ0C9</Id>
+                  <SuccessMsg/>
+                  <Key>modify</Key>
+                </Operation>
+                <Operation>
+                  <ConfirmMsg/>
+                  <Name>空操作</Name>
+                  <OperationType>donothing</OperationType>
+                  <Id>3YBQAYK4QAPJ</Id>
+                  <SuccessMsg/>
+                  <Key>donothing</Key>
+                </Operation>
+                <Operation>
+                  <ConfirmMsg/>
+                  <Parameter>
+                    <PushParameter>
+                      <TargetBill>cas_recbill</TargetBill>
+                      <HidePushForm>true</HidePushForm>
+                      <RuleId>@all</RuleId>
+                    </PushParameter>
+                  </Parameter>
+                  <Name>下推</Name>
+                  <OperationType>push</OperationType>
+                  <Id>4ECQ9ELIB+IS</Id>
+                  <SuccessMsg/>
+                  <Key>push</Key>
+                </Operation>
+                <Operation>
+                  <ConfirmMsg/>
+                  <Parameter>
+                    <NewEntryParameter>
+                      <EntryId>0jr6U2CUcf</EntryId>
+                    </NewEntryParameter>
+                  </Parameter>
+                  <Name>新增分录</Name>
+                  <OperationType>newentry</OperationType>
+                  <Id>4JNIQO3Q8QN4</Id>
+                  <SuccessMsg/>
+                  <Key>newentry</Key>
+                </Operation>
+                <Operation>
+                  <ConfirmMsg/>
+                  <Parameter>
+                    <EntryOpParameter>
+                      <EntryId>0jr6U2CUcf</EntryId>
+                    </EntryOpParameter>
+                  </Parameter>
+                  <Name>删除分录</Name>
+                  <OperationType>deleteentry</OperationType>
+                  <Id>4JNISJXH4VFP</Id>
+                  <SuccessMsg/>
+                  <Key>deleteentry</Key>
+                </Operation>
+                <Operation>
+                  <PermissionItem>
+                    <PermissionItem>
+                      <ItemId>4KS+KCGEA=QB</ItemId>
+                      <Index>0</Index>
+                    </PermissionItem>
+                  </PermissionItem>
+                  <ConfirmMsg/>
+                  <PermissionItemId>4KS+KCGEA=QB</PermissionItemId>
+                  <Name>修改预分类类型</Name>
+                  <OperationType>donothing</OperationType>
+                  <Id>4JNQQ9+7DYB5</Id>
+                  <SuccessMsg/>
+                  <Key>updatetype</Key>
+                </Operation>
+                <Operation>
+                  <OpBizRules>
+                    <OpBizRuleElement>
+                      <PreconditionDesc/>
+                      <Precondition/>
+                      <RuleType>IntellCanExecute</RuleType>
+                      <Name>需要执行智能核算</Name>
+                      <Id>4M55UCSYB/SI</Id>
+                      <Key>intellcanexecute</Key>
+                    </OpBizRuleElement>
+                  </OpBizRules>
+                  <ConfirmMsg/>
+                  <Parameter>
+                    <PushAndSaveParameter>
+                      <TargetBill>cas_recbill</TargetBill>
+                      <TargetOperation>submit</TargetOperation>
+                      <RuleId>2109603120031063040</RuleId>
+                    </PushAndSaveParameter>
+                  </Parameter>
+                  <Name>下推收款（报账单勾兑的流水）</Name>
+                  <OperationType>pushandsave</OperationType>
+                  <Id>4M55UI+1ANKD</Id>
+                  <SuccessMsg/>
+                  <Key>pushandsave_rec</Key>
+                </Operation>
+                <Operation>
+                  <OpBizRules>
+                    <OpBizRuleElement>
+                      <PreconditionDesc/>
+                      <Precondition/>
+                      <RuleType>IntellCanExecute</RuleType>
+                      <Name>需要执行智能核算</Name>
+                      <Id>4MDINUU556GY</Id>
+                      <Key>intellcanexecute</Key>
+                    </OpBizRuleElement>
+                  </OpBizRules>
+                  <ConfirmMsg/>
+                  <Parameter>
+                    <PushAndSaveParameter>
+                      <TargetBill>cas_recbill</TargetBill>
+                      <TargetOperation>submit</TargetOperation>
+                      <RuleId>2111829214121617408</RuleId>
+                    </PushAndSaveParameter>
+                  </Parameter>
+                  <Name>外运_下推收款</Name>
+                  <OperationType>pushandsave</OperationType>
+                  <Id>4MDIO7FR38P3</Id>
+                  <SuccessMsg/>
+                  <Key>pushandsave_wy</Key>
+                </Operation>
+                <Operation>
+                  <ConfirmMsg/>
+                  <Parameter>
+                    <SaveParameter>
+                      <AfterOperation/>
+                      <StatusFieldId/>
+                    </SaveParameter>
+                  </Parameter>
+                  <Name>保存（海外）</Name>
+                  <LogEnable>true</LogEnable>
+                  <OperationType>save</OperationType>
+                  <Id>5/3FTUA71Q/9</Id>
+                  <SuccessMsg/>
+                  <Key>save_oversea</Key>
+                </Operation>
+                <Operation>
+                  <Plugins>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>kd.cmhk.ext.opplugin.cas.BeiTransDetailWriteBackReceiveBillOp</ClassName>
+                      <Enabled>true</Enabled>
+                      <BizAppId/>
+                      <Description>流水反写接收单据</Description>
+                    </Plugin>
+                  </Plugins>
+                  <ConfirmMsg/>
+                  <Name>流水反写接收单据</Name>
+                  <LogEnable>true</LogEnable>
+                  <OperationType>donothing</OperationType>
+                  <Id>5HCN9KD80ZIW</Id>
+                  <SuccessMsg/>
+                  <Key>write_back_rec</Key>
+                </Operation>
+                <Operation>
+                  <Plugins>
+                    <Plugin>
+                      <FPK/>
+                      <ClassName>kd.cmhk.ext.opplugin.TicketRefundMatchingOp</ClassName>
+                      <BizAppId/>
+                      <Description>是否疑似退票智能执行方案操作代码</Description>
+                    </Plugin>
+                  </Plugins>
+                  <OpBizRules>
+                    <OpBizRuleElement>
+                      <PreconditionDesc/>
+                      <Precondition/>
+                      <RuleType>IntellCanExecute</RuleType>
+                      <Name>需要执行智能核算</Name>
+                      <Id>5IGUBMXT=GJP</Id>
+                      <Key>intellcanexecute</Key>
+                    </OpBizRuleElement>
+                  </OpBizRules>
+                  <ConfirmMsg/>
+                  <Name>手工匹配疑似退票(执行方案专用)</Name>
+                  <OperationType>donothing</OperationType>
+                  <Id>5IGTZCZ2EPVA</Id>
+                  <SuccessMsg/>
+                  <Key>refund_v2</Key>
+                </Operation>
+              </Operations>
+              <Id>2QV6G2WMD822</Id>
+              <Key>8b4t_bei_intelrec_ext</Key>
+            </BillEntity>
+            <OrgField action="edit" oid="4UZq1n986e">
+              <RefProps>
+                <RefProp>
+                  <Name>fcomment</Name>
+                </RefProp>
+                <RefProp>
+                  <Name>country.id</Name>
+                </RefProp>
+                <RefProp>
+                  <Name>country.number</Name>
+                </RefProp>
+                <RefProp>
+                  <Name>country.fullname</Name>
+                </RefProp>
+                <RefProp>
+                  <Name>country.name</Name>
+                </RefProp>
+                <RefProp action="remove" oid="orgpattern.patterntype"/>
+              </RefProps>
+            </OrgField>
+            <BasedataField action="edit" oid="wPLvSVgtPb">
+              <RefProps>
+                <RefProp>
+                  <Name>issetbankinterface</Name>
+                </RefProp>
+                <RefProp>
+                  <Name>org.number</Name>
+                </RefProp>
+                <RefProp>
+                  <Name>org.name</Name>
+                </RefProp>
+                <RefProp>
+                  <Name>bankinterface</Name>
+                </RefProp>
+              </RefProps>
+            </BasedataField>
+            <ComboField action="edit" oid="dXmKb7nd1q">
+              <Name>入账状态</Name>
+              <Items>
+                <ComboItem action="edit" oid="3">
+                  <Caption>已入账</Caption>
+                </ComboItem>
+                <ComboItem action="edit" oid="0">
+                  <Caption>待入账</Caption>
+                </ComboItem>
+                <ComboItem action="edit" oid="1">
+                  <Caption>入账中</Caption>
+                </ComboItem>
+              </Items>
+            </ComboField>
+            <ComboField action="edit" oid="1ZiZCK1cs8">
+              <Name>入账方式</Name>
+              <Items>
+                <ComboItem>
+                  <Caption>EAS85认领</Caption>
+                  <Value>eas85</Value>
+                  <Seq>8</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>EAS80认领</Caption>
+                  <Value>eas80</Value>
+                  <Seq>9</Seq>
+                </ComboItem>
+              </Items>
+            </ComboField>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>Yv3dyX4Tma</Id>
+              <Name>EAS银行交易明细ID</Name>
+              <FieldName>fk_easbankdetailid_ext</FieldName>
+              <Key>ceasbankdetailid_ext</Key>
+            </TextField>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>Y1iGo2akSX</Id>
+              <Name>当前处理人</Name>
+              <FieldName>fk_cmhk_curapprover</FieldName>
+              <Key>cmhk_curapprover</Key>
+            </TextField>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>M2MwxK2OtJ</Id>
+              <Name>星瀚凭证号</Name>
+              <FieldName>fk_cmhk_cosvoucherno</FieldName>
+              <Key>cmhk_cosvoucherno</Key>
+            </TextField>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>WMhqr51HGA</Id>
+              <Name>核算凭证号</Name>
+              <FieldName>fk_cmhk_assvoucherno</FieldName>
+              <Key>cmhk_assvoucherno</Key>
+            </TextField>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>mghgzIJed7</Id>
+              <Name>参与认领用户</Name>
+              <FieldName>fk_claimusers</FieldName>
+              <Key>claimusers</Key>
+            </TextField>
+            <CheckBoxField>
+              <FieldName>fk_isrefundable</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>5HtVugQ7Mm</Id>
+              <Key>cmhk_isrefundable</Key>
+              <Name>疑似退票</Name>
+            </CheckBoxField>
+            <BasedataField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>2RJc4yZng0</Id>
+              <LableHyperlink>false</LableHyperlink>
+              <DefValue/>
+              <Name>结算方式</Name>
+              <FieldName>fsettlettypeid</FieldName>
+              <Key>settletype</Key>
+              <RefLayout/>
+              <BaseEntityId>44805d0e000000ac</BaseEntityId>
+            </BasedataField>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>qoA0YZ2w4B</Id>
+              <Name>上游单据编号</Name>
+              <FieldName>fk_preinvoicebill</FieldName>
+              <Key>cmhk_preinvoicebill</Key>
+            </TextField>
+            <BasedataField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>hVcz3WAPwZ</Id>
+              <LableHyperlink>false</LableHyperlink>
+              <DefValue/>
+              <Name>付款单号</Name>
+              <FieldName>fpaybill</FieldName>
+              <Key>cmhk_linked_paybill</Key>
+              <RefLayout/>
+              <BaseEntityId>2JCG+RFBIJ4Y</BaseEntityId>
+            </BasedataField>
+            <ComboField>
+              <FieldName>fegrrreceiptstatus</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>aH0k6SIU6S</Id>
+              <Key>egrrreceiptstatus</Key>
+              <Name>操作类型</Name>
+              <Items>
+                <ComboItem>
+                  <Caption>已认领</Caption>
+                  <Value>0</Value>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>已打回</Caption>
+                  <Value>1</Value>
+                  <Seq>1</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>未核销</Caption>
+                  <Value>2</Value>
+                  <Seq>2</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>部分核销</Caption>
+                  <Value>3</Value>
+                  <Seq>3</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>已核销</Caption>
+                  <Value>4</Value>
+                  <Seq>4</Seq>
+                </ComboItem>
+              </Items>
+            </ComboField>
+            <AmountField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>bIPCFWIdEC</Id>
+              <DefValue>0</DefValue>
+              <Name>实收金额</Name>
+              <FieldName>frecamount</FieldName>
+              <Key>amountfield</Key>
+            </AmountField>
+            <BasedataField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>hpjazX8jGc</Id>
+              <LableHyperlink>false</LableHyperlink>
+              <DefValue/>
+              <Name>收款类型</Name>
+              <FieldName>freceipttype</FieldName>
+              <Key>egrrreceipttype</Key>
+              <RefLayout/>
+              <BaseEntityId>3034ae12000000ac</BaseEntityId>
+            </BasedataField>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>rCBMcTszkr</Id>
+              <Name>影像编码</Name>
+              <MaxLength>2000</MaxLength>
+              <FieldName>fimageno</FieldName>
+              <Key>imageno</Key>
+            </TextField>
+            <ComboField>
+              <FieldName>fpayertypeid</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>UOMb67vp50</Id>
+              <Key>payertype</Key>
+              <Name>往来类型</Name>
+              <Items>
+                <ComboItem>
+                  <Caption>客户</Caption>
+                  <Value>bd_customer</Value>
+                </ComboItem>
+                <ComboItem>
+                  <ItemVisible>false</ItemVisible>
+                  <Caption>供应商</Caption>
+                  <Value>bd_supplier</Value>
+                  <Seq>1</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <ItemVisible>false</ItemVisible>
+                  <Caption>公司</Caption>
+                  <Value>bos_org</Value>
+                  <Seq>2</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>职员</Caption>
+                  <Value>bos_user</Value>
+                  <Seq>3</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>其他</Caption>
+                  <Value>other</Value>
+                  <Seq>4</Seq>
+                </ComboItem>
+              </Items>
+            </ComboField>
+            <ComboField>
+              <FieldName>fbmsstatus</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>O49TSNIJzz</Id>
+              <Key>bmsstatus</Key>
+              <Name>bms下发状态</Name>
+              <Items>
+                <ComboItem>
+                  <Caption>未下发</Caption>
+                  <Value>0</Value>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>已下发</Caption>
+                  <Value>1</Value>
+                  <Seq>1</Seq>
+                </ComboItem>
+              </Items>
+            </ComboField>
+            <ComboField>
+              <FieldName>fbms</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>ltGyjEMi4q</Id>
+              <Key>bms</Key>
+              <Name>BMS状态</Name>
+              <Items>
+                <ComboItem>
+                  <Caption>已下发</Caption>
+                  <Value>1</Value>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>已核销</Caption>
+                  <Value>2</Value>
+                  <Seq>1</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>已打回</Caption>
+                  <Value>3</Value>
+                  <Seq>2</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>部分核销</Caption>
+                  <Value>4</Value>
+                  <Seq>3</Seq>
+                </ComboItem>
+              </Items>
+            </ComboField>
+            <ComboField>
+              <FieldName>fegrrwriteoffstatus</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>mzQ1LQrQ5M</Id>
+              <Key>egrrwriteoffstatus</Key>
+              <Name>核销状态</Name>
+              <Items>
+                <ComboItem>
+                  <Caption>未核销</Caption>
+                  <Value>0</Value>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>部分核销</Caption>
+                  <Value>1</Value>
+                  <Seq>1</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>已核销</Caption>
+                  <Value>2</Value>
+                  <Seq>2</Seq>
+                </ComboItem>
+              </Items>
+            </ComboField>
+            <EntryEntity>
+              <TableName>t_bei_confirmdetail</TableName>
+              <Id>0jr6U2CUcf</Id>
+              <Key>confirmdetail</Key>
+              <Name>操作明细</Name>
+            </EntryEntity>
+            <ComboField>
+              <FieldName>fclassificationtype</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>gq6l2MnDl5</Id>
+              <Key>classificationtype</Key>
+              <Name>预分类类型</Name>
+              <Items>
+                <ComboItem>
+                  <Caption>业务收款</Caption>
+                  <Value>0</Value>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>非业务收款</Caption>
+                  <Value>1</Value>
+                  <Seq>1</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>应收</Caption>
+                  <Value>3</Value>
+                  <Seq>2</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>总账</Caption>
+                  <Value>4</Value>
+                  <Seq>3</Seq>
+                </ComboItem>
+              </Items>
+            </ComboField>
+            <CheckBoxField>
+              <FieldName>fk_ifimageend</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>TGXyRdPFhG</Id>
+              <Key>ifimageend</Key>
+              <Name>是否已传电子回单</Name>
+            </CheckBoxField>
+            <AmountField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>3LYO5N08rS</Id>
+              <DefValue>0</DefValue>
+              <Name>已勾兑金额</Name>
+              <FieldName>fk_blended_amount</FieldName>
+              <CurrencyFieldId>2F7ZDKoibu</CurrencyFieldId>
+              <Key>blended_amount</Key>
+            </AmountField>
+            <CheckBoxField>
+              <FieldName>fk_blend_bill_audit</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>eirA73yRhx</Id>
+              <Key>blend_bill_audit</Key>
+              <Name>勾兑单据已审核</Name>
+            </CheckBoxField>
+            <ComboField>
+              <FieldName>fk_lock_cancel_check_bill</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>5ApwMcwSEx</Id>
+              <Key>lock_cancel_check_bill</Key>
+              <Name>锁定取消入账单据</Name>
+              <Items>
+                <ComboItem>
+                  <Caption>业务收款单</Caption>
+                  <Value>8b4t_business_receipts</Value>
+                </ComboItem>
+              </Items>
+            </ComboField>
+            <BasedataField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>i1RSielDwM</Id>
+              <LableHyperlink>false</LableHyperlink>
+              <DefValue/>
+              <Name>原系统代码</Name>
+              <FieldName>fk_cmhk_originalsys</FieldName>
+              <Key>cmhk_originalsys</Key>
+              <RefLayout/>
+              <BaseEntityId>2KW4N4J3YG5+</BaseEntityId>
+            </BasedataField>
+            <BasedataField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>7O1pw3BXFX</Id>
+              <LableHyperlink>false</LableHyperlink>
+              <DefValue/>
+              <Name>手工收款类型</Name>
+              <FieldName>fk_cmhk_frecievingtype</FieldName>
+              <RefProps>
+                <RefProp>
+                  <Name>number</Name>
+                </RefProp>
+                <RefProp>
+                  <Name>name</Name>
+                </RefProp>
+              </RefProps>
+              <Key>cmhk_frecievingtype</Key>
+              <RefLayout/>
+              <BaseEntityId>3034ae12000000ac</BaseEntityId>
+            </BasedataField>
+            <ComboField>
+              <FieldName>fk_cmhk_isexecutedmatch</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>w29qt0fODE</Id>
+              <Key>cmhk_isexecutedmatch</Key>
+              <Name>是否已执行疑似退票匹配</Name>
+              <Items>
+                <ComboItem>
+                  <Caption>是</Caption>
+                  <Value>1</Value>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>执行中</Caption>
+                  <Value>2</Value>
+                  <Seq>1</Seq>
+                </ComboItem>
+              </Items>
+            </ComboField>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>U5gmI6Vxdh</Id>
+              <Name>勾兑单据名称</Name>
+              <MaxLength>200</MaxLength>
+              <FieldName>fk_blendbillname</FieldName>
+              <Key>cmhk_blendbillname</Key>
+            </TextField>
+            <ComboField>
+              <FieldName>fcmhk_rltype</FieldName>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>1nw60ZqMsx</Id>
+              <Key>cmhk_rltype</Key>
+              <ParentId>0jr6U2CUcf</ParentId>
+              <Name>认领类型</Name>
+              <Items>
+                <ComboItem>
+                  <Caption>销售回款</Caption>
+                  <Value>100</Value>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>业务类普通押金</Caption>
+                  <Value>687</Value>
+                  <Seq>1</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>业务类履约保证金</Caption>
+                  <Value>688</Value>
+                  <Seq>2</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>业务类投标保证金</Caption>
+                  <Value>689</Value>
+                  <Seq>3</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>业务类已付普通押金退款</Caption>
+                  <Value>690</Value>
+                  <Seq>4</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>业务类已付履约保证金退款</Caption>
+                  <Value>691</Value>
+                  <Seq>5</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>业务类已付投标保证金退款</Caption>
+                  <Value>692</Value>
+                  <Seq>6</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>现金收款</Caption>
+                  <Value>694</Value>
+                  <Seq>7</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>预付款退款</Caption>
+                  <Value>695</Value>
+                  <Seq>8</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>第三方平台收款</Caption>
+                  <Value>697</Value>
+                  <Seq>9</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>跨组织委托收款</Caption>
+                  <Value>601</Value>
+                  <Seq>10</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>货损赔款</Caption>
+                  <Value>693</Value>
+                  <Seq>11</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>银行承兑汇票收款</Caption>
+                  <Value>600</Value>
+                  <Seq>12</Seq>
+                </ComboItem>
+                <ComboItem>
+                  <Caption>政府补贴</Caption>
+                  <Value>602</Value>
+                  <Seq>13</Seq>
+                </ComboItem>
+              </Items>
+            </ComboField>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>Qlsc4HJzCY</Id>
+              <Name>操作人编码</Name>
+              <MaxLength>200</MaxLength>
+              <FieldName>fegrcconfirmpersoncode</FieldName>
+              <Key>egrcconfirmpersoncode</Key>
+              <ParentId>0jr6U2CUcf</ParentId>
+            </TextField>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>5IvIi7f6qc</Id>
+              <Name>操作人名称</Name>
+              <MaxLength>200</MaxLength>
+              <FieldName>fegrcconfirmperson</FieldName>
+              <Key>egrcconfirmperson</Key>
+              <ParentId>0jr6U2CUcf</ParentId>
+            </TextField>
+            <DateTimeField>
+              <Features>
+                <Features>
+                  <Copyable>false</Copyable>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>zuKP64a7LQ</Id>
+              <Name>操作时间</Name>
+              <FieldName>fegrcconfirmdate</FieldName>
+              <Key>egrcconfirmdate</Key>
+              <ParentId>0jr6U2CUcf</ParentId>
+            </DateTimeField>
+            <TextField>
+              <Features>
+                <Features>
+                  <Ver>1</Ver>
+                </Features>
+              </Features>
+              <Id>d2jP7wyILR</Id>
+              <Name>认领状态</Name>
+              <FieldName>frlstatus</FieldName>
+              <Key>rlstatus</Key>
+              <ParentId>0jr6U2CUcf</ParentId>
+            </TextField>
+          </Items>
+        </EntityMetadata>
+      </DataXml>
+      <ModelType>BillFormModel</ModelType>
+      <Isv>8b4t</Isv>
+      <Version>1795579326503</Version>
+      <ParentId>10V385/GZYBB</ParentId>
+      <MasterId>10V385/GZYBB</MasterId>
+      <Number>8b4t_bei_intelrec_ext</Number>
+      <BizappId>2P5PS4V2O0LW</BizappId>
+      <Id>2QV6G2WMD822</Id>
+      <InheritPath>00305e8b000006ac,ab7efc31000010ac,/J=4URV8VJ4RNONLANG,/LDWX+FYE=WKNONLANG,/NUIQU6BEI5XNONLANG,/O5ZTS+Y+NLE,0732DJ+FIQ/W,10V385/GZYBB</InheritPath>
+    </DesignEntityMeta>
+  </DesignMetas>
+  <Version>1795579325499</Version>
+  <BOSVersion>1.0</BOSVersion>
+  <BizunitId>/MAJJY9BKTPD</BizunitId>
+</DeployMetadata>
