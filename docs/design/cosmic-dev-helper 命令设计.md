@@ -27,27 +27,25 @@
 
 ### 2.1 目录结构
 
+发布包结构：
+
 ```text
 cosmic-dev-helper/
 ├── cosmic-dev-helper.exe
 ├── cosmic-dev-helper使用文档.md
-├── config/
-│   ├── config.json
-│   ├── environments.json
-│   └── workspaces-registry.json
-└── db/
-    ├── demo_uat-lib.db
-    └── locad_dev-lib.db
+├── LICENSE
+└── THIRD-PARTY-NOTICES.md
 ```
 
 说明：
 
 - `cosmic-dev-helper.exe`：命令行程序。
 - `cosmic-dev-helper使用文档.md`：使用文档。
-- `config/config.json`：全局配置。
-- `config/environments.json`：环境配置列表。
-- `config/workspaces-registry.json`：工作区与环境的关联配置。
-- `db/`：各环境对应的 Lib 索引数据库（`{env_id}-lib.db`）及相关缓存。
+- `config/` 与 `db/` 不随发布包分发，由命令在工具目录生成：
+  - `config/config.json`：全局配置（`env init` 生成）。
+  - `config/environments.json`：环境配置列表（`env init` 生成）。
+  - `config/workspaces-registry.json`：工作区与环境的关联配置（`env init` 生成）。
+  - `db/`：各环境对应的 Lib 索引数据库（`{env_id}-lib.db`，`lib init` 生成）及相关缓存。
 
 ### 2.2 config.json：全局配置
 

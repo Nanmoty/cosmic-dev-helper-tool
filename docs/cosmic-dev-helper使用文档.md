@@ -26,32 +26,24 @@
 
 ## 2. 安装与目录结构
 
-安装到任意目录（下称"工具目录"）后，目录结构如下：
+发布包仅包含以下文件：
 
 ```
 cosmic-dev-helper/
 ├── cosmic-dev-helper.exe
 ├── cosmic-dev-helper使用文档.md
-├── config/
-│   ├── config.json
-│   ├── environments.json
-│   └── workspaces-registry.json
-└── db/
-    ├── demo_uat-lib.db
-    └── locad_dev-lib.db
+├── LICENSE
+└── THIRD-PARTY-NOTICES.md
 ```
 
-- `config/` 下三份 JSON 为实际运行配置；源码仓库提供对应的 `*.example.json` 模板。
-- `db/{env_id}-lib.db` 按环境隔离，由 `cosmic-dev-helper lib init` 自动创建；
-  上例中的 `demo_uat-lib.db`、`locad_dev-lib.db` 为两个环境的索引数据库示例。
-- 分发时请保留源码仓库中的 `LICENSE` 与 `THIRD-PARTY-NOTICES.md`。
+- `config/` 不随发布包分发，由 `cosmic-dev-helper env init` 在工具目录生成；
+  也可从源码仓库复制对应的 `*.example.json` 模板并填写实际值。
+- `db/` 不随发布包分发，由 `cosmic-dev-helper lib init` 按环境创建 `db/{env_id}-lib.db`。
 
-首次使用时从仓库模板复制配置并填写（或执行 `cosmic-dev-helper env init`）：
+首次使用时执行初始化生成配置并填写：
 
 ```powershell
-copy config\config.example.json config\config.json
-copy config\environments.example.json config\environments.json
-copy config\workspaces-registry.example.json config\workspaces-registry.json   # 可选
+cosmic-dev-helper env init
 ```
 
 以下命令示例使用 `cosmic-dev-helper` 表示 `.\cosmic-dev-helper.exe`；若工具目录已加入 PATH 可直接写 `cosmic-dev-helper`。
@@ -63,8 +55,9 @@ copy config\workspaces-registry.example.json config\workspaces-registry.json   #
 
 | 路径 | 用途 |
 |---|---|
+| `config/` | 全局与环境配置（由 `env init` 生成） |
 | `logs/cosmic.log` | 日志（10MB 轮转，保留 5 份） |
-| `db/{env_id}-lib.db` | Lib 索引 SQLite 数据库（按环境隔离） |
+| `db/{env_id}-lib.db` | Lib 索引 SQLite 数据库（按环境隔离，由 `lib init` 生成） |
 
 ---
 

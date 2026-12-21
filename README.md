@@ -23,23 +23,21 @@ cargo build --release
 
 ## 安装目录
 
-发布后的工具目录结构：
+发布包仅包含程序与说明文档：
 
 ```text
 cosmic-dev-helper/
 ├── cosmic-dev-helper.exe
 ├── cosmic-dev-helper使用文档.md
-├── config/
-│   ├── config.json
-│   ├── environments.json
-│   └── workspaces-registry.json
-└── db/
-    ├── demo_uat-lib.db
-    └── locad_dev-lib.db
+├── LICENSE
+└── THIRD-PARTY-NOTICES.md
 ```
 
-`config/` 下三份 JSON 为实际运行配置（仓库只提交 `*.example.json` 模板）；
-`db/{env_id}-lib.db` 由 `lib init` 按环境自动生成。
+`config/` 与 `db/` 不随发布包分发，由命令按需生成：
+
+- `cosmic-dev-helper env init` 在工具目录生成 `config/` 及三份配置文件；
+- `cosmic-dev-helper lib init` 按环境创建 `db/{env_id}-lib.db`。
+
 以下命令示例用 `cosmic-dev-helper` 代表 `cosmic-dev-helper.exe`（未加入 PATH 时写 `.\cosmic-dev-helper.exe`）。
 
 ## 配置
