@@ -118,9 +118,9 @@ pub fn resolve_config_files_for_init(
     })
 }
 
-/// Lib 数据库路径：`<tool_dir>/db/{env_id}_lib.db`。
+/// Lib 数据库路径：`<tool_dir>/db/{env_id}-lib.db`。
 pub fn lib_db_path(tool_dir: &Path, env_id: &str) -> PathBuf {
-    tool_dir.join("db").join(format!("{env_id}_lib.db"))
+    tool_dir.join("db").join(format!("{env_id}-lib.db"))
 }
 
 /// 日志文件路径：`<tool_dir>/logs/cosmic.log`。
@@ -180,6 +180,6 @@ mod tests {
     #[test]
     fn db_path_uses_env_id() {
         let path = lib_db_path(Path::new("C:/tool"), "demo_uat");
-        assert!(path.ends_with("db/demo_uat_lib.db"));
+        assert!(path.ends_with("db/demo_uat-lib.db"));
     }
 }

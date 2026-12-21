@@ -201,7 +201,7 @@ pub fn resolve_jar_arg(conn: &Connection, jar_arg: &str) -> Result<StoredJar, Co
         0 => Err(
             CosmicError::new("JAR_NOT_FOUND", format!("未找到 jar：{jar_arg}"))
                 .with_details(serde_json::json!({ "jarName": jar_arg }))
-                .with_hint("先运行 `cosmic lib sync`，或检查 --jar-name 取值。"),
+                .with_hint("先运行 `cosmic-dev-helper lib sync`，或检查 --jar-name 取值。"),
         ),
         1 => Ok(by_name.into_iter().next().unwrap_or_else(|| unreachable!())),
         _ => Err(ambiguous_jar(jar_arg, &by_name)),
@@ -224,7 +224,7 @@ fn resolve_jar_id(conn: &Connection, jar_id: &str) -> Result<StoredJar, CosmicEr
         None => Err(
             CosmicError::new("JAR_NOT_FOUND", format!("未找到 jar：{jar_id}"))
                 .with_details(serde_json::json!({ "jarId": jar_id }))
-                .with_hint("先运行 `cosmic lib sync`，或检查 --jar-id 取值。"),
+                .with_hint("先运行 `cosmic-dev-helper lib sync`，或检查 --jar-id 取值。"),
         ),
     }
 }
@@ -605,7 +605,7 @@ pub fn source(
             CosmicError::new("LIB_CLASS_NOT_FOUND", format!("类不在索引：{class_name}"))
                 .with_details(serde_json::json!({ "className": class_name }))
                 .with_hint(
-                    "运行 `cosmic lib init`/`cosmic lib sync`，或用 --jar-id/--jar-name 指定 jar。",
+                    "运行 `cosmic-dev-helper lib init`/`cosmic-dev-helper lib sync`，或用 --jar-id/--jar-name 指定 jar。",
                 ),
         );
     };

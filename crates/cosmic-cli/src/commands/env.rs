@@ -149,7 +149,7 @@ fn resolve_app_secret(args: &EnvAddArgs) -> Result<Option<String>, CosmicError> 
         let mut buffer = String::new();
         std::io::stdin().read_to_string(&mut buffer).map_err(|err| {
             CosmicError::new("INVALID_ARGUMENT", format!("读取标准输入失败：{err}")).with_hint(
-                "通过管道向 --app-secret-stdin 提供应用密钥，例如 Get-Content secret.txt | cosmic env add --app-secret-stdin ...",
+                "通过管道向 --app-secret-stdin 提供应用密钥，例如 Get-Content secret.txt | cosmic-dev-helper env add --app-secret-stdin ...",
             )
         })?;
         return parse_secret_buffer(&buffer).map(Some);

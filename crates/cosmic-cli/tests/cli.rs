@@ -28,7 +28,7 @@ const VALID_ENVIRONMENTS: &str = r#"[
 ]"#;
 
 fn cosmic(home: &Path) -> Command {
-    let mut cmd = Command::cargo_bin("cosmic").expect("binary cosmic");
+    let mut cmd = Command::cargo_bin("cosmic-dev-helper").expect("binary cosmic-dev-helper");
     cmd.env("COSMIC_HOME", home)
         .env_remove("COSMIC_CONFIG")
         .env_remove("COSMIC_ENV")
@@ -116,7 +116,7 @@ fn help_and_version_exit_zero() {
         .arg("--version")
         .assert()
         .success()
-        .stdout(predicate::str::contains("cosmic"));
+        .stdout(predicate::str::contains("cosmic-dev-helper"));
 }
 
 #[test]

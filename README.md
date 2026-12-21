@@ -5,7 +5,7 @@
 > **平台限制：仅支持 Windows 10/11 x64。** 工具使用 Windows 路径与进程语义，
 > 不提供 Linux/macOS 支持。
 
-完整使用说明见 [docs/使用文档.md](docs/使用文档.md)。
+完整使用说明见 [docs/cosmic-dev-helper使用文档.md](docs/cosmic-dev-helper使用文档.md)。
 
 ## 构建
 
@@ -18,8 +18,29 @@ $env:PATH = "C:\path\to\mingw64\bin;$env:PATH"
 cargo build --release
 ```
 
-产物：`target/release/cosmic.exe`。也可用 `cargo run -- <args>` 调试。
-发布二进制校验和可使用 Git Bash 的 `sha256sum target/release/cosmic.exe` 生成。
+产物：`target/release/cosmic-dev-helper.exe`。也可用 `cargo run -- <args>` 调试。
+发布二进制校验和可使用 Git Bash 的 `sha256sum target/release/cosmic-dev-helper.exe` 生成。
+
+## 安装目录
+
+发布后的工具目录结构：
+
+```text
+cosmic-dev-helper/
+├── cosmic-dev-helper.exe
+├── cosmic-dev-helper使用文档.md
+├── config/
+│   ├── config.json
+│   ├── environments.json
+│   └── workspaces-registry.json
+└── db/
+    ├── demo_uat-lib.db
+    └── locad_dev-lib.db
+```
+
+`config/` 下三份 JSON 为实际运行配置（仓库只提交 `*.example.json` 模板）；
+`db/{env_id}-lib.db` 由 `lib init` 按环境自动生成。
+以下命令示例用 `cosmic-dev-helper` 代表 `cosmic-dev-helper.exe`（未加入 PATH 时写 `.\cosmic-dev-helper.exe`）。
 
 ## 配置
 
@@ -38,7 +59,7 @@ cargo build --release
 新增环境推荐通过标准输入或环境变量提供密钥，避免密钥进入 shell 历史：
 
 ```powershell
-Get-Content secret.txt | cosmic env add --app-secret-stdin ...   # 或设置 COSMIC_APP_SECRET
+Get-Content secret.txt | cosmic-dev-helper env add --app-secret-stdin ...   # 或设置 COSMIC_APP_SECRET
 ```
 
 `env add` 应用密钥来源顺序：`--app-secret-stdin` → `--app-secret`（不推荐，仅兼容）→ `COSMIC_APP_SECRET`。
@@ -47,7 +68,7 @@ Get-Content secret.txt | cosmic env add --app-secret-stdin ...   # 或设置 COS
 copy config\config.example.json config\config.json
 copy config\environments.example.json config\environments.json
 copy config\workspaces-registry.example.json config\workspaces-registry.json
-cosmic env test --id demo_uat
+cosmic-dev-helper env test --id demo_uat
 ```
 
 环境选择优先级：`--env` → `COSMIC_ENV` → 工作区（`--workspace`/`COSMIC_WORKSPACE`）
@@ -58,11 +79,11 @@ cosmic env test --id demo_uat
 ## 命令
 
 ```text
-cosmic env init|add|list|show|test
-cosmic workspace list|show|add
-cosmic metadata form|entity|local
-cosmic sql query|preset
-cosmic lib init|sync|find|source
+cosmic-dev-helper env init|add|list|show|test
+cosmic-dev-helper workspace list|show|add
+cosmic-dev-helper metadata form|entity|local
+cosmic-dev-helper sql query|preset
+cosmic-dev-helper lib init|sync|find|source
 ```
 
 - `metadata` 提供三个命令：`form`/`entity`（远程，必须显式传入 `--env` 或
@@ -107,7 +128,7 @@ cargo test --workspace --all-targets
 
 测试使用 `metadata/` 下的合成 fixtures，不依赖真实环境或客户元数据。
 真实环境冒烟测试不在默认测试内，需自行准备 `demo_uat` 配置后运行
-`cosmic env test --id demo_uat`。CI 配置见 `.github/workflows/ci.yml`。
+`cosmic-dev-helper env test --id demo_uat`。CI 配置见 `.github/workflows/ci.yml`。
 
 ## 许可证与第三方组件
 

@@ -4,10 +4,10 @@ use std::path::PathBuf;
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
 
-/// cosmic 命令行。
+/// cosmic-dev-helper 命令行。
 #[derive(Parser, Clone)]
 #[command(
-    name = "cosmic",
+    name = "cosmic-dev-helper",
     version,
     about = "苍穹开发辅助工具：环境、工作区、元数据、SQL 与 Lib 源码",
     disable_help_subcommand = true

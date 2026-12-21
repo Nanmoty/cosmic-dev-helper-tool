@@ -86,7 +86,7 @@ impl<'a> CosmicSqlClient<'a> {
                 "未提供 dbRoute；SQL 工具不会自动推断。",
             )
             .with_hint(
-                "Run `cosmic metadata form --form <Key>` and use \
+                "Run `cosmic-dev-helper metadata form --form <Key>` and use \
                  data.businessObjects[].storage.dbRoute.",
             ));
         }
@@ -129,14 +129,14 @@ impl<'a> CosmicSqlClient<'a> {
                 "INVALID_ARGUMENT",
                 "未提供预置查询类型；请传入 --type。",
             )
-            .with_hint("运行 `cosmic sql preset --type <type> --keyword <keyword>`。"));
+            .with_hint("运行 `cosmic-dev-helper sql preset --type <type> --keyword <keyword>`。"));
         }
         if keyword.is_empty() {
             return Err(CosmicError::new(
                 "INVALID_ARGUMENT",
                 "未提供查询关键字；请传入 --keyword。",
             )
-            .with_hint("运行 `cosmic sql preset --type <type> --keyword <keyword>`。"));
+            .with_hint("运行 `cosmic-dev-helper sql preset --type <type> --keyword <keyword>`。"));
         }
         let payload = json!({
             "type": preset_type,

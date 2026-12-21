@@ -114,7 +114,7 @@ fn source(
 fn planned(command: &str, args: &LibClassQueryArgs) -> Result<RunOutput, CosmicError> {
     Err(CosmicError::new(
         "COMMAND_NOT_IMPLEMENTED",
-        format!("`cosmic lib {command}` 为规划能力，当前版本尚未实现。"),
+        format!("`cosmic-dev-helper lib {command}` 为规划能力，当前版本尚未实现。"),
     )
     .with_details(json!({
         "command": format!("lib.{command}"),

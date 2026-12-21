@@ -179,7 +179,7 @@ pub fn open_existing(db_path: &Path) -> Result<Connection, CosmicError> {
             format!("Lib 数据库不存在：{}", db_path.display()),
         )
         .with_details(serde_json::json!({ "dbPath": db_path.display().to_string() }))
-        .with_hint("先运行 `cosmic lib init`。"));
+        .with_hint("先运行 `cosmic-dev-helper lib init`。"));
     }
     let conn = Connection::open(db_path).map_err(|err| map_db("打开数据库", err))?;
     configure(&conn)?;
@@ -197,7 +197,7 @@ fn check_user_version(conn: &Connection) -> Result<(), CosmicError> {
             format!("Lib 数据库 schema 版本不匹配：{version}（期望 1）"),
         )
         .with_details(serde_json::json!({ "userVersion": version, "expected": 1 }))
-        .with_hint("删除 db 目录下对应数据库后重新运行 `cosmic lib init`。"));
+        .with_hint("删除 db 目录下对应数据库后重新运行 `cosmic-dev-helper lib init`。"));
     }
     Ok(())
 }

@@ -1,4 +1,4 @@
-//! cosmic 命令行入口：解析参数、分发命令、输出 JSON 信封与退出码。
+//! cosmic-dev-helper 命令行入口：解析参数、分发命令、输出 JSON 信封与退出码。
 
 // CosmicError 携带 details/hint 等上下文字段；错误在 CLI 边界统一透传，不为此拆分错误类型。
 #![allow(clippy::result_large_err)]
@@ -72,7 +72,7 @@ fn handle_parse_error(err: clap::Error) -> i32 {
                 .trim()
                 .to_string();
             let error = CosmicError::new("INVALID_ARGUMENT", message)
-                .with_hint("Run `cosmic --help` for usage.");
+                .with_hint("Run `cosmic-dev-helper --help` for usage.");
             print_envelope(&error_envelope(&runtime, &error));
             error.exit_code
         }
@@ -81,7 +81,7 @@ fn handle_parse_error(err: clap::Error) -> i32 {
 
 fn install_panic_hook() {
     std::panic::set_hook(Box::new(|_| {
-        eprintln!("cosmic: internal panic captured");
+        eprintln!("cosmic-dev-helper: internal panic captured");
     }));
 }
 
@@ -106,7 +106,7 @@ fn finish_success(cli: &Cli, runtime: &Runtime, output: RunOutput) -> i32 {
         OutputBody::Raw(bytes) => {
             let mut stdout = std::io::stdout().lock();
             if let Err(err) = stdout.write_all(bytes).and_then(|_| stdout.flush()) {
-                eprintln!("cosmic: 写入 stdout 失败：{err}");
+                eprintln!("cosmic-dev-helper: 写入 stdout 失败：{err}");
                 return 5;
             }
         }

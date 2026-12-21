@@ -521,7 +521,7 @@ pub fn select_environment(
     if bundle.environments.is_empty() {
         return Err(
             CosmicError::new("ENV_EMPTY", "environments.json 为空，请先添加环境配置")
-                .with_hint("运行 `cosmic env add` 添加环境。"),
+                .with_hint("运行 `cosmic-dev-helper env add` 添加环境。"),
         );
     }
     let explicit = cli_env
@@ -601,7 +601,7 @@ fn select_by_workspace(bundle: &ConfigBundle, workspace: &Path) -> Result<String
             "environments": environment_summaries(&bundle.environments),
         }))
         .with_hint(
-            "选择已有环境，或运行 `cosmic workspace add --id <envId> --path <path>` 新增绑定。",
+            "选择已有环境，或运行 `cosmic-dev-helper workspace add --id <envId> --path <path>` 新增绑定。",
         )),
         1 => Ok(matches.remove(0)),
         _ => Err(CosmicError::new(

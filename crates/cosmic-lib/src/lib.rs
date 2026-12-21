@@ -26,7 +26,7 @@ pub struct LibContext<'a> {
     pub env_name: String,
     /// 已解析、已校验的 lib 目录。
     pub lib_dir: PathBuf,
-    /// `<tool_dir>/db/{env_id}_lib.db`。
+    /// `<tool_dir>/db/{env_id}-lib.db`。
     pub db_path: PathBuf,
     /// 绑定的工作区（用于项目源码搜索）。
     pub workspace: Option<PathBuf>,

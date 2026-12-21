@@ -3,10 +3,10 @@ name = "cosmic-cli"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-description = "cosmic 命令行入口：命令路由、JSON 信封、退出码"
+description = "cosmic-dev-helper 命令行入口：命令路由、JSON 信封、退出码"
 
 [[bin]]
-name = "cosmic"
+name = "cosmic-dev-helper"
 path = "src/main.rs"
 
 [dependencies]

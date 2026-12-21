@@ -30,9 +30,11 @@
 ```text
 cosmic-dev-helper/
 ├── cosmic-dev-helper.exe
-├── config.json
-├── environments.json
-├── workspaces-registry.json
+├── cosmic-dev-helper使用文档.md
+├── config/
+│   ├── config.json
+│   ├── environments.json
+│   └── workspaces-registry.json
 └── db/
     ├── demo_uat-lib.db
     └── locad_dev-lib.db
@@ -41,10 +43,11 @@ cosmic-dev-helper/
 说明：
 
 - `cosmic-dev-helper.exe`：命令行程序。
-- `config.json`：全局配置。
-- `environments.json`：环境配置列表。
-- `workspaces-registry.json`：工作区与环境的关联配置。
-- `db/`：各环境对应的 Lib 索引数据库及相关缓存。
+- `cosmic-dev-helper使用文档.md`：使用文档。
+- `config/config.json`：全局配置。
+- `config/environments.json`：环境配置列表。
+- `config/workspaces-registry.json`：工作区与环境的关联配置。
+- `db/`：各环境对应的 Lib 索引数据库（`{env_id}-lib.db`）及相关缓存。
 
 ### 2.2 config.json：全局配置
 
@@ -307,7 +310,7 @@ cosmic-dev-helper <module> <action> [options]
 
 ### 5.2 初始化配置
 
-在 `cosmic-dev-helper.exe` 所在目录创建 `config.json`、`environments.json` 和 `workspaces-registry.json`。
+在 `cosmic-dev-helper.exe` 所在目录的 `config/` 下创建 `config.json`、`environments.json` 和 `workspaces-registry.json`。
 
 ```bash
 cosmic-dev-helper env init

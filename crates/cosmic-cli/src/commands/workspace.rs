@@ -58,7 +58,7 @@ fn show(runtime: Runtime, cli: &Cli, path: &Path) -> Result<RunOutput, CosmicErr
             "path": display_path(path),
             "workspaces": workspace_summaries(bundle),
         }))
-        .with_hint("运行 `cosmic workspace add --id <id> --path <path>` 注册工作区。")
+        .with_hint("运行 `cosmic-dev-helper workspace add --id <id> --path <path>` 注册工作区。")
     })?;
     Ok(RunOutput::json(json!({
         "workspace": {
@@ -77,7 +77,7 @@ fn add(runtime: Runtime, cli: &Cli, id: &str, path: &Path) -> Result<RunOutput, 
                 .with_details(json!({
                     "environments": config::environment_summaries(&bundle.environments),
                 }))
-                .with_hint("先运行 `cosmic env add` 创建环境，再绑定工作区。"),
+                .with_hint("先运行 `cosmic-dev-helper env add` 创建环境，再绑定工作区。"),
         );
     }
     if !path.is_dir() {

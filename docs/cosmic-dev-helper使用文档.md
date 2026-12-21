@@ -1,4 +1,4 @@
-# cosmic 使用文档
+# cosmic-dev-helper 使用文档
 
 金蝶云苍穹开发辅助工具（Windows x64 命令行）。
 
@@ -16,7 +16,7 @@
 | 操作系统 | Windows 10/11 x64 |
 | 网络 | 可访问目标苍穹环境（`/ierp` 域名） |
 | Java（可选） | 需反编译（CFR）时要求 `java` 可用；仅 `lib find` / sources.jar 不需要 |
-| CFR（可选） | 已内嵌于 `cosmic.exe`（CFR 0.152）；也可在 `config.json` 用 `cfrJar` 指向外部 CFR 覆盖 |
+| CFR（可选） | 已内嵌于 `cosmic-dev-helper.exe`（CFR 0.152）；也可在 `config.json` 用 `cfrJar` 指向外部 CFR 覆盖 |
 
 `lib source` 在无缓存且无 sources.jar 时会把内置 CFR 解压到临时目录执行反编译；
 未配置 `cfrJar` 时不需要单独分发 `cfr.jar`。不配置外部 `cfrJar` 且 `javaPath`
@@ -26,22 +26,27 @@
 
 ## 2. 安装与目录结构
 
-解压发布包到任意目录（下称"工具目录"）：
+安装到任意目录（下称"工具目录"）后，目录结构如下：
 
 ```
-cosmic-0.1.0-win64/
-├── cosmic.exe                     # 唯一可执行文件（内嵌 CFR 0.152）
-├── cosmic.exe.sha256              # 二进制 SHA-256 校验和
-├── 使用文档.md                    # 本文档
-├── LICENSE                        # MIT 许可证
-├── THIRD-PARTY-NOTICES.md         # 第三方组件声明
-└── config/
-    ├── config.example.json        # 全局配置示例
-    ├── environments.example.json  # 环境列表示例
-    └── workspaces-registry.example.json
+cosmic-dev-helper/
+├── cosmic-dev-helper.exe
+├── cosmic-dev-helper使用文档.md
+├── config/
+│   ├── config.json
+│   ├── environments.json
+│   └── workspaces-registry.json
+└── db/
+    ├── demo_uat-lib.db
+    └── locad_dev-lib.db
 ```
 
-首次使用把示例复制为真实配置并填写：
+- `config/` 下三份 JSON 为实际运行配置；源码仓库提供对应的 `*.example.json` 模板。
+- `db/{env_id}-lib.db` 按环境隔离，由 `cosmic-dev-helper lib init` 自动创建；
+  上例中的 `demo_uat-lib.db`、`locad_dev-lib.db` 为两个环境的索引数据库示例。
+- 分发时请保留源码仓库中的 `LICENSE` 与 `THIRD-PARTY-NOTICES.md`。
+
+首次使用时从仓库模板复制配置并填写（或执行 `cosmic-dev-helper env init`）：
 
 ```powershell
 copy config\config.example.json config\config.json
@@ -49,7 +54,9 @@ copy config\environments.example.json config\environments.json
 copy config\workspaces-registry.example.json config\workspaces-registry.json   # 可选
 ```
 
-**工具目录解析顺序**：环境变量 `COSMIC_HOME` → 从 `cosmic.exe` 所在目录向上
+以下命令示例使用 `cosmic-dev-helper` 表示 `.\cosmic-dev-helper.exe`；若工具目录已加入 PATH 可直接写 `cosmic-dev-helper`。
+
+**工具目录解析顺序**：环境变量 `COSMIC_HOME` → 从 `cosmic-dev-helper.exe` 所在目录向上
 查找含 `config/config.json` 的目录 → 可执行文件目录。
 
 运行期会在工具目录下自动创建（已在 .gitignore 中忽略）：
@@ -57,7 +64,7 @@ copy config\workspaces-registry.example.json config\workspaces-registry.json   #
 | 路径 | 用途 |
 |---|---|
 | `logs/cosmic.log` | 日志（10MB 轮转，保留 5 份） |
-| `db/{env}_lib.db` | Lib 索引 SQLite 数据库（按环境隔离） |
+| `db/{env_id}-lib.db` | Lib 索引 SQLite 数据库（按环境隔离） |
 
 ---
 
@@ -276,7 +283,7 @@ stderr 不输出源码、SQL 结果行与 token。
 #### `env init` — 初始化配置文件
 
 ```powershell
-cosmic env init
+cosmic-dev-helper env init
 ```
 
 仅在缺失时创建 `config.json`、`environments.json`、`workspaces-registry.json`，
@@ -285,7 +292,7 @@ cosmic env init
 #### `env add` — 新增/更新环境（先验证，成功后写入）
 
 ```powershell
-Get-Content secret.txt | cosmic env add --id demo_uat --name 示例UAT `
+Get-Content secret.txt | cosmic-dev-helper env add --id demo_uat --name 示例UAT `
   --domain https://cosmic-uat.example.com/ierp `
   --account-id <accountId> --tenantid demo-ierp `
   --app-id demo_app --app-secret-stdin --user <user> `
@@ -305,7 +312,7 @@ Get-Content secret.txt | cosmic env add --id demo_uat --name 示例UAT `
 #### `env list`
 
 ```powershell
-cosmic env list
+cosmic-dev-helper env list
 ```
 
 输出 `data.environments[]`（id/name/domain/tenantid/default）。
@@ -313,8 +320,8 @@ cosmic env list
 #### `env show`
 
 ```powershell
-cosmic env show --id demo_uat
-cosmic env show --id demo_uat --show-secrets
+cosmic-dev-helper env show --id demo_uat
+cosmic-dev-helper env show --id demo_uat --show-secrets
 ```
 
 `data` 为该环境配置对象（结构与 `environments.json` 元素一致）。默认移除
@@ -324,7 +331,7 @@ cosmic env show --id demo_uat --show-secrets
 #### `env test`
 
 ```powershell
-cosmic env test --id demo_uat
+cosmic-dev-helper env test --id demo_uat
 ```
 
 返回 `env` / `appToken` / `accessToken` / `metadata` / `sql` 状态；
@@ -339,9 +346,9 @@ cosmic env test --id demo_uat
 ### 5.2 `workspace`：工作区管理
 
 ```powershell
-cosmic workspace list
-cosmic workspace show --path D:/Kingdee/Projects/demo/app
-cosmic workspace add --id demo_uat --path D:/Kingdee/Projects/demo/app
+cosmic-dev-helper workspace list
+cosmic-dev-helper workspace show --path D:/Kingdee/Projects/demo/app
+cosmic-dev-helper workspace add --id demo_uat --path D:/Kingdee/Projects/demo/app
 ```
 
 - `list` 输出 `data.workspaces[]`（id/path）。
@@ -371,9 +378,9 @@ cosmic workspace add --id demo_uat --path D:/Kingdee/Projects/demo/app
 #### 5.3.1 `metadata form`
 
 ```powershell
-cosmic metadata form --form pc_devportal_main --env demo_uat
-cosmic metadata form --form pc_devportal_main --env demo_uat --output form.json
-cosmic metadata form --form pc_devportal_main --env demo_uat --format xml --output form.xml
+cosmic-dev-helper metadata form --form pc_devportal_main --env demo_uat
+cosmic-dev-helper metadata form --form pc_devportal_main --env demo_uat --output form.json
+cosmic-dev-helper metadata form --form pc_devportal_main --env demo_uat --format xml --output form.xml
 ```
 
 `--output` 与 `lib` 的行为一致：JSON 模式把完整成功信封写入文件，stdout 仍打印信封；
@@ -393,8 +400,8 @@ cosmic metadata form --form pc_devportal_main --env demo_uat --format xml --outp
 #### 5.3.2 `metadata entity`
 
 ```powershell
-cosmic metadata entity --entity kdtest_bill --env demo_uat
-cosmic metadata entity --entity kdtest_bill --env demo_uat --format xml
+cosmic-dev-helper metadata entity --entity kdtest_bill --env demo_uat
+cosmic-dev-helper metadata entity --entity kdtest_bill --env demo_uat --format xml
 ```
 
 按传入的实体元数据标识直接获取并转换为统一文档，不再从表单推导。
@@ -403,9 +410,9 @@ cosmic metadata entity --entity kdtest_bill --env demo_uat --format xml
 #### 5.3.3 `metadata local`
 
 ```powershell
-cosmic metadata local --file "D:/.../metadata/demo_paybill.dym"
-cosmic metadata local --file "D:/.../FormMetadata.xml" --output out.json
-cosmic metadata local --file "D:/.../FormMetadata.xml" --format xml --output out.xml
+cosmic-dev-helper metadata local --file "D:/.../metadata/demo_paybill.dym"
+cosmic-dev-helper metadata local --file "D:/.../FormMetadata.xml" --output out.json
+cosmic-dev-helper metadata local --file "D:/.../FormMetadata.xml" --format xml --output out.xml
 ```
 
 支持三类根节点，按实际 XML 自动分派：
@@ -473,10 +480,10 @@ metadata entity --entity <实体元数据标识>
 #### `sql query` — 自定义 SQL / SQL 文件
 
 ```powershell
-cosmic sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_user WHERE fid = 1;" --env demo_uat
-cosmic sql query --db-route sys --file query.sql --env demo_uat
-cosmic sql query --db-route sys --sql "SELECT 1" --dry-run   # 仅守卫+路由校验
-cosmic sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_user WHERE fid = 1;" --env demo_uat --output result.json
+cosmic-dev-helper sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_user WHERE fid = 1;" --env demo_uat
+cosmic-dev-helper sql query --db-route sys --file query.sql --env demo_uat
+cosmic-dev-helper sql query --db-route sys --sql "SELECT 1" --dry-run   # 仅守卫+路由校验
+cosmic-dev-helper sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_user WHERE fid = 1;" --env demo_uat --output result.json
 ```
 
 - `--db-route` 必填，工具**不自动推断**；可从实体统一文档
@@ -513,7 +520,7 @@ cosmic sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_user WHERE 
 #### `sql preset` — 预置查询
 
 ```powershell
-cosmic sql preset --type getMetaInfoByNumberOrNameLike --keyword barcode --env demo_uat
+cosmic-dev-helper sql preset --type getMetaInfoByNumberOrNameLike --keyword barcode --env demo_uat
 ```
 
 当前预置类型 `getMetaInfoByNumberOrNameLike` 按元数据标识/名称关键字返回候选。
@@ -538,13 +545,13 @@ stdout 仍打印信封，行为与 `lib` 一致。
 
 ### 5.5 `lib`：JAR 索引与源码
 
-索引数据库：`db/{env}_lib.db`（SQLite，按环境隔离）。
+索引数据库：`db/{env_id}-lib.db`（SQLite，按环境隔离）。
 
 #### `lib init` — 建立索引
 
 ```powershell
-cosmic lib init            # 首次；已存在数据库时报 LIB_DB_EXISTS
-cosmic lib init --force    # 删除重建（源码缓存会丢失）
+cosmic-dev-helper lib init            # 首次；已存在数据库时报 LIB_DB_EXISTS
+cosmic-dev-helper lib init --force    # 删除重建（源码缓存会丢失）
 ```
 
 扫描 `lib_dir` 全部 `*.jar`（含嵌套 jar，`!` 连接路径，默认最深 3 层）。
@@ -554,7 +561,7 @@ cosmic lib init --force    # 删除重建（源码缓存会丢失）
 
 ```json
 {
-  "dbPath": "...\\db\\demo_uat_lib.db",
+  "dbPath": "...\\db\\demo_uat-lib.db",
   "env": "demo_uat",
   "rootPath": "D:/Kingdee/.../lib",
   "jarCount": 3713,
@@ -570,8 +577,8 @@ cosmic lib init --force    # 删除重建（源码缓存会丢失）
 #### `lib sync` — 增量同步
 
 ```powershell
-cosmic lib sync --preview   # 只预览差异，不写库
-cosmic lib sync
+cosmic-dev-helper lib sync --preview   # 只预览差异，不写库
+cosmic-dev-helper lib sync
 ```
 
 按 relativePath + SHA-256 判定新增/变更/删除，失效相关源码缓存。
@@ -590,9 +597,9 @@ cosmic lib sync
 #### `lib find` — 查找类
 
 ```powershell
-cosmic lib find --class kd.bos.entity.datamodel.IDataModel
-cosmic lib find --class IDataModel    # 简单名，多匹配时 ambiguous=true
-cosmic lib find --class IDataModel --package kd.bos.entity.datamodel --jar-name bos-entity-metadata-8.0.jar
+cosmic-dev-helper lib find --class kd.bos.entity.datamodel.IDataModel
+cosmic-dev-helper lib find --class IDataModel    # 简单名，多匹配时 ambiguous=true
+cosmic-dev-helper lib find --class IDataModel --package kd.bos.entity.datamodel --jar-name bos-entity-metadata-8.0.jar
 ```
 
 `--package`、`--jar-name` 为精确过滤条件，可与简单名组合缩小范围。
@@ -603,10 +610,10 @@ relativePath/jarSha256/nestedDepth/classEntry/sourceStatus`。
 #### `lib source` — 获取源码
 
 ```powershell
-cosmic lib source --class kd.bos.entity.datamodel.IDataModel
-cosmic lib source --class com.foo.Bar --jar-name demo-api-1.0.jar
-cosmic lib source --class com.foo.Bar --jar-id <sha256>  # 与 --jar-name 互斥
-cosmic lib source --class com.foo.Bar --force               # 跳过缓存
+cosmic-dev-helper lib source --class kd.bos.entity.datamodel.IDataModel
+cosmic-dev-helper lib source --class com.foo.Bar --jar-name demo-api-1.0.jar
+cosmic-dev-helper lib source --class com.foo.Bar --jar-id <sha256>  # 与 --jar-name 互斥
+cosmic-dev-helper lib source --class com.foo.Bar --force               # 跳过缓存
 ```
 
 源码获取顺序：
@@ -643,25 +650,25 @@ cosmic lib source --class com.foo.Bar --force               # 跳过缓存
 ```powershell
 # 1. 准备配置（见第 3 节）
 # 2. 验证环境
-cosmic env test --id demo_uat
+cosmic-dev-helper env test --id demo_uat
 
 # 3. 检索元数据标识（多个候选需人工/Agent 显式选择）
-cosmic sql preset --type getMetaInfoByNumberOrNameLike --keyword barcode --env demo_uat
+cosmic-dev-helper sql preset --type getMetaInfoByNumberOrNameLike --keyword barcode --env demo_uat
 
 # 4. 取表单 → 解析实体标识 → 取实体（form 命令内部完成合并）
-cosmic metadata form --form pc_devportal_main --env demo_uat
+cosmic-dev-helper metadata form --form pc_devportal_main --env demo_uat
 
 # 5. 从实体文档取 dbRoute / tableName，再执行只读 SQL
-cosmic metadata entity --entity <实体标识> --env demo_uat
-cosmic sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_user WHERE fid = 1;"
+cosmic-dev-helper metadata entity --entity <实体标识> --env demo_uat
+cosmic-dev-helper sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_user WHERE fid = 1;"
 
 # 6. 建立 Lib 索引（首次约 1~2 分钟/千 jar）
-cosmic lib init
-cosmic lib sync --preview
+cosmic-dev-helper lib init
+cosmic-dev-helper lib sync --preview
 
 # 7. 找类与取源码
-cosmic lib find --class IDataModel
-cosmic lib source --class kd.bos.entity.datamodel.IDataModel
+cosmic-dev-helper lib find --class IDataModel
+cosmic-dev-helper lib source --class kd.bos.entity.datamodel.IDataModel
 ```
 
 ---
@@ -683,15 +690,15 @@ cosmic lib source --class kd.bos.entity.datamodel.IDataModel
 
 | 现象 | 原因与处理 |
 |---|---|
-| exit 3，`CONFIG_NOT_FOUND` | 缺少 `config/config.json`；先 `cosmic env init` 或复制示例并填写 |
-| exit 3，`ENV_NOT_FOUND` | 环境 id 不存在；`cosmic env list` 查看，或用 `--env` 指定 |
+| exit 3，`CONFIG_NOT_FOUND` | 缺少 `config/config.json`；先 `cosmic-dev-helper env init` 或复制示例并填写 |
+| exit 3，`ENV_NOT_FOUND` | 环境 id 不存在；`cosmic-dev-helper env list` 查看，或用 `--env` 指定 |
 | exit 3，`ENV_NOT_SELECTED` | 未显式指定环境且无默认/唯一环境；用 `--env` 或 `--workspace` |
 | `CONFIG_INVALID_DOMAIN` | domain 必须包含 `/ierp` |
 | `SQL_API_URL_MISSING` | 环境未配置 `sql_api_url`；`env add` 或手动补充 |
 | exit 7，`SQL_REJECTED` | 非只读语句/多语句/`?`/INTO/FOR UPDATE 等；`details.reason` 给出原因 |
 | exit 7，`SQL_PLACEHOLDER_NOT_SUPPORTED` | SQL 含 `?` 占位符；改为内联字面量 |
 | `LIB_DB_EXISTS` | 索引已存在；增量用 `lib sync`，重建用 `lib init --force`（会清空源码缓存） |
-| `LIB_DB_NOT_INITIALIZED` | 先执行 `cosmic lib init` |
+| `LIB_DB_NOT_INITIALIZED` | 先执行 `cosmic-dev-helper lib init` |
 | `LIB_DIR_MISSING` | 环境未配置 `lib_dir` 或路径不存在 |
 | exit 8，`PARTIAL_SUCCESS` | 部分 jar 损坏被跳过；检查 stderr 中 `JAR_CORRUPT` 等告警 |
 | `DECOMPILER_UNAVAILABLE` | `javaPath` 不可执行；或显式配置的 `cfrJar` 不存在（移除该配置以使用内置 CFR） |
@@ -699,7 +706,7 @@ cosmic lib source --class kd.bos.entity.datamodel.IDataModel
 | `LIB_CLASS_NOT_FOUND` | 先 `lib init/sync`；确认 FQCN（内部类保留 `$`）或过滤条件 |
 | `LIB_CLASS_AMBIGUOUS` | 简单类名命中多个源码来源；用 `--jar-id`/`--jar-name` 限定 |
 | `JAR_NOT_FOUND` | `--jar-id` 不在索引中；先 `lib sync` 或检查 id |
-| `WORKSPACE_NOT_FOUND` | 工作区未注册或路径不存在；`cosmic workspace add` 注册 |
+| `WORKSPACE_NOT_FOUND` | 工作区未注册或路径不存在；`cosmic-dev-helper workspace add` 注册 |
 | `METADATA_NOT_FOUND` | 表单元数据缺少根 `EntityId`；检查表单实体绑定或改用 `--format xml` |
 | `LOCAL_FILE_READ_FAILED` | `--file` 路径不存在或不可读（exit 5） |
 | `UNSUPPORTED_METADATA_ROOT` / `CONFIG_INVALID` | 本地文件不是 FormMetadata/EntityMetadata/DeployMetadata；检查 `rootTag` |
