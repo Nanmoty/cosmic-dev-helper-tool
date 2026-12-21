@@ -69,6 +69,15 @@ impl CosmicError {
         Self::new("INTERNAL_ERROR", message)
     }
 
+    /// `details.retryable == true` 时返回 true，供只读调用重试判断。
+    pub fn is_retryable(&self) -> bool {
+        self.details
+            .as_ref()
+            .and_then(|details| details.get("retryable"))
+            .and_then(Value::as_bool)
+            .unwrap_or(false)
+    }
+
     /// 根据 HTTP 状态码构造错误。
     pub fn from_http_status(status: u16, endpoint: &str, body_excerpt: &str) -> Self {
         let (code, message) = match status {
@@ -88,7 +97,7 @@ impl CosmicError {
         if !body_excerpt.is_empty() {
             details["bodyExcerpt"] = Value::String(body_excerpt.to_string());
         }
-        if status == 429 {
+        if matches!(status, 429 | 500..=599) {
             details["retryable"] = Value::Bool(true);
         }
         Self::new(
@@ -110,7 +119,7 @@ impl CosmicError {
             ("HTTP_NETWORK_ERROR", "Network error.")
         };
         Self::new(code, format!("{message} endpoint={endpoint}"))
-            .with_details(json!({ "endpoint": endpoint }))
+            .with_details(json!({ "endpoint": endpoint, "retryable": true }))
             .with_hint("Check network, proxy and the configured domain, then retry.")
     }
 
@@ -191,6 +200,7 @@ pub fn exit_code_for(code: &str) -> i32 {
         | "HTTP_CLIENT_ERROR"
         | "METADATA_API_ERROR"
         | "SQL_API_ERROR"
+        | "SQL_API_UNAVAILABLE"
         | "SQL_EXECUTION_FAILED"
         | "SQL_PERMISSION_DENIED" => 4,
         // 响应 / 文件 / 数据库解析
@@ -306,8 +316,21 @@ mod tests {
         let err = CosmicError::from_http_status(429, "sql", "slow down");
         assert_eq!(err.code, "HTTP_RATE_LIMITED");
         assert_eq!(err.exit_code, 4);
+        assert!(err.is_retryable());
         let details = err.details.expect("details");
         assert_eq!(details["retryable"], Value::Bool(true));
         assert_eq!(details["httpStatus"], 429);
+    }
+
+    #[test]
+    fn sql_error_codes_share_exit_4() {
+        for code in [
+            "SQL_API_ERROR",
+            "SQL_API_UNAVAILABLE",
+            "SQL_EXECUTION_FAILED",
+            "SQL_PERMISSION_DENIED",
+        ] {
+            assert_eq!(exit_code_for(code), 4, "code={code}");
+        }
     }
 }

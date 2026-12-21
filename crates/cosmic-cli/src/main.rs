@@ -11,17 +11,18 @@ mod context;
 
 use std::io::Write;
 use std::panic::AssertUnwindSafe;
+use std::path::Path;
 
 use clap::Parser;
 use clap::error::ErrorKind;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 use cosmic_common::CosmicError;
 use cosmic_common::paths;
 
 use crate::cli::{Cli, Command, command_name};
 use crate::context::{
-    OutputBody, RunOutput, Runtime, error_envelope, success_envelope, write_json,
+    OutputBody, RunOutput, Runtime, display_path, error_envelope, success_envelope, write_json,
 };
 
 fn main() {
@@ -38,9 +39,10 @@ fn run_main() -> i32 {
     let result = std::panic::catch_unwind(AssertUnwindSafe(|| dispatch(&cli, runtime.clone())));
     match result {
         Ok(Ok(output)) => finish_success(&cli, &runtime, output),
-        Ok(Err(error)) => finish_error(&runtime, &error),
+        Ok(Err(error)) => finish_error(&runtime, cli.output.as_deref(), &error),
         Err(_) => finish_error(
             &runtime,
+            cli.output.as_deref(),
             &CosmicError::internal("Unexpected internal error."),
         ),
     }
@@ -93,9 +95,22 @@ fn finish_success(cli: &Cli, runtime: &Runtime, output: RunOutput) -> i32 {
         let envelope = success_envelope(runtime, &output);
         let absolute = paths::absolute(path.to_path_buf());
         if let Err(error) = write_json(&absolute, &envelope) {
-            return finish_error(runtime, &error);
+            return finish_error(runtime, None, &error);
         }
-        print_envelope(&envelope);
+        if cli.output_summary {
+            let bytes = std::fs::metadata(&absolute)
+                .map(|meta| meta.len())
+                .unwrap_or(0);
+            let mut summary_envelope = envelope;
+            summary_envelope["data"] = json!({
+                "output": display_path(&absolute),
+                "bytes": bytes,
+                "format": "json",
+            });
+            print_envelope(&summary_envelope);
+        } else {
+            print_envelope(&envelope);
+        }
         return output.exit_code;
     }
     match &output.body {
@@ -114,8 +129,18 @@ fn finish_success(cli: &Cli, runtime: &Runtime, output: RunOutput) -> i32 {
     output.exit_code
 }
 
-fn finish_error(runtime: &Runtime, error: &CosmicError) -> i32 {
-    print_envelope(&error_envelope(runtime, error));
+fn finish_error(runtime: &Runtime, output: Option<&Path>, error: &CosmicError) -> i32 {
+    let envelope = error_envelope(runtime, error);
+    if let Some(path) = output {
+        let absolute = paths::absolute(path.to_path_buf());
+        if let Err(write_error) = write_json(&absolute, &envelope) {
+            eprintln!(
+                "cosmic-dev-helper: 写入错误输出文件失败：{}",
+                write_error.message
+            );
+        }
+    }
+    print_envelope(&envelope);
     error.exit_code
 }
 

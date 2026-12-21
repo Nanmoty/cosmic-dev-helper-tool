@@ -986,3 +986,169 @@ fn lib_source_reads_sources_jar() {
         Value::String("INVALID_ARGUMENT".into())
     );
 }
+
+#[test]
+fn output_summary_prints_summary_and_writes_full_envelope() {
+    let home = TempDir::new().expect("temp");
+    write_home_config(home.path(), VALID_CONFIG, Some(VALID_ENVIRONMENTS));
+    let out_path = home.path().join("envelope.json");
+    let assert = cosmic(home.path())
+        .args(["env", "list", "--output"])
+        .arg(&out_path)
+        .arg("--output-summary")
+        .assert()
+        .code(0);
+    let stdout = stdout_json(&assert);
+    assert_success(&stdout);
+    assert_eq!(
+        stdout["data"]["output"],
+        Value::String(out_path.display().to_string())
+    );
+    assert_eq!(stdout["data"]["format"], "json");
+    assert!(stdout["data"]["bytes"].as_u64().expect("bytes") > 0);
+    assert!(stdout["data"].get("environments").is_none());
+    assert_eq!(stdout["execution"]["command"], "env.list");
+
+    let file_value: Value =
+        serde_json::from_str(&fs::read_to_string(&out_path).expect("output file")).expect("json");
+    assert_success(&file_value);
+    assert_eq!(file_value["data"]["environments"][0]["id"], "demo_uat");
+}
+
+#[test]
+fn failure_with_output_writes_error_envelope() {
+    let home = TempDir::new().expect("temp");
+    let out_path = home.path().join("error.json");
+    let missing = home.path().join("missing.xml");
+    let assert = cosmic(home.path())
+        .args(["metadata", "local", "--file"])
+        .arg(&missing)
+        .arg("--output")
+        .arg(&out_path)
+        .assert()
+        .code(5);
+    let stdout = stdout_json(&assert);
+    assert_eq!(stdout["success"], Value::Bool(false));
+    assert_eq!(stdout["error"]["code"], "LOCAL_FILE_READ_FAILED");
+
+    let file_value: Value =
+        serde_json::from_str(&fs::read_to_string(&out_path).expect("error file")).expect("json");
+    assert_eq!(file_value["success"], Value::Bool(false));
+    assert_eq!(file_value["error"]["code"], "LOCAL_FILE_READ_FAILED");
+}
+
+#[test]
+fn metadata_local_summary_is_compact() {
+    let home = TempDir::new().expect("temp");
+    let path = metadata_file("entities/demo_paybill.xml");
+    let assert = cosmic(home.path())
+        .args(["metadata", "local", "--file"])
+        .arg(&path)
+        .arg("--summary")
+        .assert()
+        .code(0);
+    let json = stdout_json(&assert);
+    assert_success(&json);
+    let data = &json["data"];
+    assert_eq!(data["docId"], "DEMO-ENTITY-001");
+    assert_eq!(data["identity"]["entityId"], "DEMO-ENTITY-001");
+    assert_eq!(data["classification"]["role"], "entity");
+    assert!(data["stats"].is_object());
+    assert!(data.get("pages").is_none());
+    let object = &data["businessObjects"][0];
+    assert_eq!(object["kind"], "BillEntity");
+    assert!(object["storage"].is_object());
+    assert!(object["fieldCount"].as_u64().expect("fieldCount") > 0);
+    assert!(object.get("fields").is_none());
+    let entry = &object["entries"][0];
+    assert!(entry["fieldCount"].as_u64().expect("entry fieldCount") > 0);
+    assert!(entry.get("fields").is_none());
+
+    let assert = cosmic(home.path())
+        .args(["metadata", "local", "--file"])
+        .arg(&path)
+        .args(["--format", "xml", "--summary"])
+        .assert()
+        .code(2);
+    assert_eq!(stdout_json(&assert)["error"]["code"], "FORMAT_CONFLICT");
+}
+
+#[test]
+fn sql_query_rejects_select_star_locally() {
+    let home = TempDir::new().expect("temp");
+    let assert = cosmic(home.path())
+        .args([
+            "sql",
+            "query",
+            "--db-route",
+            "sys",
+            "--sql",
+            "SELECT * FROM t_demo",
+            "--dry-run",
+        ])
+        .assert()
+        .code(7);
+    let json = stdout_json(&assert);
+    assert_eq!(json["error"]["code"], "SQL_REJECTED");
+    assert_eq!(json["error"]["details"]["reason"], "SELECT_STAR");
+    assert!(
+        json["error"]["hint"]
+            .as_str()
+            .expect("hint")
+            .contains("sql columns")
+    );
+}
+
+#[test]
+fn sql_query_max_rows_zero_is_rejected() {
+    let home = TempDir::new().expect("temp");
+    let assert = cosmic(home.path())
+        .args([
+            "sql",
+            "query",
+            "--db-route",
+            "sys",
+            "--sql",
+            "SELECT 1",
+            "--max-rows",
+            "0",
+            "--dry-run",
+        ])
+        .assert()
+        .code(2);
+    assert_eq!(stdout_json(&assert)["error"]["code"], "INVALID_ARGUMENT");
+}
+
+#[test]
+fn sql_columns_validates_identifiers_before_remote_call() {
+    let home = TempDir::new().expect("temp");
+    let assert = cosmic(home.path())
+        .args([
+            "sql",
+            "columns",
+            "--db-route",
+            "sys",
+            "--table",
+            "t_demo; DROP TABLE x",
+        ])
+        .assert()
+        .code(2);
+    let json = stdout_json(&assert);
+    assert_eq!(json["error"]["code"], "INVALID_ARGUMENT");
+    assert_eq!(json["error"]["details"]["reason"], "INVALID_IDENTIFIER");
+
+    let assert = cosmic(home.path())
+        .args([
+            "sql",
+            "columns",
+            "--db-route",
+            "sys",
+            "--table",
+            "t_demo",
+            "--schema",
+            "bad schema",
+        ])
+        .assert()
+        .code(2);
+    assert_eq!(stdout_json(&assert)["error"]["code"], "INVALID_ARGUMENT");
+}

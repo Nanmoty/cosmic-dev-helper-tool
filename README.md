@@ -80,18 +80,24 @@ cosmic-dev-helper env test --id demo_uat
 cosmic-dev-helper env init|add|list|show|test
 cosmic-dev-helper workspace list|show|add
 cosmic-dev-helper metadata form|entity|local
-cosmic-dev-helper sql query|preset
+cosmic-dev-helper sql query|columns|preset
 cosmic-dev-helper lib init|sync|find|source
 ```
 
 - `metadata` 提供三个命令：`form`/`entity`（远程，必须显式传入 `--env` 或
   `--workspace`）与 `local`（仅 `--file`，不依赖环境）。默认输出统一 JSON 文档；
-  `--format xml` 输出原始 XML，未指定 `--output` 时直接写 stdout。
+  `--format xml` 输出原始 XML，未指定 `--output` 时直接写 stdout；
+  `--summary` 输出精简摘要（仅 JSON，与 `--format xml` 冲突返回 `FORMAT_CONFLICT`）。
 - `metadata form` 从表单元数据根节点的 `EntityId` 解析实体元数据标识，再获取实体，
   合并输出为一份统一文档；不使用扩展标识或布局标识代替实体标识。
 - `metadata` 标识检索走 `sql preset --type getMetaInfoByNumberOrNameLike` 返回候选，
   多个候选须显式选择，不默认取第一条。
-- `sql` 仅允许单条 SELECT/WITH；守卫拒绝 DML/DDL、多语句、参数占位符。
+- `sql` 仅允许单条 SELECT/WITH；守卫拒绝 DML/DDL、多语句、参数占位符与 `SELECT *`。
+- `sql columns` 按 `--dialect`（mysql/oracle/postgres/sqlserver/dm）查询表字段清单；
+  `sql query`/`preset` 支持 `--retry`（默认 1）与 `--max-rows`（本地截断并告警）。
+- SQL 错误按服务端信息分类：瞬时不可用 `SQL_API_UNAVAILABLE`（可重试）、
+  路由问题 `SQL_API_ERROR`、表/列或语法问题 `SQL_EXECUTION_FAILED`、
+  权限问题 `SQL_PERMISSION_DENIED`、KSQL 限制拒绝映射为 `SQL_REJECTED`（exit 7）。
 - `lib` 需要环境配置 `lib_dir`；`lib source` 顺序：项目源码 → 缓存 → sources.jar → 内置 CFR（反编译需要本机 Java；可用 `cfrJar` 指向外部 CFR）。
 - `env remove/default`、`workspace remove/scan`、`lib methods/fields/hierarchy/references/
   annotations/dependencies` 为设计文档保留的规划能力，当前返回
@@ -103,7 +109,8 @@ cosmic-dev-helper lib init|sync|find|source
   失败时 `data` 为 `{}`，`error` 为 `{code,message,details,hint}`；
   例外：`metadata ... --format xml` 在**未指定** `--output` 时直接输出原始 XML 字节。
 - `--output <path>`：JSON 结果把同一信封写入文件；XML 结果把内容写入文件，
-  stdout 返回 `{output, bytes, format}` 摘要。
+  stdout 返回 `{output, bytes, format}` 摘要；失败时错误信封同样写入该文件。
+  加 `--output-summary` 时 JSON 结果的 stdout 仅打印文件摘要。
 - stderr：NDJSON 进度/告警/调试（`--verbose`），`--quiet`/`--no-progress` 可抑制。
 - 退出码：0 成功；1 内部错误；2 参数/命令未实现；3 配置缺失/环境/鉴权配置；
   4 网络/HTTP/API；5 响应/文件/数据库解析；6 资源不存在；7 SQL 守卫拒绝；

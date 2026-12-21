@@ -30,6 +30,9 @@ pub fn run(runtime: Runtime, cli: &Cli, action: MetadataAction) -> Result<RunOut
 }
 
 fn form(runtime: Runtime, cli: &Cli, args: FormArgs) -> Result<RunOutput, CosmicError> {
+    if args.summary && args.format == FormatArg::Xml {
+        return Err(summary_format_conflict());
+    }
     require_remote_target(cli)?;
     let setup = Setup::load(runtime, cli, true)?;
     let ctx = resolve_env(cli, &setup)?;
@@ -66,7 +69,12 @@ fn form(runtime: Runtime, cli: &Cli, args: FormArgs) -> Result<RunOutput, Cosmic
             content: entity_content,
         },
     ])?;
-    Ok(RunOutput::json(document).with_env(&ctx))
+    let data = if args.summary {
+        unified::summarize(&document)
+    } else {
+        document
+    };
+    Ok(RunOutput::json(data).with_env(&ctx))
 }
 
 /// 获取表单根 `EntityId` 对应的实体元数据。
@@ -149,6 +157,9 @@ fn fetch_entity_by_id(
 }
 
 fn entity(runtime: Runtime, cli: &Cli, args: EntityArgs) -> Result<RunOutput, CosmicError> {
+    if args.summary && args.format == FormatArg::Xml {
+        return Err(summary_format_conflict());
+    }
     require_remote_target(cli)?;
     let setup = Setup::load(runtime, cli, true)?;
     let ctx = resolve_env(cli, &setup)?;
@@ -165,10 +176,18 @@ fn entity(runtime: Runtime, cli: &Cli, args: EntityArgs) -> Result<RunOutput, Co
         path: format!("metadata/entities/{}.xml", args.entity),
         content,
     }])?;
-    Ok(RunOutput::json(document).with_env(&ctx))
+    let data = if args.summary {
+        unified::summarize(&document)
+    } else {
+        document
+    };
+    Ok(RunOutput::json(data).with_env(&ctx))
 }
 
 fn local(runtime: Runtime, cli: &Cli, args: LocalFileArgs) -> Result<RunOutput, CosmicError> {
+    if args.summary && args.format == FormatArg::Xml {
+        return Err(summary_format_conflict());
+    }
     let setup = Setup::load(runtime, cli, false)?;
     let path = paths::absolute(args.file);
     let bytes = fs::read(&path).map_err(|err| {
@@ -201,7 +220,20 @@ fn local(runtime: Runtime, cli: &Cli, args: LocalFileArgs) -> Result<RunOutput, 
         "metadata.local",
         &format!("path={} bytes={}", display_path(&path), bytes.len()),
     );
-    Ok(RunOutput::json(document))
+    let data = if args.summary {
+        unified::summarize(&document)
+    } else {
+        document
+    };
+    Ok(RunOutput::json(data))
+}
+
+fn summary_format_conflict() -> CosmicError {
+    CosmicError::new(
+        "FORMAT_CONFLICT",
+        "--summary 仅支持 JSON 输出，不能与 --format xml 同时使用",
+    )
+    .with_hint("移除 --summary，或改用 --format json。")
 }
 
 fn require_remote_target(cli: &Cli) -> Result<(), CosmicError> {

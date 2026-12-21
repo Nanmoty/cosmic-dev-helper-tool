@@ -637,3 +637,123 @@ fn page_control_count(page: &Value) -> Option<usize> {
     }
     page.get("layout").map(count)
 }
+
+/// 精简摘要：供 Agent 快速判断文档要点，不包含完整字段列表与控件树。
+pub fn summarize(document: &Value) -> Value {
+    let mut summary = Map::new();
+    if let Some(doc_id) = document.get("docId").and_then(Value::as_str) {
+        put_str(&mut summary, "docId", Some(doc_id.to_string()));
+    }
+    if let Some(meta) = document.get("meta").and_then(Value::as_object) {
+        if let Some(schema) = meta.get("schemaVersion") {
+            summary.insert("schemaVersion".into(), schema.clone());
+        }
+        if let Some(stats) = meta.get("stats") {
+            summary.insert("stats".into(), stats.clone());
+        }
+        if let Some(views) = meta.get("views") {
+            summary.insert("views".into(), views.clone());
+        }
+    }
+    if let Some(identity) = document.get("identity") {
+        summary.insert("identity".into(), identity.clone());
+    }
+    if let Some(classification) = document.get("classification") {
+        summary.insert("classification".into(), classification.clone());
+    }
+    let objects: Vec<Value> = document
+        .get("businessObjects")
+        .and_then(Value::as_array)
+        .map(|objects| objects.iter().map(summarize_business_object).collect())
+        .unwrap_or_default();
+    put_array_always(&mut summary, "businessObjects", objects);
+    if let Some(deploy) = document.get("deploy").and_then(Value::as_object) {
+        summary.insert("deploy".into(), summarize_deploy(deploy));
+    }
+    obj(summary)
+}
+
+fn summarize_deploy(deploy: &Map<String, Value>) -> Value {
+    let mut result = Map::new();
+    let designs: Vec<Value> = deploy
+        .get("designs")
+        .and_then(Value::as_array)
+        .map(|items| items.iter().map(summarize_design).collect())
+        .unwrap_or_default();
+    put_array_always(&mut result, "designs", designs);
+    obj(result)
+}
+
+fn summarize_design(item: &Value) -> Value {
+    let mut design = Map::new();
+    for key in ["role", "kind"] {
+        if let Some(value) = item.get(key).and_then(Value::as_str) {
+            design.insert(key.into(), Value::String(value.to_string()));
+        }
+    }
+    if let Some(header) = item.get("design").and_then(Value::as_object) {
+        for key in ["number", "id", "modelType", "entityId", "version"] {
+            if let Some(value) = header.get(key) {
+                design.insert(key.into(), value.clone());
+            }
+        }
+    }
+    if let Some(document) = item.get("document").and_then(Value::as_object) {
+        if let Some(doc_id) = document.get("docId") {
+            design.insert("docId".into(), doc_id.clone());
+        }
+        if let Some(objects) = document.get("businessObjects").and_then(Value::as_array) {
+            let summary: Vec<Value> = objects.iter().map(summarize_business_object).collect();
+            put_array_always(&mut design, "businessObjects", summary);
+        }
+    }
+    obj(design)
+}
+
+fn summarize_business_object(object: &Value) -> Value {
+    let mut summary = Map::new();
+    for key in ["id", "key", "name", "kind"] {
+        if let Some(value) = object.get(key).and_then(Value::as_str) {
+            summary.insert(key.into(), Value::String(value.to_string()));
+        }
+    }
+    if let Some(storage) = object.get("storage") {
+        summary.insert("storage".into(), storage.clone());
+    }
+    let field_count = object
+        .get("fields")
+        .and_then(Value::as_array)
+        .map(Vec::len)
+        .unwrap_or(0);
+    summary.insert("fieldCount".into(), Value::from(field_count as u64));
+    let entries: Vec<Value> = object
+        .get("entries")
+        .and_then(Value::as_array)
+        .map(|entries| entries.iter().map(summarize_entry).collect())
+        .unwrap_or_default();
+    put_array_always(&mut summary, "entries", entries);
+    obj(summary)
+}
+
+fn summarize_entry(entry: &Value) -> Value {
+    let mut summary = Map::new();
+    for key in ["key", "name", "kind"] {
+        if let Some(value) = entry.get(key).and_then(Value::as_str) {
+            summary.insert(key.into(), Value::String(value.to_string()));
+        }
+    }
+    if let Some(table) = entry
+        .get("storage")
+        .and_then(Value::as_object)
+        .and_then(|storage| storage.get("tableName"))
+    {
+        summary.insert("tableName".into(), table.clone());
+    }
+    let field_count = entry
+        .get("fields")
+        .and_then(Value::as_array)
+        .map(Vec::len)
+        .unwrap_or(0);
+    summary.insert("fieldCount".into(), Value::from(field_count as u64));
+    obj(summary)
+}

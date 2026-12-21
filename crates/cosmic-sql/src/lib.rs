@@ -6,7 +6,11 @@
 #![deny(unused_must_use)]
 
 pub mod client;
+pub mod columns;
 pub mod guard;
+pub mod retry;
 
 pub use client::{CosmicSqlClient, SqlApiInfo, SqlPresetResult, SqlQueryResult};
+pub use columns::{SqlDialect, build_columns_query};
 pub use guard::{GuardReport, guard_read_only};
+pub use retry::{DEFAULT_RETRY, MAX_RETRY_LIMIT, with_retry};

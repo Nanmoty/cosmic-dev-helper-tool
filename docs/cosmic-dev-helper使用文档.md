@@ -174,7 +174,7 @@ cosmic-dev-helper env init
     "command": "env.test",
     "requestId": "01J...",
     "durationMs": 123,
-    "toolVersion": "0.1.0",
+    "toolVersion": "0.2.0",
     "env": "demo_uat"
   }
 }
@@ -196,7 +196,7 @@ cosmic-dev-helper env init
     "command": "sql.query",
     "requestId": "01J...",
     "durationMs": 3,
-    "toolVersion": "0.1.0",
+    "toolVersion": "0.2.0",
     "env": null
   }
 }
@@ -235,9 +235,12 @@ stderr 不输出源码、SQL 结果行与 token。
 
 `--output <path>` 为全局参数：
 
-- JSON 类命令：把完整成功信封写入文件，同时 stdout 仍打印信封
+- JSON 类命令：把完整成功信封写入文件，同时 stdout 仍打印信封；
+  加 `--output-summary` 时 stdout 只打印文件摘要
+  `{"output":"...","bytes":N,"format":"json"}`，避免Agent重复读取大文档
 - `--format xml`：把 XML 内容写入文件，stdout 打印
   `{"output":"...","bytes":N,"format":"xml"}` 摘要
+- 失败时：错误信封同样写入 `--output` 文件，stdout 仍打印信封并返回对应退出码
 
 ### 4.4 退出码
 
@@ -250,7 +253,7 @@ stderr 不输出源码、SQL 结果行与 token。
 | `4` | 网络/HTTP/API 错误 |
 | `5` | 响应/文件/数据库解析错误 |
 | `6` | 资源不存在（元数据/类/本地文件） |
-| `7` | 安全守卫拒绝（SQL 非只读/占位符） |
+| `7` | 安全守卫拒绝（SQL 非只读/占位符/`SELECT *`，含服务端 KSQL 拒绝） |
 | `8` | 部分成功（部分 jar 损坏被跳过，结果仍返回） |
 | `9` | 超时/取消（HTTP 超时归 4；CFR 进程超时归 9） |
 | `130` | Ctrl-C |
@@ -264,8 +267,9 @@ stderr 不输出源码、SQL 结果行与 token。
 ```
 --env <id>       指定环境
 --workspace <p>  指定工作区
---output <p>     输出到文件
---config <p>     指定 config.json
+--output <p>         输出到文件
+--output-summary     JSON 写入 --output 时 stdout 仅打印文件摘要
+--config <p>         指定 config.json
 --verbose        debug 日志到 stderr
 --quiet          不输出进度
 --no-progress    不输出进度（CI）
@@ -366,6 +370,7 @@ cosmic-dev-helper workspace add --id demo_uat --path D:/Kingdee/Projects/demo/ap
 |---|---|
 | `--format json`（默认） | 输出统一 JSON 文档（见 5.3.4） |
 | `--format xml` | 输出原始 XML；未指定 `--output` 时直接写 stdout |
+| `--summary` | 仅 `--format json` 可用；输出精简摘要（docId/identity/classification/stats/businessObjects 概要），与 `--format xml` 冲突时返回 `FORMAT_CONFLICT`（exit 2） |
 | `--output <path>` | 把 JSON 信封或 XML 写入文件 |
 
 #### 5.3.1 `metadata form`
@@ -447,6 +452,12 @@ cosmic-dev-helper metadata local --file "D:/.../FormMetadata.xml" --format xml -
 `storage.tableName`。表单文档的页面控件与实体字段分离存放在 `pages` 与
 `businessObjects`，通过 `relations` 和 `page.entityId` 关联。
 
+`--summary` 摘要保留 `docId`、`schemaVersion`、`stats`、`views`、完整
+`identity` 与 `classification`，以及每个业务对象的概要：`id/key/name/kind`、
+`storage`、`fieldCount`、`entries[]`（`key/name/kind/tableName/fieldCount`）；
+不包含完整字段清单、操作、权限、控件树与 `pages`。部署文档的 `deploy.designs[]`
+同样只保留角色、标识、模型类型与子文档业务对象概要。
+
 #### 5.3.5 元数据标识检索与获取流程
 
 Metadata 模块不提供搜索命令；名称/标识模糊查询走预置 SQL，流程如下：
@@ -476,6 +487,7 @@ metadata entity --entity <实体元数据标识>
 cosmic-dev-helper sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_user WHERE fid = 1;" --env demo_uat
 cosmic-dev-helper sql query --db-route sys --file query.sql --env demo_uat
 cosmic-dev-helper sql query --db-route sys --sql "SELECT 1" --dry-run   # 仅守卫+路由校验
+cosmic-dev-helper sql query --db-route sys --sql "SELECT fid FROM t_sec_user;" --env demo_uat --max-rows 100 --retry 2
 cosmic-dev-helper sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_user WHERE fid = 1;" --env demo_uat --output result.json
 ```
 
@@ -483,8 +495,14 @@ cosmic-dev-helper sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_
   `data.businessObjects[].storage.dbRoute` 获取（也可先查 `metadata entity`）。
 - `--sql` 与 `--file` 互斥且必填其一。
 - `--dry-run` 只做守卫与路由校验：不加载配置、不发 HTTP、无需 `--env`。
+- `--max-rows <n>` 必填大于 0；在服务端返回后本地截断 `rows`，此时输出增加
+  `truncated: true` 与 `totalRowCount`，并在 stderr 输出 `SQL_ROWS_TRUNCATED` 告警
+  （不限制服务端实际返回行数）。
+- `--retry <n>` 默认 `1`，最大按 `5` 处理，`0` 关闭自动重试；仅对
+  `details.retryable == true` 的瞬时错误重试，指数退避并带抖动；每次重试在 stderr
+  输出 `SQL_RETRY` 告警。
 
-**只读守卫规则**（命中返回 `SQL_REJECTED`，exit 7）：
+**只读守卫规则**（命中返回 `SQL_REJECTED`，exit 7；`details.reason` 给出原因）：
 
 - 首关键字必须为 `SELECT` 或 `WITH`（`WITH` 内部的 DML/DDL 同样拒绝）
 - 拒绝：INSERT/UPDATE/DELETE/MERGE、CREATE/ALTER/DROP/TRUNCATE/RENAME、
@@ -492,9 +510,26 @@ cosmic-dev-helper sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_
   FOR UPDATE / FOR SHARE / LOCK IN SHARE MODE、SLEEP/BENCHMARK/WAITFOR、
   `sp_`/`xp_` 过程
 - 拒绝多语句与 `?` 占位符（`SQL_PLACEHOLDER_NOT_SUPPORTED`）
+- 拒绝 `SELECT *`（`details.reason = "SELECT_STAR"`）：包含 `SELECT *`、
+  `SELECT DISTINCT *`、`SELECT ALL *`、`t.*` 与选择列表中的 `, *`；
+  `COUNT(*)`、乘法表达式、字符串/注释中的 `*` 不误判
 - 语句首 token 为 `SHOW`/`DESC`/`DESCRIBE`/`EXPLAIN` 时拒绝；
   `ORDER BY col DESC` 合法
 - 字符串、`--`/`/* */` 注释内的关键字不会被误判
+
+**SQL 错误分类**（`error.details` 始终包含 `endpoint/httpStatus/apiErrorCode/apiMessage`，
+`apiMessage` 超过 500 字符时截断并标记 `apiMessageTruncated: true`）：
+
+| `error.code` | 退出码 | 触发场景 | 关键详情 |
+|---|---|---|---|
+| `SQL_API_UNAVAILABLE` | 4 | 服务端瞬时不可用（Dubbo 服务不可用/invoker 列表为空/超时/连接拒绝等） | `errorClass=TRANSIENT`、`retryable=true`（会按 `--retry` 重试） |
+| `SQL_API_ERROR` | 4 | 其他 API 错误；dbRoute 未配置数据源 | 路由错误时 `errorClass=ROUTE_UNAVAILABLE`，不可重试 |
+| `SQL_REJECTED` | 7 | 本地守卫拒绝；或服务端 KSQL 限制器拒绝（如 KSQL disable select *） | 服务端拒绝时 `errorClass=SERVER_GUARD`、`origin=server` |
+| `SQL_EXECUTION_FAILED` | 4 | 表/列不存在、语法错误 | `reason=OBJECT_NOT_FOUND`/`COLUMN_NOT_FOUND`（附 `objectName`）或 `SYNTAX_ERROR` |
+| `SQL_PERMISSION_DENIED` | 4 | 数据库权限不足 | `errorClass=PERMISSION` |
+
+错误 `message` 只保留首条有效错误摘要（最多 300 字符），检测到 TraceId 时追加
+`(TraceId=...)`，不再把整段 Java 堆栈塞进 `message`。
 
 成功输出：
 
@@ -510,6 +545,20 @@ cosmic-dev-helper sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_
 }
 ```
 
+#### `sql columns` — 查询表字段清单
+
+```powershell
+cosmic-dev-helper sql columns --db-route sys.meta --table t_meta_entitydesign --env demo_uat
+cosmic-dev-helper sql columns --db-route sys --table t_demo --dialect oracle --schema APPDATA --env demo_uat
+```
+
+- 按 `--dialect`（`mysql` 默认、`oracle`、`postgres`/`pg`、`sqlserver`/`mssql`、
+  `dm`/`dameng`）生成查询数据库元数据的只读 SQL，再经只读守卫与远程查询返回列清单。
+- `--table` 与可选 `--schema` 仅接受字母、数字、`_`、`$`；非法标识直接返回
+  `INVALID_ARGUMENT`（`reason=INVALID_IDENTIFIER`，exit 2），不会发起远程调用。
+- 支持 `--retry <n>`（默认 `1`）。
+- 输出在通用 SQL 结果结构上增加 `dialect`、`table`、可选 `schema` 与 `columnCount`。
+
 #### `sql preset` — 预置查询
 
 ```powershell
@@ -517,8 +566,11 @@ cosmic-dev-helper sql preset --type getMetaInfoByNumberOrNameLike --keyword barc
 ```
 
 当前预置类型 `getMetaInfoByNumberOrNameLike` 按元数据标识/名称关键字返回候选。
-`sql query` 与 `sql preset` 都支持 `--output <path>`：把完整 JSON 信封写入文件，
-stdout 仍打印信封，行为与 `lib` 一致。
+`sql preset` 支持 `--retry <n>`（默认 `1`）。
+
+`sql query`、`sql columns` 与 `sql preset` 都支持 `--output <path>`：把完整 JSON
+信封写入文件，stdout 仍打印信封（加 `--output-summary` 时仅打印文件摘要），
+行为与 `lib` 一致。
 
 输出：
 
@@ -653,6 +705,7 @@ cosmic-dev-helper metadata form --form pc_devportal_main --env demo_uat
 
 # 5. 从实体文档取 dbRoute / tableName，再执行只读 SQL
 cosmic-dev-helper metadata entity --entity <实体标识> --env demo_uat
+cosmic-dev-helper sql columns --db-route sys --table t_sec_user --env demo_uat
 cosmic-dev-helper sql query --db-route sys --sql "SELECT fid,fnumber FROM t_sec_user WHERE fid = 1;"
 
 # 6. 建立 Lib 索引（首次约 1~2 分钟/千 jar）
@@ -688,8 +741,13 @@ cosmic-dev-helper lib source --class kd.bos.entity.datamodel.IDataModel
 | exit 3，`ENV_NOT_SELECTED` | 未显式指定环境且无默认/唯一环境；用 `--env` 或 `--workspace` |
 | `CONFIG_INVALID_DOMAIN` | domain 必须包含 `/ierp` |
 | `SQL_API_URL_MISSING` | 环境未配置 `sql_api_url`；`env add` 或手动补充 |
-| exit 7，`SQL_REJECTED` | 非只读语句/多语句/`?`/INTO/FOR UPDATE 等；`details.reason` 给出原因 |
+| exit 7，`SQL_REJECTED` | 非只读语句/多语句/`?`/INTO/FOR UPDATE/`SELECT *` 等；`details.reason` 给出原因（`SELECT_STAR` 时改用 `sql columns` 取列名） |
+| exit 7，`SQL_REJECTED` 且 `origin=server` | 服务端 KSQL 限制器拒绝（如 `ksql disable select *`）；显式列出列名，可用 `sql columns` 查询 |
 | exit 7，`SQL_PLACEHOLDER_NOT_SUPPORTED` | SQL 含 `?` 占位符；改为内联字面量 |
+| exit 4，`SQL_API_UNAVAILABLE` | 服务端瞬时不可用（Dubbo 路由/超时等）；只读查询默认自动重试一次，可用 `--retry` 调整 |
+| exit 4，`SQL_EXECUTION_FAILED` | 表/列不存在或语法错误；`details.reason` 为 `OBJECT_NOT_FOUND`/`COLUMN_NOT_FOUND`/`SYNTAX_ERROR`，可用 `sql columns` 核对列名 |
+| exit 4，`SQL_PERMISSION_DENIED` | 数据库权限不足；检查数据库账号权限 |
+| exit 4，`SQL_API_ERROR` 且 `errorClass=ROUTE_UNAVAILABLE` | dbRoute 未配置数据源；核对实体文档中的 `storage.dbRoute` |
 | `LIB_DB_EXISTS` | 索引已存在；增量用 `lib sync`，重建用 `lib init --force`（会清空源码缓存） |
 | `LIB_DB_NOT_INITIALIZED` | 先执行 `cosmic-dev-helper lib init` |
 | `LIB_DIR_MISSING` | 环境未配置 `lib_dir` 或路径不存在 |

@@ -185,6 +185,9 @@ cosmic-dev-helper <module> <action> [options]
 - `--output <path>` 为全局参数：JSON 类命令把完整成功信封写入文件，stdout 仍打印信封；
   `metadata --format xml` 把原始 XML 写入文件，stdout 返回 `{output,bytes,format}` 摘要。
   该行为对 `metadata`、`sql`、`lib` 一致。
+- `--output-summary` 为全局参数：JSON 类命令配合 `--output` 时，stdout 仅打印
+  `{output,bytes,format:"json"}` 摘要信封，文件保留完整信封。
+- 命令失败且指定 `--output` 时，错误信封同样写入该文件；stdout 仍打印错误信封并返回对应退出码。
 - `source` 等大文本字段应明确说明可能返回较大内容；后续可规划文件输出或分页读取能力。
 
 ## 4. 统一响应结构
@@ -568,6 +571,7 @@ Metadata 模块只负责获取和解析元数据，保留三个基础命令，�
 | 参数                   | 类型   | 说明                                                                 |
 | ---------------------- | ------ | -------------------------------------------------------------------- |
 | `--format <json\|xml>` | string | 输出格式，默认 `json`；`json` 返回结构化树，`xml` 返回原始 XML       |
+| `--summary`            | bool   | 仅 `json` 可用，返回精简摘要；与 `--format xml` 同时使用返回 `FORMAT_CONFLICT`（exit 2） |
 | `--env <id>`           | string | 指定远程环境                                                         |
 | `--workspace <path>`   | string | 根据本地工作区解析关联环境                                           |
 | `--output <path>`      | string | 输出到文件；JSON 写完整信封，`--format xml` 写原始 XML 并返回摘要    |
@@ -589,6 +593,7 @@ cosmic-dev-helper metadata form \
 | `--form`                | 是     | 表单/页面元数据标识                        |
 | `--env` / `--workspace` | 二选一 | 确定查询环境                               |
 | `--format`              | 否     | 输出格式，默认 `json`，可选 `xml`          |
+| `--summary`             | 否     | 输出精简摘要（仅 JSON，docId/identity/classification/stats/businessObjects 概要） |
 | `--output`              | 否     | 输出到文件，行为与 `lib` 的 `--output` 一致 |
 
 默认返回表单元数据的 JSON 树形结构。
@@ -608,6 +613,7 @@ cosmic-dev-helper metadata entity \
 | `--entity`              | 是     | 实体元数据标识                             |
 | `--env` / `--workspace` | 二选一 | 确定查询环境                               |
 | `--format`              | 否     | 输出格式，默认 `json`，可选 `xml`          |
+| `--summary`             | 否     | 输出精简摘要（仅 JSON）                    |
 | `--output`              | 否     | 输出到文件，行为与 `lib` 的 `--output` 一致 |
 
 **实体标识来源约束：** 当通过表单元数据进一步获取实体元数据时，应先解析页面元数据中的实体元数据标识。不能使用扩展标识或布局标识代替实体元数据标识。
@@ -625,6 +631,7 @@ cosmic-dev-helper metadata local \
 | ---------- | ----:| ------------------------------------------ |
 | `--file`   | 是   | 本地元数据文件路径                         |
 | `--format` | 否   | 输出格式，默认 `json`，可选 `xml`          |
+| `--summary`| 否   | 输出精简摘要（仅 JSON）                    |
 | `--output` | 否   | 输出到文件，行为与 `lib` 的 `--output` 一致 |
 
 默认读取并解析本地元数据，返回 JSON 树形结构。该命令只依赖本地文件，不要求 `--env` 或 `--workspace`。
@@ -680,6 +687,7 @@ JSON: 元数据统一JSON结构设计.md
 | ------------------ | --------------------- | -------- |
 | `sql query --sql`  | 执行自定义 SQL        | 现有能力 |
 | `sql query --file` | 从 SQL 文件读取并执行 | 现有能力 |
+| `sql columns`      | 按方言查询表字段清单  | 现有能力 |
 | `sql preset`       | 执行预置 SQL          | 现有能力 |
 
 ### 8.2 自定义 SQL 查询
@@ -699,9 +707,34 @@ cosmic-dev-helper sql query \
 | `--sql`      | 与 `--file` 二选一 | SQL 语句                                         |
 | `--file`     | 与 `--sql` 二选一  | SQL 文件路径                                     |
 | `--env`      | 按环境解析规则     | 指定执行环境；具体是否可省略取决于默认环境配置   |
+| `--max-rows` | 否                 | 大于 0；服务端返回后本地截断 `rows`，输出增加 `truncated`/`totalRowCount` 并告警 |
+| `--retry`    | 否                 | 只读重试次数，默认 1，最大按 5 处理，0 关闭 |
+| `--dry-run`  | 否                 | 仅守卫与路由校验，不加载配置、不发 HTTP          |
 | `--output`   | 否                 | 输出到文件，行为与 `lib` 的 `--output` 一致      |
 
 结果中的 `data.rows` 为查询结果数组。当前示例中数据库字段值以字符串形式返回；建议在接口契约中明确字段类型转换规则，不要假设所有数据库类型都能保留原生 JSON 类型。
+
+### 8.2.1 表字段清单查询
+
+```bash
+cosmic-dev-helper sql columns \
+  --db-route sys.meta \
+  --table t_meta_entitydesign \
+  --dialect mysql \
+  --env demo_uat
+```
+
+| 参数         | 必填 | 说明 |
+| ------------ | ---- | ---- |
+| `--db-route` | 是   | 数据库路由 |
+| `--table`    | 是   | 表名；仅允许 ASCII 字母、数字、`_`、`$` |
+| `--dialect`  | 否   | `mysql`（默认）/`oracle`/`postgres`/`sqlserver`/`dm` |
+| `--schema`   | 否   | schema/数据库名；同表名校验规则 |
+| `--retry`    | 否   | 只读重试次数，默认 1 |
+| `--output`   | 否   | 输出到文件 |
+
+非法表名/schema 在远程调用前返回 `INVALID_ARGUMENT`（`reason=INVALID_IDENTIFIER`，exit 2）。
+输出增加 `dialect`、`table`、可选 `schema` 与 `columnCount`。
 
 ### 8.3 SQL 文件查询
 
@@ -744,8 +777,10 @@ cosmic-dev-helper sql preset \
 | 控制项   | 建议                                        |
 | -------- | ------------------------------------------- |
 | 执行超时 | 支持命令级覆盖全局 HTTP 超时或单独 SQL 超时 |
-| 返回行数 | 提供最大返回行数，避免大结果集撑满上下文    |
-| 多语句   | 明确是否允许一次提交多条 SQL                |
+| 返回行数 | 已提供 `--max-rows`（本地截断并告警）        |
+| 多语句   | 只读守卫已拒绝多语句                         |
+| 只读守卫 | 已拒绝 `SELECT *` 与占位符；服务端 KSQL 拒绝映射为 `SQL_REJECTED`（exit 7） |
+| 瞬时重试 | SQL 只读命令默认 `--retry 1`，仅重试 `retryable=true` 的错误 |
 
 ## 9. lib：JAR 索引与源码
 

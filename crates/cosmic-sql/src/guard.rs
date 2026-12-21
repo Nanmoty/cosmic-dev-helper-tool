@@ -18,6 +18,10 @@ enum TokenKind {
     Word,
     Semicolon,
     Placeholder,
+    Star,
+    Dot,
+    Comma,
+    Literal,
 }
 
 #[derive(Debug, Clone)]
@@ -161,9 +165,95 @@ pub fn guard_read_only(sql_text: &str) -> Result<GuardReport, CosmicError> {
         }
     }
 
+    if let Some(token) = find_select_star(&tokens) {
+        return Err(select_star_rejected(token));
+    }
+
     Ok(GuardReport {
         normalized_first_keyword: first_keyword,
     })
+}
+
+fn select_star_rejected(token: &Token) -> CosmicError {
+    CosmicError::new(
+        "SQL_REJECTED",
+        "SELECT * is not allowed by Cosmic KSQL; list columns explicitly.",
+    )
+    .with_details(json!({
+        "reason": "SELECT_STAR",
+        "keyword": "*",
+        "position": token.position,
+    }))
+    .with_hint(
+        "List column names explicitly; run `sql columns --table <表名> --db-route <route>` \
+         to inspect columns.",
+    )
+}
+
+/// 检测 `SELECT *`、`SELECT DISTINCT *`、`SELECT t.*` 与选择列表逗号后的星号。
+fn find_select_star(tokens: &[Token]) -> Option<&Token> {
+    for (index, token) in tokens.iter().enumerate() {
+        if token.kind != TokenKind::Word || !token.text.eq_ignore_ascii_case("SELECT") {
+            continue;
+        }
+        let mut next = index + 1;
+        while let Some(candidate) = tokens.get(next) {
+            if candidate.kind == TokenKind::Word
+                && (candidate.text.eq_ignore_ascii_case("DISTINCT")
+                    || candidate.text.eq_ignore_ascii_case("ALL"))
+            {
+                next += 1;
+                continue;
+            }
+            break;
+        }
+        if let Some(star) = star_at(tokens, next) {
+            return Some(star);
+        }
+        let mut cursor = next;
+        while let Some(candidate) = tokens.get(cursor) {
+            if candidate.kind == TokenKind::Word
+                && matches!(
+                    candidate.text.to_ascii_uppercase().as_str(),
+                    "FROM"
+                        | "WHERE"
+                        | "GROUP"
+                        | "ORDER"
+                        | "HAVING"
+                        | "UNION"
+                        | "INTERSECT"
+                        | "EXCEPT"
+                )
+            {
+                break;
+            }
+            if candidate.kind == TokenKind::Comma
+                && let Some(star) = star_at(tokens, cursor + 1)
+            {
+                return Some(star);
+            }
+            cursor += 1;
+        }
+    }
+    None
+}
+
+fn star_at(tokens: &[Token], index: usize) -> Option<&Token> {
+    let token = tokens.get(index)?;
+    if token.kind == TokenKind::Star {
+        return Some(token);
+    }
+    if token.kind == TokenKind::Word
+        && tokens
+            .get(index + 1)
+            .is_some_and(|dot| dot.kind == TokenKind::Dot)
+        && tokens
+            .get(index + 2)
+            .is_some_and(|star| star.kind == TokenKind::Star)
+    {
+        return tokens.get(index + 2);
+    }
+    None
 }
 
 fn classify_keyword(keyword: &str) -> Option<(&'static str, &str)> {
@@ -262,6 +352,11 @@ fn lex(sql_text: &str) -> Result<Vec<Token>, CosmicError> {
             if !closed {
                 return Err(unterminated("UNTERMINATED_STRING", "'", start));
             }
+            tokens.push(Token {
+                text: "literal".to_string(),
+                position: start,
+                kind: TokenKind::Literal,
+            });
             continue;
         }
         if ch == '"' {
@@ -286,6 +381,11 @@ fn lex(sql_text: &str) -> Result<Vec<Token>, CosmicError> {
             if !closed {
                 return Err(unterminated("UNTERMINATED_STRING", "\"", start));
             }
+            tokens.push(Token {
+                text: "literal".to_string(),
+                position: start,
+                kind: TokenKind::Literal,
+            });
             continue;
         }
         if ch == '`' {
@@ -310,6 +410,11 @@ fn lex(sql_text: &str) -> Result<Vec<Token>, CosmicError> {
             if !closed {
                 return Err(unterminated("UNTERMINATED_STRING", "`", start));
             }
+            tokens.push(Token {
+                text: "literal".to_string(),
+                position: start,
+                kind: TokenKind::Literal,
+            });
             continue;
         }
         if ch == ';' {
@@ -326,6 +431,33 @@ fn lex(sql_text: &str) -> Result<Vec<Token>, CosmicError> {
                 text: "?".to_string(),
                 position: index,
                 kind: TokenKind::Placeholder,
+            });
+            index += 1;
+            continue;
+        }
+        if ch == '*' {
+            tokens.push(Token {
+                text: "*".to_string(),
+                position: index,
+                kind: TokenKind::Star,
+            });
+            index += 1;
+            continue;
+        }
+        if ch == '.' {
+            tokens.push(Token {
+                text: ".".to_string(),
+                position: index,
+                kind: TokenKind::Dot,
+            });
+            index += 1;
+            continue;
+        }
+        if ch == ',' {
+            tokens.push(Token {
+                text: ",".to_string(),
+                position: index,
+                kind: TokenKind::Comma,
             });
             index += 1;
             continue;
@@ -398,7 +530,25 @@ mod tests {
         assert_allowed("SELECT 1 -- ; DROP TABLE t");
         assert_allowed("SELECT 1 /* ; DROP TABLE t */");
         assert_allowed("SELECT \"update\" FROM t");
-        assert_allowed("SELECT * FROM t ORDER BY a DESC");
+        assert_allowed("SELECT COUNT(*) FROM t");
+        assert_allowed("SELECT a * b FROM t");
+        assert_allowed("SELECT DISTINCT fid FROM t");
+        assert_rejected("SELECT * FROM t ORDER BY a DESC", "SELECT_STAR");
+    }
+
+    #[test]
+    fn select_star_variants_are_rejected() {
+        assert_rejected("SELECT * FROM t", "SELECT_STAR");
+        assert_rejected("SELECT DISTINCT * FROM t", "SELECT_STAR");
+        assert_rejected("SELECT ALL * FROM t", "SELECT_STAR");
+        assert_rejected("SELECT t.* FROM t", "SELECT_STAR");
+        assert_rejected("SELECT fid, * FROM t", "SELECT_STAR");
+        assert_rejected("WITH x AS (SELECT 1 AS a) SELECT * FROM x", "SELECT_STAR");
+        assert_rejected("SELECT 'x' AS v, * FROM t", "SELECT_STAR");
+        // 字面量在星号之前时不能误判为 SELECT *。
+        assert_allowed("SELECT 'a', fid FROM t");
+        assert_allowed("SELECT 1.5 * 2 FROM t");
+        assert_allowed("SELECT \"a\" * 2 FROM t");
     }
 
     #[test]

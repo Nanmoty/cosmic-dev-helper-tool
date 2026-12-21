@@ -8,6 +8,7 @@ use serde_json::{Value, json};
 
 use cosmic_common::CosmicError;
 use cosmic_common::auth::AuthSession;
+use cosmic_common::error::truncate_chars;
 use cosmic_common::sql_client::SqlApiClient;
 use cosmic_common::utils::is_valid_db_route;
 
@@ -216,19 +217,7 @@ fn parse_result(value: Value, http_status: u16) -> Result<(SqlApiInfo, Vec<Value
         .to_string();
 
     if !status || error_code != "0" {
-        let api_message = if message.trim().is_empty() {
-            "SQL API returned an error.".to_string()
-        } else {
-            message.clone()
-        };
-        return Err(
-            CosmicError::new("SQL_API_ERROR", api_message).with_details(json!({
-                "endpoint": "sql",
-                "httpStatus": http_status,
-                "apiErrorCode": error_code,
-                "apiMessage": message,
-            })),
-        );
+        return Err(classify_api_error(&error_code, &message, http_status));
     }
     let result_value = value
         .get("data")
@@ -252,6 +241,238 @@ fn parse_result(value: Value, http_status: u16) -> Result<(SqlApiInfo, Vec<Value
         },
         rows,
     ))
+}
+
+const API_MESSAGE_SUMMARY_CHARS: usize = 300;
+const API_MESSAGE_EXCERPT_CHARS: usize = 500;
+
+/// 将服务端 API 错误细分为瞬时故障、语义错误与守卫拒绝，并压缩堆栈输出。
+fn classify_api_error(error_code: &str, raw_message: &str, http_status: u16) -> CosmicError {
+    let summary = summarize_api_message(raw_message);
+    let excerpt = truncate_chars(raw_message, API_MESSAGE_EXCERPT_CHARS);
+    let mut details = json!({
+        "endpoint": "sql",
+        "httpStatus": http_status,
+        "apiErrorCode": error_code,
+        "apiMessage": excerpt,
+    });
+    if raw_message.chars().count() > API_MESSAGE_EXCERPT_CHARS {
+        details["apiMessageTruncated"] = Value::Bool(true);
+    }
+    let message = if summary.is_empty() {
+        "SQL API returned an error.".to_string()
+    } else {
+        summary
+    };
+    let code_lower = error_code.to_ascii_lowercase();
+    let raw_lower = raw_message.to_ascii_lowercase();
+
+    if is_transient_unavailable(&code_lower, &raw_lower) {
+        details["errorClass"] = Value::String("TRANSIENT".into());
+        details["retryable"] = Value::Bool(true);
+        return CosmicError::new("SQL_API_UNAVAILABLE", message)
+            .with_details(details)
+            .with_hint(
+                "服务端瞬时不可用（如 Dubbo 路由异常）；只读查询默认自动重试一次，可用 --retry 调整。",
+            );
+    }
+    if raw_lower.contains("datacenter not set datasource") {
+        details["errorClass"] = Value::String("ROUTE_UNAVAILABLE".into());
+        return CosmicError::new("SQL_API_ERROR", message)
+            .with_details(details)
+            .with_hint(
+                "dbRoute 未配置可用数据源；检查 dbRoute（如 sys / sys.meta）是否正确且在当前环境可用。",
+            );
+    }
+    if raw_lower.contains("ksql disable")
+        || (raw_lower.contains("ksql") && raw_lower.contains("disable"))
+    {
+        details["errorClass"] = Value::String("SERVER_GUARD".into());
+        details["origin"] = Value::String("server".into());
+        return CosmicError::new("SQL_REJECTED", message)
+            .with_details(details)
+            .with_hint(
+                "服务端 KSQL 限制器拒绝该语句（如 SELECT *）；请显式列出列名，可用 \
+                 `sql columns --table <表名> --db-route <route>` 获取列清单。",
+            );
+    }
+    if is_object_not_found(&raw_lower) {
+        let (reason, object) = missing_object(raw_message);
+        details["errorClass"] = Value::String("EXECUTION".into());
+        details["reason"] = Value::String(reason.into());
+        if let Some(object) = object {
+            details["objectName"] = Value::String(object);
+        }
+        return CosmicError::new("SQL_EXECUTION_FAILED", message)
+            .with_details(details)
+            .with_hint(
+                "检查表名、列名与 dbRoute 是否正确；可用 \
+                 `sql columns --table <表名> --db-route <route>` 核对列清单。",
+            );
+    }
+    if is_permission_denied(&raw_lower) {
+        details["errorClass"] = Value::String("PERMISSION".into());
+        return CosmicError::new("SQL_PERMISSION_DENIED", message)
+            .with_details(details)
+            .with_hint("当前登录用户或应用缺少该表/操作的数据库权限；检查数据库账号权限。");
+    }
+    if is_syntax_error(&raw_lower) {
+        details["errorClass"] = Value::String("EXECUTION".into());
+        details["reason"] = Value::String("SYNTAX_ERROR".into());
+        return CosmicError::new("SQL_EXECUTION_FAILED", message)
+            .with_details(details)
+            .with_hint(
+                "检查 SQL 语法与字段名；可用 `sql columns --table <表名> --db-route <route>` 核对列名。",
+            );
+    }
+    details["errorClass"] = Value::String("API_ERROR".into());
+    CosmicError::new("SQL_API_ERROR", message).with_details(details)
+}
+
+fn is_transient_unavailable(code_lower: &str, raw_lower: &str) -> bool {
+    const MARKERS: [&str; 8] = [
+        "服务不可用",
+        "invoker列表",
+        "no provider",
+        "service unavailable",
+        "connect timed out",
+        "read timed out",
+        "connection refused",
+        "connection reset",
+    ];
+    if MARKERS.iter().any(|marker| raw_lower.contains(marker)) {
+        return true;
+    }
+    code_lower.contains("dubbo")
+        && (raw_lower.contains("timeout")
+            || raw_lower.contains("timed out")
+            || raw_lower.contains("unavailable"))
+}
+
+fn is_object_not_found(raw_lower: &str) -> bool {
+    const TABLE_MARKERS: [&str; 7] = [
+        "doesn't exist",
+        "does not exist",
+        "no such table",
+        "unknown table",
+        "invalid object name",
+        "ora-00942",
+        "表或视图不存在",
+    ];
+    const COLUMN_MARKERS: [&str; 5] = [
+        "unknown column",
+        "no such column",
+        "invalid column name",
+        "ora-00904",
+        "字段不存在",
+    ];
+    TABLE_MARKERS
+        .iter()
+        .chain(COLUMN_MARKERS.iter())
+        .any(|marker| raw_lower.contains(marker))
+}
+
+fn missing_object(raw_message: &str) -> (&'static str, Option<String>) {
+    let lower = raw_message.to_ascii_lowercase();
+    if [
+        "unknown column",
+        "no such column",
+        "invalid column name",
+        "ora-00904",
+        "字段不存在",
+    ]
+    .iter()
+    .any(|marker| lower.contains(marker))
+    {
+        return (
+            "COLUMN_NOT_FOUND",
+            extract_quoted_identifier(raw_message, &["unknown column", "column"]),
+        );
+    }
+    (
+        "OBJECT_NOT_FOUND",
+        extract_quoted_identifier(raw_message, &["table"]),
+    )
+}
+
+fn extract_quoted_identifier(raw: &str, prefixes: &[&str]) -> Option<String> {
+    let lower = raw.to_ascii_lowercase();
+    for prefix in prefixes {
+        if let Some(pos) = lower.find(prefix) {
+            let rest = raw[pos + prefix.len()..].trim_start();
+            let quote = match rest.chars().next() {
+                Some(ch @ ('\'' | '"' | '`')) => ch,
+                _ => continue,
+            };
+            let rest = &rest[quote.len_utf8()..];
+            if let Some(end) = rest.find(quote) {
+                let name = rest[..end].trim();
+                if !name.is_empty() {
+                    return Some(name.to_string());
+                }
+            }
+        }
+    }
+    None
+}
+
+fn is_permission_denied(raw_lower: &str) -> bool {
+    const MARKERS: [&str; 9] = [
+        "permission denied",
+        "access denied",
+        "command denied",
+        "no privileges",
+        "insufficient privilege",
+        "not authorized",
+        "ora-01031",
+        "权限不足",
+        "无权限",
+    ];
+    MARKERS.iter().any(|marker| raw_lower.contains(marker))
+}
+
+fn is_syntax_error(raw_lower: &str) -> bool {
+    const MARKERS: [&str; 7] = [
+        "syntax error",
+        "sql syntax",
+        "incorrect syntax",
+        "unexpected token",
+        "parse error",
+        "ora-00933",
+        "ora-00936",
+    ];
+    MARKERS.iter().any(|marker| raw_lower.contains(marker))
+}
+
+/// 错误信封只保留首行摘要与 TraceId，完整堆栈不进入 stdout。
+fn summarize_api_message(raw: &str) -> String {
+    let first = raw
+        .lines()
+        .map(str::trim)
+        .find(|line| !line.is_empty())
+        .unwrap_or("");
+    let mut summary = truncate_chars(first, API_MESSAGE_SUMMARY_CHARS);
+    if let Some(trace_id) = extract_trace_id(raw)
+        && !summary.contains(&trace_id)
+    {
+        summary.push_str(&format!(" (TraceId={trace_id})"));
+    }
+    summary
+}
+
+fn extract_trace_id(raw: &str) -> Option<String> {
+    let lower = raw.to_ascii_lowercase();
+    let index = lower.find("traceid")?;
+    let rest = &raw[index + "traceid".len()..];
+    let rest = rest.trim_start_matches(|ch: char| {
+        matches!(ch, ' ' | '\t' | ':' | '=' | '"' | '\'' | '(' | '[' | '{')
+    });
+    let trace: String = rest
+        .chars()
+        .take_while(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '-' | '_' | '.'))
+        .collect();
+    let trimmed = trace.trim_matches('.');
+    (trimmed.len() >= 6).then(|| trimmed.to_string())
 }
 
 fn collect_columns(rows: &[Value]) -> Vec<String> {
@@ -379,5 +600,116 @@ mod tests {
         let (_, rows) = parse_result(value, 200).expect("preset");
         assert_eq!(rows.len(), 2);
         assert_eq!(collect_columns(&rows), vec!["fid", "fnumber"]);
+    }
+
+    fn api_error(error_code: &str, message: &str) -> CosmicError {
+        let value = json!({
+            "data": null,
+            "errorCode": error_code,
+            "message": message,
+            "status": false
+        });
+        build_result(value, "tmc", "SELECT 1", 5, 200).expect_err("api error")
+    }
+
+    #[test]
+    fn transient_dubbo_error_is_retryable_unavailable() {
+        let err = api_error(
+            "DubboServiceLookup",
+            "服务不可用, invoker列表为:[null]\n\tat com.alibaba.dubbo.rpc.protocol.AbstractInvoker.invoke(...)",
+        );
+        assert_eq!(err.code, "SQL_API_UNAVAILABLE");
+        assert_eq!(err.exit_code, 4);
+        assert!(err.is_retryable());
+        assert_eq!(err.message, "服务不可用, invoker列表为:[null]");
+        let details = err.details.expect("details");
+        assert_eq!(details["errorClass"], "TRANSIENT");
+        assert_eq!(details["retryable"], Value::Bool(true));
+    }
+
+    #[test]
+    fn datasource_route_error_is_not_retryable() {
+        let err = api_error(
+            "DubboServiceLookup",
+            "datacenter not set datasource: tenantId=demo routeKey=meta",
+        );
+        assert_eq!(err.code, "SQL_API_ERROR");
+        assert!(!err.is_retryable());
+        let details = err.details.expect("details");
+        assert_eq!(details["errorClass"], "ROUTE_UNAVAILABLE");
+    }
+
+    #[test]
+    fn missing_table_maps_to_execution_failed_with_object_name() {
+        let err = api_error(
+            "SomeSqlError",
+            "java.sql.SQLSyntaxErrorException: Table 'cmhk_tmc.t_fcs_riscreensed' doesn't exist\n\tat com.mysql.jdbc.SQLError.createSQLException(SQLError.java:691)",
+        );
+        assert_eq!(err.code, "SQL_EXECUTION_FAILED");
+        assert_eq!(err.exit_code, 4);
+        assert!(!err.is_retryable());
+        let details = err.details.expect("details");
+        assert_eq!(details["reason"], "OBJECT_NOT_FOUND");
+        assert_eq!(details["objectName"], "cmhk_tmc.t_fcs_riscreensed");
+    }
+
+    #[test]
+    fn missing_column_maps_to_execution_failed() {
+        let err = api_error("ERR", "Unknown column 'fnotexist' in 'field list'");
+        assert_eq!(err.code, "SQL_EXECUTION_FAILED");
+        let details = err.details.expect("details");
+        assert_eq!(details["reason"], "COLUMN_NOT_FOUND");
+        assert_eq!(details["objectName"], "fnotexist");
+    }
+
+    #[test]
+    fn permission_error_has_dedicated_code() {
+        let err = api_error(
+            "ERR",
+            "SELECT command denied to user 'cmhk'@'%' for table 't_demo'",
+        );
+        assert_eq!(err.code, "SQL_PERMISSION_DENIED");
+        assert_eq!(err.exit_code, 4);
+    }
+
+    #[test]
+    fn ksql_guard_rejection_maps_to_sql_rejected() {
+        let err = api_error("KSQL_ERROR", "ksql disable select *");
+        assert_eq!(err.code, "SQL_REJECTED");
+        assert_eq!(err.exit_code, 7);
+        let details = err.details.expect("details");
+        assert_eq!(details["errorClass"], "SERVER_GUARD");
+        assert_eq!(details["origin"], "server");
+    }
+
+    #[test]
+    fn syntax_error_maps_to_execution_failed() {
+        let err = api_error(
+            "ERR",
+            "You have an error in your SQL syntax; check the manual near 'FORM t'",
+        );
+        assert_eq!(err.code, "SQL_EXECUTION_FAILED");
+        let details = err.details.expect("details");
+        assert_eq!(details["reason"], "SYNTAX_ERROR");
+    }
+
+    #[test]
+    fn stack_message_keeps_first_line_and_trace_id() {
+        let mut raw = String::from("SQL execution failed: duplicate key value\n");
+        for index in 0..120 {
+            raw.push_str(&format!(
+                "\tat com.example.Stack.frame{index}(Stack.java:1)\n"
+            ));
+        }
+        raw.push_str("TraceId: 3f2a9c7b1d4e4a6f\n");
+        let err = api_error("ERR", &raw);
+        assert_eq!(
+            err.message,
+            "SQL execution failed: duplicate key value (TraceId=3f2a9c7b1d4e4a6f)"
+        );
+        let details = err.details.expect("details");
+        let excerpt = details["apiMessage"].as_str().expect("apiMessage");
+        assert!(excerpt.chars().count() <= API_MESSAGE_EXCERPT_CHARS + 1);
+        assert_eq!(details["apiMessageTruncated"], Value::Bool(true));
     }
 }

@@ -23,6 +23,9 @@ pub struct Cli {
     /// 输出到文件（JSON 写完整信封；metadata XML 写原始 XML）。
     #[arg(long, global = true, value_name = "path")]
     pub output: Option<PathBuf>,
+    /// 与 --output 联用：JSON 模式 stdout 仅输出文件摘要，完整信封写入文件。
+    #[arg(long = "output-summary", global = true)]
+    pub output_summary: bool,
     /// 覆盖 config.json。
     #[arg(long, global = true, value_name = "path")]
     pub config: Option<PathBuf>,
@@ -223,6 +226,9 @@ pub struct FormArgs {
     /// 输出格式。
     #[arg(long, value_enum, default_value = "json")]
     pub format: FormatArg,
+    /// 仅输出精简摘要（标识、表名、dbRoute、统计等）。
+    #[arg(long)]
+    pub summary: bool,
 }
 
 /// `metadata entity` 参数。
@@ -234,6 +240,9 @@ pub struct EntityArgs {
     /// 输出格式。
     #[arg(long, value_enum, default_value = "json")]
     pub format: FormatArg,
+    /// 仅输出精简摘要（标识、表名、dbRoute、统计等）。
+    #[arg(long)]
+    pub summary: bool,
 }
 
 /// `metadata local` 参数。
@@ -245,6 +254,9 @@ pub struct LocalFileArgs {
     /// 输出格式。
     #[arg(long, value_enum, default_value = "json")]
     pub format: FormatArg,
+    /// 仅输出精简摘要（标识、表名、dbRoute、统计等）。
+    #[arg(long)]
+    pub summary: bool,
 }
 
 /// `sql` 子命令。
@@ -260,6 +272,8 @@ pub struct SqlCmd {
 pub enum SqlAction {
     /// 执行只读查询。
     Query(SqlQueryArgs),
+    /// 查询物理表列清单（无需手工拼接 information_schema）。
+    Columns(SqlColumnsArgs),
     /// 预置 SQL 查询。
     Preset(SqlPresetArgs),
 }
@@ -279,6 +293,52 @@ pub struct SqlQueryArgs {
     /// 只校验守卫，不发请求。
     #[arg(long = "dry-run")]
     pub dry_run: bool,
+    /// 可重试错误（瞬时故障/限流等）的最大重试次数；0 关闭自动重试。
+    #[arg(long, default_value_t = 1)]
+    pub retry: u32,
+    /// 最多返回行数（服务端返回后在本地截断并告警）。
+    #[arg(long = "max-rows", value_name = "n")]
+    pub max_rows: Option<usize>,
+}
+
+/// 表结构查询的数据库方言。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+pub enum DialectArg {
+    /// MySQL / MySQL 兼容。
+    #[value(name = "mysql")]
+    Mysql,
+    /// Oracle。
+    #[value(name = "oracle")]
+    Oracle,
+    /// PostgreSQL。
+    #[value(name = "postgres", alias = "postgresql", alias = "pg")]
+    Postgres,
+    /// SQL Server。
+    #[value(name = "sqlserver", alias = "mssql")]
+    SqlServer,
+    /// 达梦 DM。
+    #[value(name = "dm", alias = "dameng")]
+    Dm,
+}
+
+/// `sql columns` 参数。
+#[derive(Args, Clone)]
+pub struct SqlColumnsArgs {
+    /// 物理表名（仅字母、数字、下划线、$）。
+    #[arg(long)]
+    pub table: String,
+    /// 数据库路由。
+    #[arg(long = "db-route")]
+    pub db_route: String,
+    /// 数据库方言。
+    #[arg(long, value_enum, default_value = "mysql")]
+    pub dialect: DialectArg,
+    /// 数据库 schema/owner（MySQL 缺省使用 DATABASE()）。
+    #[arg(long)]
+    pub schema: Option<String>,
+    /// 可重试错误的最大重试次数；0 关闭自动重试。
+    #[arg(long, default_value_t = 1)]
+    pub retry: u32,
 }
 
 /// `sql preset` 参数。
@@ -290,6 +350,9 @@ pub struct SqlPresetArgs {
     /// 查询关键字。
     #[arg(long)]
     pub keyword: String,
+    /// 可重试错误的最大重试次数；0 关闭自动重试。
+    #[arg(long, default_value_t = 1)]
+    pub retry: u32,
 }
 
 /// `lib` 子命令。
@@ -396,6 +459,7 @@ pub fn command_name(command: &Command) -> &'static str {
         },
         Command::Sql(cmd) => match cmd.action {
             SqlAction::Query(_) => "sql.query",
+            SqlAction::Columns(_) => "sql.columns",
             SqlAction::Preset(_) => "sql.preset",
         },
         Command::Lib(cmd) => match cmd.action {
