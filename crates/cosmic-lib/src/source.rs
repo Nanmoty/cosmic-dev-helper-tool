@@ -901,16 +901,16 @@ mod tests {
     fn artifact_pairs_sources_jars() {
         let jar = StoredJar {
             id: "1".to_string(),
-            jar_name: "cas-api-1.0.jar".to_string(),
-            file_path: "D:/lib/cas-api-1.0.jar".to_string(),
-            relative_path: "a/cas-api-1.0.jar".to_string(),
+            jar_name: "demo-api-1.0.jar".to_string(),
+            file_path: "D:/lib/demo-api-1.0.jar".to_string(),
+            relative_path: "a/demo-api-1.0.jar".to_string(),
             sha256: "x".to_string(),
         };
         let sources = StoredJar {
             id: "2".to_string(),
-            jar_name: "cas-api-1.0-sources.jar".to_string(),
-            file_path: "D:/lib/cas-api-1.0-sources.jar".to_string(),
-            relative_path: "a/cas-api-1.0-sources.jar".to_string(),
+            jar_name: "demo-api-1.0-sources.jar".to_string(),
+            file_path: "D:/lib/demo-api-1.0-sources.jar".to_string(),
+            relative_path: "a/demo-api-1.0-sources.jar".to_string(),
             sha256: "y".to_string(),
         };
         let other = StoredJar {

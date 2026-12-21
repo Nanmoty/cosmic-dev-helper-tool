@@ -323,7 +323,7 @@ mod tests {
 
     #[test]
     fn cookie_name_uses_raw_tenantid() {
-        let cookie = format!("KERPSESSIONID{}={}", "cmhk-ierp", "token");
-        assert_eq!(cookie, "KERPSESSIONIDcmhk-ierp=token");
+        let cookie = format!("KERPSESSIONID{}={}", "demo-ierp", "token");
+        assert_eq!(cookie, "KERPSESSIONIDdemo-ierp=token");
     }
 }

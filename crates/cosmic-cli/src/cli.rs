@@ -12,6 +12,7 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
     about = "苍穹开发辅助工具：环境、工作区、元数据、SQL 与 Lib 源码",
     disable_help_subcommand = true
 )]
+/// 命令行全局参数与子命令。
 pub struct Cli {
     /// 环境 id；缺省按 workspace → defaultEnv 解析。
     #[arg(long, global = true, value_name = "id")]
@@ -72,11 +73,14 @@ pub enum EnvAction {
     Add(EnvAddArgs),
     /// 列出环境。
     List,
-    /// 显示完整环境配置。
+    /// 显示环境配置（默认脱敏 appSecret）。
     Show {
         /// 环境 id。
         #[arg(long)]
         id: String,
+        /// 在输出中显示明文 appSecret（注意终端共享风险）。
+        #[arg(long = "show-secrets")]
+        show_secrets: bool,
     },
     /// 验证环境鉴权、元数据与 SQL。
     Test {
@@ -119,9 +123,13 @@ pub struct EnvAddArgs {
     /// 应用 id。
     #[arg(long = "app-id")]
     pub app_id: Option<String>,
-    /// 应用密钥。
-    #[arg(long = "app-secret")]
+    /// 应用密钥（不推荐：可能被进程列表与 shell 历史记录；优先使用
+    /// `--app-secret-stdin` 或环境变量 `COSMIC_APP_SECRET`）。
+    #[arg(long = "app-secret", value_name = "secret")]
     pub app_secret: Option<String>,
+    /// 从标准输入读取应用密钥（读取到 EOF 后去除首尾空白）。
+    #[arg(long = "app-secret-stdin", conflicts_with = "app_secret")]
+    pub app_secret_stdin: bool,
     /// 登录用户。
     #[arg(long)]
     pub user: Option<String>,

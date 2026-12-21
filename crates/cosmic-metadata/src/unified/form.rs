@@ -39,6 +39,7 @@ pub struct FormHeader {
     pub mode_type: Option<String>,
 }
 
+/// 提取表单头信息（标识、名称、实体引用等）。
 pub fn header(root: Node<'_, '_>) -> FormHeader {
     let language = text(root, "Language").or_else(|| {
         let items = root.children().find(|c| c.tag_name().name() == "Items")?;
@@ -62,6 +63,7 @@ pub fn header(root: Node<'_, '_>) -> FormHeader {
     }
 }
 
+/// 判定根标签是否为 `FormMetadata`。
 pub fn is_form_root(tag: &str) -> bool {
     tag == "FormMetadata"
 }

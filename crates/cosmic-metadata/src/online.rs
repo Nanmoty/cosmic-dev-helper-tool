@@ -253,12 +253,12 @@ mod tests {
         let url = build_url(
             "https://example.com/ierp",
             "/metadata/getFormMetadata.do",
-            &[("formId", "cas_payapplybill")],
+            &[("formId", "demo_paybill")],
         )
         .expect("url");
         assert_eq!(
             url,
-            "https://example.com/ierp/metadata/getFormMetadata.do?formId=cas_payapplybill"
+            "https://example.com/ierp/metadata/getFormMetadata.do?formId=demo_paybill"
         );
     }
 }

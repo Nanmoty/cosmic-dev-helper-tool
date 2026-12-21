@@ -179,7 +179,7 @@ mod tests {
 
     #[test]
     fn db_path_uses_env_id() {
-        let path = lib_db_path(Path::new("C:/tool"), "cmhk_uat");
-        assert!(path.ends_with("db/cmhk_uat_lib.db"));
+        let path = lib_db_path(Path::new("C:/tool"), "demo_uat");
+        assert!(path.ends_with("db/demo_uat_lib.db"));
     }
 }

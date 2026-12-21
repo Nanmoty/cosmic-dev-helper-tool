@@ -34,7 +34,7 @@ cosmic-dev-helper/
 ├── environments.json
 ├── workspaces-registry.json
 └── db/
-    ├── cmhk_uat-lib.db
+    ├── demo_uat-lib.db
     └── locad_dev-lib.db
 ```
 
@@ -64,7 +64,7 @@ cosmic-dev-helper/
 ```json
 {
   "user": "<登录用户>",
-  "appId": "Develop_Tool",
+  "appId": "demo_app",
   "appSecret": "<应用密钥>",
   "tokenExpireSeconds": 7200,
   "defaultEnv": "",
@@ -96,12 +96,12 @@ cosmic-dev-helper/
 ```json
 [
   {
-    "id": "cmhk_uat",
-    "name": "招商局UAT",
+    "id": "demo_uat",
+    "name": "示例UAT",
     "domain": "https://example.com/ierp",
     "sql_api_url": "/kapi/v2/<app>/<api>",
     "user": "<登录用户>",
-    "appId": "Develop_Tool",
+    "appId": "demo_app",
     "appSecret": "<应用密钥>",
     "tenantid": "<租户ID>",
     "accountId": "<账套ID>",
@@ -124,8 +124,8 @@ cosmic-dev-helper/
 ```json
 [
   {
-    "id": "cmhk_uat",
-    "path": "D:/Kingdee/Project/Merchants/cmssc"
+    "id": "demo_uat",
+    "path": "D:/Kingdee/Projects/demo/app"
   }
 ]
 ```
@@ -202,7 +202,7 @@ cosmic-dev-helper <module> <action> [options]
     "requestId": "01M8TYR2R17ES16FGG6TFSFCP5",
     "durationMs": 120,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -245,7 +245,7 @@ cosmic-dev-helper <module> <action> [options]
     "requestId": "01M8TYVXPSV53CVS3TEH5BFBGS",
     "durationMs": 31,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -341,7 +341,7 @@ cosmic-dev-helper env list
 ### 5.4 查询环境
 
 ```bash
-cosmic-dev-helper env show --id cmhk_uat
+cosmic-dev-helper env show --id demo_uat
 ```
 
 返回指定环境的完整配置对象，结构与 `environments.json` 中对应元素一致。
@@ -350,12 +350,12 @@ cosmic-dev-helper env show --id cmhk_uat
 
 ```bash
 cosmic-dev-helper env add \
-  --id cmhk_uat \
-  --name "招商局UAT" \
+  --id demo_uat \
+  --name "示例UAT" \
   --domain "https://example.com/ierp" \
   --account-id "<账套ID>" \
   --tenantid "<租户ID>" \
-  --app-id Develop_Tool \
+  --app-id demo_app \
   --app-secret "<应用密钥>" \
   --user "<登录用户>" \
   --sql-api-url "/kapi/v2/<app>/<api>" \
@@ -373,7 +373,7 @@ cosmic-dev-helper env add \
 ### 5.6 环境验证
 
 ```bash
-cosmic-dev-helper env test --id cmhk_uat
+cosmic-dev-helper env test --id demo_uat
 ```
 
 当前验证流程包含：
@@ -389,7 +389,7 @@ cosmic-dev-helper env test --id cmhk_uat
 {
   "success": true,
   "data": {
-    "env": "cmhk_uat",
+    "env": "demo_uat",
     "appToken": "ok",
     "accessToken": "ok",
     "metadata": "ok",
@@ -401,7 +401,7 @@ cosmic-dev-helper env test --id cmhk_uat
     "requestId": "01M8TYKRV24F5DN01ZTYVMV729",
     "durationMs": 10218,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -413,7 +413,7 @@ cosmic-dev-helper env test --id cmhk_uat
 命令：
 
 ```bash
-cosmic-dev-helper env remove --id cmhk_uat
+cosmic-dev-helper env remove --id demo_uat
 ```
 
 成功结果示例：
@@ -424,8 +424,8 @@ cosmic-dev-helper env remove --id cmhk_uat
   "data": {
     "removed": true,
     "environment": {
-      "id": "cmhk_uat",
-      "name": "招商局UAT"
+      "id": "demo_uat",
+      "name": "示例UAT"
     }
   },
   "error": null,
@@ -446,7 +446,7 @@ cosmic-dev-helper env remove --id cmhk_uat
 命令：
 
 ```bash
-cosmic-dev-helper env default --id cmhk_uat
+cosmic-dev-helper env default --id demo_uat
 ```
 
 成功结果示例：
@@ -455,10 +455,10 @@ cosmic-dev-helper env default --id cmhk_uat
 {
   "success": true,
   "data": {
-    "defaultEnv": "cmhk_uat",
+    "defaultEnv": "demo_uat",
     "environment": {
-      "id": "cmhk_uat",
-      "name": "招商局UAT"
+      "id": "demo_uat",
+      "name": "示例UAT"
     }
   },
   "error": null,
@@ -467,7 +467,7 @@ cosmic-dev-helper env default --id cmhk_uat
     "requestId": "01M8TYR2R17ES16FGG6TFSLAP5",
     "durationMs": 2,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -494,7 +494,7 @@ cosmic-dev-helper workspace list
 ### 6.3 查询工作区
 
 ```bash
-cosmic-dev-helper workspace show --path "D:/Kingdee/Project/Merchants/cmssc"
+cosmic-dev-helper workspace show --path "D:/Kingdee/Projects/demo/app"
 ```
 
 返回该路径对应的工作区信息及关联环境 ID。
@@ -503,8 +503,8 @@ cosmic-dev-helper workspace show --path "D:/Kingdee/Project/Merchants/cmssc"
 
 ```bash
 cosmic-dev-helper workspace add \
-  --id cmhk_uat \
-  --path "D:/Kingdee/Project/Merchants/cmssc"
+  --id demo_uat \
+  --path "D:/Kingdee/Projects/demo/app"
 ```
 
 **规划能力：** `workspace scan` 可识别项目根目录、`datamodel`、`src`、`lib`、`metadata` 等目录，并输出项目结构信息。该能力应只负责识别，不应擅自修改项目文件。
@@ -516,7 +516,7 @@ cosmic-dev-helper workspace add \
 命令：
 
 ```bash
-cosmic-dev-helper workspace remove --path "D:/Kingdee/Project/Merchants/cmssc"
+cosmic-dev-helper workspace remove --path "D:/Kingdee/Projects/demo/app"
 ```
 
 成功结果示例：
@@ -527,8 +527,8 @@ cosmic-dev-helper workspace remove --path "D:/Kingdee/Project/Merchants/cmssc"
   "data": {
     "removed": true,
     "workspace": {
-      "id": "cmhk_uat",
-      "path": "D:/Kingdee/Project/Merchants/cmssc"
+      "id": "demo_uat",
+      "path": "D:/Kingdee/Projects/demo/app"
     }
   },
   "error": null,
@@ -578,7 +578,7 @@ Metadata 模块只负责获取和解析元数据，保留三个基础命令，�
 ```bash
 cosmic-dev-helper metadata form \
   --form pc_devportal_main \
-  --env cmhk_uat
+  --env demo_uat
 ```
 
 参数：
@@ -597,7 +597,7 @@ cosmic-dev-helper metadata form \
 ```bash
 cosmic-dev-helper metadata entity \
   --entity <实体元数据标识> \
-  --env cmhk_uat
+  --env demo_uat
 ```
 
 参数：
@@ -615,7 +615,7 @@ cosmic-dev-helper metadata entity \
 
 ```bash
 cosmic-dev-helper metadata local \
-  --file "D:/Kingdee/Project/Merchants/cmssc/datamodel/tmc/5.0.008.0/main/8b4t_bdim_ext/metadata/8b4t_bdim_bond_limit_ext.dym"
+  --file "metadata/loca/demo_paybill.dym"
 ```
 
 参数：
@@ -636,7 +636,7 @@ cosmic-dev-helper metadata local \
 cosmic-dev-helper sql preset \
   --type getMetaInfoByNumberOrNameLike \
   --keyword barcode \
-  --env cmhk_uat
+  --env demo_uat
 ```
 
 推荐调用流程：
@@ -687,7 +687,7 @@ JSON: 元数据统一JSON结构设计.md
 cosmic-dev-helper sql query \
   --db-route sys \
   --sql "SELECT fid, fnumber FROM t_sec_user WHERE fid = 1;" \
-  --env cmhk_uat
+  --env demo_uat
 ```
 
 参数：
@@ -708,7 +708,7 @@ cosmic-dev-helper sql query \
 cosmic-dev-helper sql query \
   --db-route sys \
   --file "./query.sql" \
-  --env cmhk_uat
+  --env demo_uat
 ```
 
 `--sql` 与 `--file` 应互斥：同一次调用只允许指定其中一个，避免输入来源不明确。
@@ -719,7 +719,7 @@ cosmic-dev-helper sql query \
 cosmic-dev-helper sql preset \
   --type getMetaInfoByNumberOrNameLike \
   --keyword word_barcode_rule \
-  --env cmhk_uat
+  --env demo_uat
 ```
 
 当前示例的预置 SQL 类型为 `getMetaInfoByNumberOrNameLike`，用于根据元数据标识或名称关键字查询元数据信息。
@@ -904,7 +904,7 @@ cosmic-dev-helper lib find \
     "requestId": "01M8TYNQ3VDV5XREDY5Q8CND0M",
     "durationMs": 27,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -951,7 +951,7 @@ cosmic-dev-helper lib source \
     "requestId": "01M8TYP4NYXREWZY0B89VJWSF5",
     "durationMs": 10,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -1043,7 +1043,7 @@ cosmic-dev-helper lib source \
     "requestId": "01M8TYP4NYXREWZY0B89VJWSF5",
     "durationMs": 10,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -1082,7 +1082,7 @@ cosmic-dev-helper lib methods --class kd.bos.entity.datamodel.IDataModel --jar-n
     "requestId": "01M8TYP4NYXREWZY0B89VJWSF5",
     "durationMs": 8,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -1116,7 +1116,7 @@ cosmic-dev-helper lib fields --class kd.bos.entity.datamodel.IDataModel --jar-na
     "requestId": "01M8TYP4NYXREWZY0B89VJWSF5",
     "durationMs": 5,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -1146,7 +1146,7 @@ cosmic-dev-helper lib hierarchy --class kd.bos.entity.datamodel.IDataModel --jar
     "requestId": "01M8TYP4NYXREWZY0B89VJWSF5",
     "durationMs": 4,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -1180,7 +1180,7 @@ cosmic-dev-helper lib annotations --class kd.bos.entity.datamodel.IDataModel --j
     "requestId": "01M8TYP4NYXREWZY0B89VJWSF5",
     "durationMs": 4,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -1213,7 +1213,7 @@ cosmic-dev-helper lib references --class kd.bos.entity.datamodel.IDataModel --di
     "requestId": "01M8TYP4NYXREWZY0B89VJWSF5",
     "durationMs": 12,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```
@@ -1248,7 +1248,7 @@ cosmic-dev-helper lib dependencies --class kd.bos.entity.datamodel.IDataModel --
     "requestId": "01M8TYP4NYXREWZY0B89VJWSF5",
     "durationMs": 15,
     "toolVersion": "0.1.0",
-    "env": "cmhk_uat"
+    "env": "demo_uat"
   }
 }
 ```

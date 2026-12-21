@@ -1,4 +1,4 @@
-//! 对比真实 XML 转换结果与样例 JSON（开发期校验用）。
+//! 对比仓库内元数据样本转换结果与样例 JSON（开发期校验用）。
 
 use std::fs;
 use std::path::PathBuf;
@@ -96,7 +96,7 @@ fn main() {
         .get("documents")
         .and_then(Value::as_array)
         .expect("documents");
-    let truncated = ["cas_payapplybill", "8b4t_cas_paybill_ext"];
+    let truncated: [&str; 0] = [];
     let only: Option<Vec<String>> = std::env::args().skip(1).collect::<Vec<_>>().into();
     let only = only.filter(|list| !list.is_empty());
     let mut failures = 0;

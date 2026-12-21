@@ -2,9 +2,9 @@
 
 - 版本：1.0.0
 - 日期：2026-12-03
-- 语料：`metadata/forms` 10 个 FormMetadata XML，`metadata/entities` 9 个 EntityMetadata XML
-- 示例文件：[unified-metadata-sample.json](file:///C:/Users/south/Desktop/cosmic-dev-helper-tool/docs/design/samples/unified-metadata-sample.json)
-- 证据口径：A=XML 直接出现；B=同一 XML 内的稳定结构规律；C=跨文件实测归纳；D=推测（本文不采用 D 级结论作为结构依据）
+- 语料：仓库内合成 fixtures（`metadata/forms/demo_paybill.xml`、`metadata/entities/demo_paybill.xml`、`metadata/loca/demo_paybill.dym`）
+- 示例文件：[unified-metadata-sample.json](design/samples/unified-metadata-sample.json)
+- 证据口径：A=XML 直接出现；B=同一 XML 内的稳定结构规律；C=跨文件归纳；D=推测（本文不采用 D 级结论作为结构依据）
 
 ---
 
@@ -12,40 +12,35 @@
 
 ## 1.1 语料、对象与证据口径
 
-本次分析只基于用户提供的真实元数据，不引入未观察到的属性。语料清单与样本归属如下。
+本次分析基于仓库内的合成元数据 fixtures，不引入未观察到的属性。语料清单与样本归属如下。
 
 | 分类 | 文件 | ModelType | 说明 |
 |---|---|---|---|
-| 表单 | `cas_payapplybill.xml` | BillFormModel | 付款申请单，PC 单据完整四视图 |
-| 表单 | `8b4t_cas_otherpaybill.xml` | BillFormModel | 其他业务付款单，EntityId 复用付款申请单实体，未纳入 JSON 示例 |
-| 表单 | `8b4t_cas_paybill_ext.xml` | BillFormModel | 付款单扩展，实体 680 字段、210 操作，样本裁剪 |
-| 表单 | `8b4t_cas_payapplybil_ext.xml` | DynamicFormModel | 动态表单，仅 PC 视图 |
-| 表单 | `8b4t_cas_transap_entry_mb.xml` | MobileBillFormModel | 移动单据，mobForm + mobList |
-| 表单 | `8b4t_paybill_dif_analysis.xml` | ReportFormModel | 报表，ReportListAp / ReportQueryPlugin |
-| 表单 | `8b4t_ssc_param_ext.xml` | ParameterFormModel_application | 应用参数，ParameterEntity |
-| 表单 | `cas_paymentbilltype.xml` | BaseFormModel | 基础资料，BasedataFormAp |
-| 表单 | `tnd_project_card.xml` | WidgetFormModel | 卡片控件，MainEntity 无字段 |
-| 表单 | `tsate_api_log.xml` | LogBillFormModel | 日志单据，LogBillEntity |
-| 实体 | 9 个同名实体文件 | 与对应表单一致 | 实体侧 ModelType 镜像表单类型，不是独立实体分类 |
+| 表单 | `metadata/forms/demo_paybill.xml` | BillFormModel | 示例付款单，覆盖 pcForm/pcList/mobForm/mobList 四个页面，嵌套 ListMeta/MobMeta/MobListMeta 模板 |
+| 实体 | `metadata/entities/demo_paybill.xml` | BillFormModel | 与表单配对的实体：主实体、1 个分录、4 个字段、2 个操作、1 个插件 |
+| 部署 | `metadata/loca/demo_paybill.dym` | DeployMetadata | 内嵌 FormMetadata + EntityMetadata，包含一个父节点缺失的扩展控件用于验证 orphanControls |
 
-共 10 个表单文件、9 个实体文件；9 个“表单 + 实体”Bundle 生成 9 篇 JSON 文档。`8b4t_cas_otherpaybill` 与 `cas_payapplybill` 共用实体 `1G4PRG/KA6WK`，作为变体未重复生成文档，但不影响 modeType 覆盖。
+合成夹具覆盖了统一转换的关键路径：表单根与模板页面的 EntityId 分离、表单 + 实体合并、
+模板页面独立、实体字段/分录/操作/插件层级、部署设计项按 Number 配对以及孤儿控件保留。
+其他 modeType 的差异点按同一信封结构扩展，不改变分区与节点类型。
 
-## 1.2 实际存在的 modeType 清单与功能判断
+## 1.2 modeType 清单与功能判断
 
-共观察 10 种 modeType。出现次数按“表单根 + 嵌套模板”统计；实体文件的 ModelType 只做镜像，不重复计数。
+下表归纳设计期观察到的常见 modeType 及结构差异；合成夹具以 `BillFormModel` 为代表，
+其余 modeType 按相同分区规则扩展。
 
-| modeType | 出现位置与次数 | 根外壳 | 视图 | 实体容器 | 功能说明（基于内容） | 关键结构差异 |
+| modeType | 典型位置 | 根外壳 | 视图 | 实体容器 | 功能说明（基于内容） | 关键结构差异 |
 |---|---|---|---|---|---|---|
-| BillFormModel | 表单根 3 次 | BillFormAp | pcForm、pcList、mobForm、mobList | BillEntity + EntryEntity | 业务单据：编号、状态、分录、权限、BOTP、工作流、打印 | 四视图完整；ListMeta/MobMeta/MobListMeta 三种模板齐全 |
-| BaseFormModel | 表单根 1 次 | BasedataFormAp | 同上四视图 | BaseEntity | 基础资料：编码/名称字段、禁用状态、权限维度 | 无分录；`NumberFieldId`/`NameFieldId`/`ForbidStatusName` |
-| DynamicFormModel | 表单根 1 次 | FormAp | pcForm | 由实体承载字段 | 动态表单：无列表/移动模板，字段与操作仍来自实体 | 仅单 PC 视图；实体可有分录 |
-| MobileBillFormModel | 表单根 1 次；嵌套 MobMeta 4 次 | MobileBillFormAp | mobForm、mobList | BillEntity + EntryEntity | 移动单据：卡片式录入、移动列表 | 根外壳只有移动视图；可作为 PC 单据的 MobMeta 模板 |
-| MobileListModel | 嵌套 MobListMeta 5 次 | 无独立根 | mobList | 复用宿主实体 | 移动列表：宿主单据的移动列表模板 | 只以模板形式出现，不单独成文档 |
-| BillListCardViewModel | 嵌套 ListMeta 5 次 | 无独立根 | pcList | 复用宿主实体 | PC 列表卡片视图：BillListAp、ListCardViewAp、列绑定 | 只以模板形式出现；与移动列表 key 可同名 |
-| WidgetFormModel | 表单根 1 次 | FormAp | pcForm | MainEntity（0 字段） | 卡片控件：标题区、内容区、卡片列表、矢量图标 | 无字段/无操作；控件树即产品主体 |
-| LogBillFormModel | 表单根 1 次 | LogBillFormAp | pcForm、pcList | LogBillEntity | 日志单据：接口日志查询、清理 | 字段少；操作由实体提供 |
-| ReportFormModel | 表单根 1 次 | ReportFormAp | pcForm | ReportEntity | 报表：过滤面板、ReportListAp、报表查询插件 | 报表控件与 `ReportQueryPlugin` 专属结构 |
-| ParameterFormModel_application | 表单根 1 次 | ParameterFormAp | pcForm | ParameterEntity | 应用参数：参数分组与参数项页面 | 无列表模板；字段较少 |
+| BillFormModel | 表单根 | BillFormAp | pcForm、pcList、mobForm、mobList | BillEntity + EntryEntity | 业务单据：编号、状态、分录、权限、BOTP、工作流、打印 | 四视图完整；ListMeta/MobMeta/MobListMeta 三种模板齐全 |
+| BaseFormModel | 表单根 | BasedataFormAp | 同上四视图 | BaseEntity | 基础资料：编码/名称字段、禁用状态、权限维度 | 无分录；`NumberFieldId`/`NameFieldId`/`ForbidStatusName` |
+| DynamicFormModel | 表单根 | FormAp | pcForm | 由实体承载字段 | 动态表单：无列表/移动模板，字段与操作仍来自实体 | 仅单 PC 视图；实体可有分录 |
+| MobileBillFormModel | 表单根 / 嵌套 MobMeta | MobileBillFormAp | mobForm、mobList | BillEntity + EntryEntity | 移动单据：卡片式录入、移动列表 | 根外壳只有移动视图；可作为 PC 单据的 MobMeta 模板 |
+| MobileListModel | 嵌套 MobListMeta | 无独立根 | mobList | 复用宿主实体 | 移动列表：宿主单据的移动列表模板 | 只以模板形式出现，不单独成文档 |
+| BillListCardViewModel | 嵌套 ListMeta | 无独立根 | pcList | 复用宿主实体 | PC 列表卡片视图：BillListAp、ListCardViewAp、列绑定 | 只以模板形式出现；与移动列表 key 可同名 |
+| WidgetFormModel | 表单根 | FormAp | pcForm | MainEntity（0 字段） | 卡片控件：标题区、内容区、卡片列表、矢量图标 | 无字段/无操作；控件树即产品主体 |
+| LogBillFormModel | 表单根 | LogBillFormAp | pcForm、pcList | LogBillEntity | 日志单据：接口日志查询、清理 | 字段少；操作由实体提供 |
+| ReportFormModel | 表单根 | ReportFormAp | pcForm | ReportEntity | 报表：过滤面板、ReportListAp、报表查询插件 | 报表控件与 `ReportQueryPlugin` 专属结构 |
+| ParameterFormModel_application | 表单根 | ParameterFormAp | pcForm | ParameterEntity | 应用参数：参数分组与参数项页面 | 无列表模板；字段较少 |
 
 结论：
 
@@ -77,56 +72,56 @@
 
 ## 1.4 功能分区与依据
 
-按“元数据的功能职责”而不是 XML 文件名分区，得到 12 个功能区。计数为全语料实测值（含未纳入示例的文件）。
+按“元数据的功能职责”而不是 XML 文件名分区，得到 12 个功能区；计数随输入元数据变化，不在文档中固化具体业务样本数量。
 
-| 序号 | 功能分区 | 承载内容 | 实测计数 | 结构依据 |
-|---|---|---|---|---|
-| 1 | 标识与路由 | 文档 Id/Key/Name、ModelType、EntityId、视图、来源路径 | 10 个表单 / 8 种根 modeType / 4 类视图 | `FormMetadata` 头字段、根外壳、`EntityId` |
-| 2 | 业务对象 | 主实体、类型、继承路径、存储、能力、权限 | 9 个实体 / 6 种主容器（另 25 个 EntryEntity） | `EntityMetadata/Items/*Entity` |
-| 3 | 实体结构 | 主实体与分录、表名、主键、索引 | 25 个 EntryEntity，0 个子分录 | `EntryEntity`、`TableName/PkId` |
-| 4 | 字段 | 字段类型、物理列、必录、默认值、引用、选项、状态 | 40 类字段标签 / 1589 个字段 | `*Field`、`BizUniqueCode`、`FlexField` |
-| 5 | 页面与布局 | 视图页面、根外壳、模板页面 | 20 个页面对象（示例） | 根外壳 + `ListMeta/MobMeta/MobListMeta` |
-| 6 | 控件 | 控件类型、父子层级、可见/锁定、绑定 | 46 类 Ap 标签 / 4354 个 Ap 节点（根视图 Items 2687，模板 1667） | `Items` 中 `*Ap` 的 `ParentId/Index` |
-| 7 | 操作与行为 | 操作类型、参数、权限项、刷新字段、消息 | 454 个操作 / 71 种 OperationType；206 个参数 / 21 种参数 | `Operation`、`*Parameter` |
-| 8 | 插件与扩展 | 服务端/JS/报表插件、扩展锁定 | 640 个插件实例 / 405 个唯一类；7 组 ExtElement | `Plugins/JsPlugins/PlugIns/ReportQueryPlugin/ReportPlugin/ExtElements` |
-| 9 | 校验与规则 | 表单规则、业务规则、客户端规则、操作校验 | FormRule 171、BizRule 24、ClientRule 16、Validation 100（6 类） | `Rules/ClientRules/Validations/OpBizRules` |
-| 10 | 权限 | 功能权限、维度、权限项 | 7/9 实体带权限结构 | `PermissionControl/PermissionDimension/PermissionItems` |
-| 11 | 关联与引用 | 页面-实体、控件-字段/分录/操作、字段引用、扩展锁定 | 示例 2144 条边 / 19 类关系 | 各绑定字段与 ExtElement |
-| 12 | 其他扩展 | 未识别属性、拆分表、用户选项/单据参数模板、默认页面 | `unmapped=0`；splitTables 2；template 引用 4 | `SplitTables/UserOption/BillParameter/DefaultPageSetting` |
+| 序号 | 功能分区 | 承载内容 | 结构依据 |
+|---|---|---|---|
+| 1 | 标识与路由 | 文档 Id/Key/Name、ModelType、EntityId、视图、来源路径 | `FormMetadata` 头字段、根外壳、`EntityId` |
+| 2 | 业务对象 | 主实体、类型、继承路径、存储、能力、权限 | `EntityMetadata/Items/*Entity` |
+| 3 | 实体结构 | 主实体与分录、表名、主键、索引 | `EntryEntity`、`TableName/PkId` |
+| 4 | 字段 | 字段类型、物理列、必录、默认值、引用、选项、状态 | `*Field`、`BizUniqueCode`、`FlexField` |
+| 5 | 页面与布局 | 视图页面、根外壳、模板页面 | 根外壳 + `ListMeta/MobMeta/MobListMeta` |
+| 6 | 控件 | 控件类型、父子层级、可见/锁定、绑定 | `Items` 中 `*Ap` 的 `ParentId/Index` |
+| 7 | 操作与行为 | 操作类型、参数、权限项、刷新字段、消息 | `Operation`、`*Parameter` |
+| 8 | 插件与扩展 | 服务端/JS/报表插件、扩展锁定 | `Plugins/JsPlugins/PlugIns/ReportQueryPlugin/ReportPlugin/ExtElements` |
+| 9 | 校验与规则 | 表单规则、业务规则、客户端规则、操作校验 | `Rules/ClientRules/Validations/OpBizRules` |
+| 10 | 权限 | 功能权限、维度、权限项 | `PermissionControl/PermissionDimension/PermissionItems` |
+| 11 | 关联与引用 | 页面-实体、控件-字段/分录/操作、字段引用、扩展锁定 | 各绑定字段与 ExtElement |
+| 12 | 其他扩展 | 未识别属性、拆分表、用户选项/单据参数模板、默认页面 | `SplitTables/UserOption/BillParameter/DefaultPageSetting` |
 
 ## 1.5 业务对象层级与关联关系
 
 ### 层级事实
 
-1. 文档层：1 个 JSON 文档对应 1 个表单文件 + 1 个实体文件（本语料 9/9 命中）。
+1. 文档层：1 个 JSON 文档对应 1 个表单文件 + 1 个实体文件。
 2. 业务对象层：实体文件中恰好 1 个非分录主容器（BillEntity/BaseEntity/MainEntity/LogBillEntity/ReportEntity/ParameterEntity）。
-3. 分录层：`EntryEntity` 的 `ParentId` 指向主实体；全语料 25 个分录，**没有子分录**，因此不建立不存在的二级分录。
-4. 字段层：表头字段无 `ParentId`；分录字段 `ParentId=分录 Id`；实测 0 个孤儿字段。
+3. 分录层：`EntryEntity` 的 `ParentId` 指向主实体；存在子分录时按层级保留。
+4. 字段层：表头字段无 `ParentId`；分录字段 `ParentId=分录 Id`；归属由来源决定。
 5. 页面层：页面 → 根外壳 → 控件树；控件树由 `ParentId` 递归，`Index` 排序；模板页面独立于宿主控件树。
 6. 操作层：操作属于实体而不是页面；页面控件通过 `OperationKey` 引用操作，因此不把操作挂到控件下面，只建立关系。
 
-### 关联关系（实测）
+### 关联关系
 
-| 关系类 | 起点 | 终点 | 绑定键 | 实测结果 |
+| 关系类 | 起点 | 终点 | 绑定键 | 解析约定 |
 |---|---|---|---|---|
-| 页面-实体 | page | entity | `FormMetadata/EntityId` | pcForm 命中；移动模板可指向外部实体 |
-| 页面-模板 | 根页面 | 模板页面 | `ListMeta/MobMeta/MobListMeta` | 11 条，全部可解析 |
-| 控件-字段 | FieldAp/EntryFieldAp/CardEntryFieldAp | 字段 | `FieldId` → 字段 **Id** | 965 条，仅 1 条未解析 |
-| 列表列-字段 | CardListColumnAp/CardDateListColumnAp | 字段 | `ListFieldId` → 字段 **Key** | 84 条，22 条为路径/平台列 |
-| 过滤控件-字段 | 过滤行 | 字段 Key 路径 | `FieldName` | 163 条，70 条为 `org.name` 类路径 |
-| 控件-分录 | EntryAp/CardEntryAp | EntryEntity | `EntryId` → 分录 Id | 20 条，全部命中 |
-| 控件-实体 | BillListAp/FilterContainerAp | 实体 | `EntityId` | 13 条，7 条指向外部移动实体 |
-| 控件-操作 | 按钮/工具栏项 | 操作 | `OperationKey` → 操作 Key | 223 条，1 条为动态操作 |
-| 控件-数据控件 | ReportFormAp | ReportListAp | `DataControl` | 1 条，命中 |
+| 页面-实体 | page | entity | `FormMetadata/EntityId` | 根页面命中当前实体；模板页面可指向外部实体 |
+| 页面-模板 | 根页面 | 模板页面 | `ListMeta/MobMeta/MobListMeta` | 模板作为独立 page |
+| 控件-字段 | FieldAp/EntryFieldAp/CardEntryFieldAp | 字段 | `FieldId` → 字段 **Id** | 命中输出 `resolved=true`，否则保留 `false` |
+| 列表列-字段 | CardListColumnAp/CardDateListColumnAp | 字段 | `ListFieldId` → 字段 **Key** | 路径/平台列保留原值 |
+| 过滤控件-字段 | 过滤行 | 字段 Key 路径 | `FieldName` | 路径键可存在未解析 |
+| 控件-分录 | EntryAp/CardEntryAp | EntryEntity | `EntryId` → 分录 Id | 命中输出 `resolved=true` |
+| 控件-实体 | BillListAp/FilterContainerAp | 实体 | `EntityId` | 外部移动实体可未解析 |
+| 控件-操作 | 按钮/工具栏项 | 操作 | `OperationKey` → 操作 Key | 动态操作保留 `resolved=false` |
+| 控件-数据控件 | ReportFormAp | ReportListAp | `DataControl` | 按引用解析 |
 | 字段-基础资料实体 | 字段 | entity | `BaseEntityId/BillEntityId` | 213 条，外部基础资料实体不在语料内 |
 | 字段-字段 | 字段 | 字段 | `RefBaseFieldId/CurrencyFieldId/TypeFieldId/OrgFieldId` 等 | 226 条，部分跨实体 |
 | 扩展-元素 | ExtElement | 字段/实体/操作/规则 | `Items/Item/Id + Props/Prop/Id` | 205 条，1 条为外部继承规则 |
 
 关键结论：
 
-- **控件绑定字段用 Id，列表列绑定字段用 Key**。这与知识库中“FieldId→Key”的旧描述不同，本文以 9 个 Bundle 的实测为准；因此统一结构用 `bind.fieldId` 与 `bind.listFieldKey` 两个字段明确区分键空间。
+- **控件绑定字段用 Id，列表列绑定字段用 Key**。本文按实现约定区分键空间：`bind.fieldId` 指向字段 Id，`bind.listFieldKey` 指向字段 Key。
 - 列表列与过滤器的路径键（如 `creator.number`、`applyorg.name`、`fseq`）不一定对应实体字段，属平台列或嵌套属性路径，关系保留 `resolved=false` 而不是丢弃。
-- `ExtElement/Type=Field` 的 Item Id 可能是**实体的 PkId**（如 `00305e8b000007ac`），不是字段 Id；此类关系指向实体并标记 `scope="entity"`。
+- `ExtElement/Type=Field` 的 Item Id 可能是**实体的 PkId**（如 `DEMO-PK`），不是字段 Id；此类关系指向实体并标记 `scope="entity"`。
 
 ## 1.6 modeType 与结构差异矩阵（汇总）
 
@@ -161,7 +156,7 @@
 {
   "schemaVersion": "1.0.0",
   "generatedAt": "2026-12-03",
-  "generator": "build_unified_sample.py (from real XML)",
+  "generator": "cosmic_metadata::unified::convert (from synthetic fixtures)",
   "documents": []
 }
 ```
@@ -177,7 +172,7 @@
 
 ```json
 {
-  "docId": "cas_payapplybill",
+  "docId": "demo_paybill",
   "meta": {},
   "identity": {},
   "classification": {},
@@ -202,9 +197,9 @@
 
 ```json
 {
-  "id": "1G4PRG/KA6WK",
-  "key": "cas_payapplybill",
-  "name": "付款申请单",
+  "id": "DEMO-ENTITY-001",
+  "key": "demo_paybill",
+  "name": "示例单据",
   "kind": "BillEntity",
   "level": 0,
   "identity": {},
@@ -257,7 +252,7 @@
 
 设计要点：
 
-1. `kind` 保留 XML 标签（40 类，含 `BizUniqueCode/FlexField`）；`dataType` 是供代码生成/AI 使用的语义类型，不由名称臆造，按实测标签映射。
+1. `kind` 保留 XML 标签（如 `TextField/AmountField/BizUniqueCode/FlexField`）；`dataType` 是供代码生成/AI 使用的语义类型，不由名称臆造，按标签分类映射。
 2. `fieldName` 仅在实际存在时输出；虚拟字段（如部分状态/关联字段）没有物理列。
 3. `ref` 只存引用 ID，不展开被引用对象；引用解析结果在 `relations` 中给出。
 4. 其他类型专属属性进入 `props`（原始标签转 camelCase，true-only 布尔属性才输出 true）；不保留纯样式/布局冗余。
@@ -266,7 +261,7 @@
 
 ```json
 {
-  "id": "b599405400000eac",
+  "id": "DEMO-OP-01",
   "key": "delete",
   "name": "删除",
   "kind": "Operation",
@@ -290,11 +285,11 @@
 
 ```json
 {
-  "className": "kd.fi.cas.opplugin.payapply.PayApplyDelDraftOp",
+  "className": "com.example.demo.plugin.DemoDeleteDraftOpPlugin",
   "kind": "server",
   "container": "Plugins",
   "enabled": true,
-  "description": "付款申请单票据信息删除",
+  "description": "示例扩展操作插件",
   "order": 2
 }
 ```
@@ -325,14 +320,14 @@
 
 ```json
 {
-  "id": "pcForm:cas_payapplybill",
+  "id": "pcForm:demo_paybill",
   "view": "pcForm",
   "origin": "root",
   "modeType": "BillFormModel",
-  "key": "cas_payapplybill",
-  "name": "付款申请单",
-  "entityId": "1G4PRG/KA6WK",
-  "layoutRoot": "1G4PRG/KA6WK",
+  "key": "demo_paybill",
+  "name": "示例单据",
+  "entityId": "DEMO-ENTITY-001",
+  "layoutRoot": "DEMO-ENTITY-001",
   "layout": {},
   "truncated": true
 }
@@ -346,12 +341,12 @@
 
 ```json
 {
-  "id": "ly3FCeIeSA",
-  "key": "payeecurrency",
-  "name": "申请币别",
+  "id": "DEMO-CTL-01",
+  "key": "demo_currency",
+  "name": "示例币别字段",
   "kind": "FieldAp",
   "index": 1,
-  "bind": {"fieldId": "ly3FCeIeSA"},
+  "bind": {"fieldId": "DEMO-CTL-01"},
   "props": {"fireUpdEvt": true},
   "plugins": [],
   "rules": [],
@@ -367,7 +362,7 @@
 ## 2.10 关联关系与命名空间
 
 ```json
-{"type": "controlField", "from": "control:pcForm:cas_payapplybill/ly3FCeIeSA", "to": "field:ly3FCeIeSA", "via": "FieldId", "resolved": true}
+{"type": "controlField", "from": "control:pcForm:demo_paybill/DEMO-CTL-01", "to": "field:DEMO-CTL-01", "via": "FieldId", "resolved": true}
 ```
 
 | 前缀 | 命名空间 |
@@ -408,57 +403,61 @@
 
 ## 3.1 示例文件与生成方式
 
-- 完整可解析示例：[docs/design/samples/unified-metadata-sample.json](file:///C:/Users/south/Desktop/cosmic-dev-helper-tool/docs/design/samples/unified-metadata-sample.json)
-- 生成器：`build_unified_sample.py`，仅读取 `metadata/forms` 与 `metadata/entities` 的真实 XML。
-- 校验：Python `json.load` 通过；无注释、无尾随逗号、无非标准类型。
-- 文件规模：约 3.7 MB，9 篇文档；`meta.truncated` 标记裁剪，未裁剪文档为 false。
+- 完整可解析示例：`docs/design/samples/unified-metadata-sample.json`。
+- 生成方式：由仓库内合成 fixtures 经 `cosmic_metadata::unified::convert` 转换生成：
+  `metadata/forms/demo_paybill.xml` + `metadata/entities/demo_paybill.xml`（表单与实体合并文档）、
+  `metadata/loca/demo_paybill.dym`（部署文档）。
+- 校验：`cargo run -p cosmic-metadata --example unified_compare` 对两篇文档逐字段比对，均输出 `OK`。
+- 文件规模：约 25 KB，共 2 篇文档；`meta.truncated` 均为 `false`。
 
 ## 3.2 覆盖矩阵
 
-| docId | modeType | 视图 | 业务对象/分录/字段 | 页面/控件（纳入） | 操作（纳入） | 关系 | 插件 | 规则 |
-|---|---|---|---|---|---|---|---|---|
-| cas_payapplybill | BillFormModel | pcForm/pcList/mobForm/mobList | 1/11/527 | 4/1053(705) | 125(125) | 721 | 117 | 49 |
-| cas_paymentbilltype | BaseFormModel | pcForm/pcList/mobForm/mobList | 1/0/17 | 4/102(102) | 34(34) | 75 | 16 | 5 |
-| 8b4t_cas_payapplybil_ext | DynamicFormModel | pcForm | 1/2/167 | 1/189(189) | 8(8) | 210 | 9 | 7 |
-| 8b4t_cas_paybill_ext | BillFormModel | pcForm/pcList/mobForm/mobList | 1/8/680 | 4/1730(730) | 210(150) | 889 | 371 | 103 |
-| 8b4t_cas_transap_entry_mb | MobileBillFormModel | mobForm/mobList | 1/4/118 | 2/51(51) | 67(67) | 131 | 22 | 4 |
-| tnd_project_card | WidgetFormModel | pcForm | 1/0/0 | 1/16(16) | 0(0) | 5 | 2 | 0 |
-| tsate_api_log | LogBillFormModel | pcForm/pcList | 1/0/8 | 2/34(34) | 3(3) | 21 | 3 | 0 |
-| 8b4t_paybill_dif_analysis | ReportFormModel | pcForm | 1/0/45 | 1/58(58) | 6(6) | 64 | 2 | 0 |
-| 8b4t_ssc_param_ext | ParameterFormModel_application | pcForm | 1/0/27 | 1/68(68) | 1(1) | 28 | 2 | 2 |
+| docId | 角色 | modeType | 视图 | 业务对象/分录/字段 | 页面/控件 | 操作 | 关系 | 插件 | 规则 |
+|---|---|---|---|---|---|---|---|---|---|
+| demo_paybill | form（含配对实体） | BillFormModel | pcForm/pcList/mobForm/mobList | 1/1/4 | 4/7 | 2 | 11 | 2 | 0 |
+| demo_paybill | deploy | — | — | 0/0/0 | 0/0（设计项内嵌表单文档） | 0 | 0 | 0 | 0 |
+
+部署文档统计：`designs=2, forms=1, entities=1`；表单设计项内嵌合并文档
+（4 页、6 控件、1 字段、1 操作、8 关系），实体设计项 `document={}`。
 
 覆盖结论：
 
-- 10 种实际 modeType 全部覆盖：8 种作为文档根类型，`BillListCardViewModel`、`MobileListModel` 作为嵌套模板页面，`MobileBillFormModel` 同时覆盖根表单与 MobMeta 模板。
-- 4 类视图全部覆盖：pcForm、pcList、mobForm、mobList。
-- 嵌套层级覆盖：主业务对象 → 分录 → 字段；页面 → 控件递归树；模板页面独立；关系图含 19 类边。
-- `8b4t_cas_otherpaybill` 与付款申请单共用实体，作为同模式变体未重复收录；其 XML 统计已计入第一部分。
+- 根表单：`BillFormModel` 与 `pcForm/pcList/mobForm/mobList` 四类视图；
+- 嵌套层级：主业务对象 → 分录 → 字段；页面 → 控件递归树；模板页面独立成 page；
+- 关系：`pageEntity/pageTemplate/controlField/controlEntry/extElementLock`；
+- 扩展控件：部署样例的 `pcForm` 包含 `orphanControls`（`DEMO-CTL-ORPHAN`）；
+- 其他 modeType 未纳入仓库 fixtures，转换器按同一信封与通用字段映射处理，不凭名称虚构结构。
 
-## 3.3 文档头与分区（真实摘录）
+## 3.3 文档头与分区（合成样例摘录）
 
-以下片段均摘自示例文件；为控制篇幅，长数组只保留代表项，标题会注明“节选”。完整节点以示例文件为准。
+以下片段均摘自示例文件；为控制篇幅，长数组只保留代表项。完整节点以示例文件为准。
 
 ```json
 {
-  "docId": "cas_payapplybill",
+  "docId": "demo_paybill",
   "meta": {
     "sources": [
-      {"path": "metadata/forms/cas_payapplybill.xml", "rootTag": "FormMetadata", "role": "form"},
-      {"path": "metadata/entities/cas_payapplybill.xml", "rootTag": "EntityMetadata", "role": "entity"}
+      {"path": "metadata/forms/demo_paybill.xml", "rootTag": "FormMetadata", "role": "form"},
+      {"path": "metadata/entities/demo_paybill.xml", "rootTag": "EntityMetadata", "role": "entity"}
     ],
     "schemaVersion": "1.0.0",
-    "truncated": true
+    "truncated": false,
+    "stats": {
+      "businessObjects": 1, "entries": 1, "fields": 4, "pages": 4,
+      "controls": 7, "operations": 2, "relations": 11, "plugins": 2, "rules": 0
+    }
   },
   "identity": {
-    "key": "cas_payapplybill",
-    "name": "付款申请单",
-    "id": "1G4PRG/KA6WK",
-    "entityId": "1G4PRG/KA6WK",
-    "bizAppId": "d2bb1733000000ac",
-    "parentId": "10517f8400015eac",
-    "inheritPath": "00305e8b000006ac,10517f8400015eac",
-    "devType": "0",
-    "isv": "kingdee",
+    "key": "demo_paybill",
+    "name": "示例付款单",
+    "id": "DEMO-FORM-001",
+    "entityId": "DEMO-ENTITY-001",
+    "bizAppId": "DEMO-APP",
+    "parentId": "DEMO-PARENT",
+    "masterId": "DEMO-PARENT",
+    "inheritPath": "DEMO-BASE,DEMO-PARENT",
+    "devType": "2",
+    "isv": "demo",
     "enableGlobalExtLimits": true,
     "language": "zh_CN"
   },
@@ -473,287 +472,159 @@
 }
 ```
 
-## 3.4 业务对象、分录、字段与规则（真实摘录）
+## 3.4 业务对象、分录、字段与规则（合成样例摘录）
+
+主业务对象（节选）：
 
 ```json
 {
-  "id": "SojKBvCSVx",
-  "key": "cas_payapplypaidentry",
-  "name": "已付款明细分录",
-  "kind": "EntryEntity",
-  "storage": {"tableName": "t_cas_payapplypaidentry"},
-  "index": 21,
+  "id": "DEMO-ENTITY-001",
+  "key": "demo_paybill",
+  "name": "示例付款单",
+  "kind": "BillEntity",
+  "level": 0,
+  "identity": {
+    "modeType": "BillFormModel",
+    "inheritPath": "DEMO-BASE,DEMO-PARENT",
+    "devType": "2",
+    "isv": "demo",
+    "parentId": "DEMO-PARENT",
+    "masterId": "DEMO-PARENT",
+    "bizAppId": "DEMO-APP",
+    "enableGlobalExtLimits": true
+  },
+  "storage": {"tableName": "t_demo_paybill", "dbRoute": "demo", "pkId": "DEMO-PK"},
+  "capabilities": {"billStatusFieldId": "DEMO-FIELD-STATUS"},
+  "permissions": {},
   "fields": [
-    {
-      "id": "fkLSWPFYto",
-      "key": "e_payedamount",
-      "name": "收款金额",
-      "kind": "AmountField",
-      "dataType": "amount",
-      "fieldName": "fpayedamount",
-      "parentId": "SojKBvCSVx",
-      "defaultValue": "0",
-      "features": {"allowVoucher": true, "multiFillable": true},
-      "props": {"dataScope": "[0,]"}
-    },
-    {
-      "id": "X7XMK0eoJe",
-      "key": "e_paymentid",
-      "name": "付款单id",
-      "kind": "BigIntField",
-      "dataType": "long",
-      "fieldName": "fpaymentid",
-      "parentId": "SojKBvCSVx",
-      "index": 1,
-      "defaultValue": "0"
-    }
+    {"id": "DEMO-FIELD-NUMBER", "key": "fnumber", "name": "单据编号", "kind": "TextField", "dataType": "text", "fieldName": "fnumber", "index": 0},
+    {"id": "DEMO-FIELD-NOTE", "key": "fnote", "name": "备注", "kind": "TextField", "dataType": "text", "fieldName": "fnote", "index": 1}
   ],
   "rules": []
 }
 ```
 
-主业务对象头（节选）：
+分录与字段（节选）：
 
 ```json
 {
-  "id": "1G4PRG/KA6WK",
-  "key": "cas_payapplybill",
-  "name": "付款申请单",
-  "kind": "BillEntity",
-  "level": 0,
-  "identity": {
-    "modeType": "BillFormModel",
-    "inheritPath": "00305e8b000006ac,10517f8400015eac",
-    "devType": "0",
-    "isv": "kingdee",
-    "parentId": "10517f8400015eac",
-    "bizAppId": "d2bb1733000000ac",
-    "enableGlobalExtLimits": true
-  },
-  "storage": {
-    "tableName": "t_cas_payapplybill",
-    "dbRoute": "cas",
-    "pkId": "00305e8b000007ac",
-    "pkField": "FId"
-  },
-  "capabilities": {
-    "businessControl": {
-      "voucher": true,
-      "billType": true,
-      "botp": true,
-      "isPrint": true,
-      "codeNumber": true,
-      "workFlow": true
-    },
-    "billStatusFieldId": "6q69iznvHX",
-    "mainOrg": "kGQLEU4OhY"
-  },
-  "permissions": {
-    "controlFunction": true,
-    "dimension": {
-      "dimensionControl": "DIM_ORG",
-      "dataDimension": "kGQLEU4OhY",
-      "dataDimensionField": "payorg",
-      "publishApps": ["/SIQN87JDP2A", "0HAJN6NF6DOV", "1P1ZB7OT4RY/", "d2bb1733000000ac"],
-      "id": "ZNux9TYD",
-      "key": "permissiondimension",
-      "name": "维度控制"
+  "id": "DEMO-ENTRY-001",
+  "key": "entry",
+  "name": "明细",
+  "kind": "EntryEntity",
+  "storage": {"tableName": "t_demo_paybill_entry"},
+  "index": 1,
+  "props": {"keyFieldId": "DEMO-ENTRY-PK"},
+  "fields": [
+    {"id": "DEMO-FIELD-ITEM", "key": "eitem", "name": "物料", "kind": "TextField", "dataType": "text", "fieldName": "eitem", "parentId": "DEMO-ENTRY-001", "index": 0},
+    {"id": "DEMO-FIELD-AMOUNT", "key": "eamount", "name": "金额", "kind": "AmountField", "dataType": "amount", "fieldName": "eamount", "parentId": "DEMO-ENTRY-001", "index": 1}
+  ],
+  "rules": []
+}
+```
+
+表单规则位于表单层 `rules` 分区；本合成 fixtures 未包含规则节点，因此样例中 `rules=[]`。
+
+## 3.5 操作、参数、校验、插件（合成样例摘录）
+
+```json
+{
+  "id": "DEMO-OP-SUBMIT",
+  "key": "submit",
+  "name": "提交",
+  "kind": "Operation",
+  "operationType": "submit",
+  "parameters": [],
+  "validations": [],
+  "bizRules": [],
+  "plugins": [
+    {
+      "className": "demo.plugin.DemoSubmitPlugin",
+      "kind": "server",
+      "container": "Plugins",
+      "enabled": true,
+      "description": "提交示例插件"
     }
+  ]
+}
+```
+
+样例另含 `save` 操作（`id=DEMO-OP-SAVE`，无插件）。校验、业务规则、参数节点在样例中为空数组，
+结构为固定容器，转换器按 XML 节点原样解析。
+
+## 3.6 页面、模板页面与控件树（合成样例摘录）
+
+`pcForm` 页面（节选）：
+
+```json
+{
+  "id": "pcForm:demo_paybill",
+  "view": "pcForm",
+  "origin": "root",
+  "modeType": "BillFormModel",
+  "key": "demo_paybill",
+  "name": "示例付款单",
+  "entityId": "DEMO-ENTITY-001",
+  "layoutRoot": "DEMO-ROOT",
+  "layout": {
+    "id": "DEMO-ROOT",
+    "key": "root",
+    "name": "根容器",
+    "kind": "BillFormAp",
+    "children": [
+      {
+        "id": "DEMO-CTL-NUMBER",
+        "key": "fnumber",
+        "name": "单据编号",
+        "kind": "TextField",
+        "bind": {"fieldId": "DEMO-FIELD-NUMBER"},
+        "children": []
+      },
+      {
+        "id": "DEMO-CTL-ENTRY",
+        "key": "entry",
+        "name": "明细",
+        "kind": "EntryGrid",
+        "bind": {"entryId": "DEMO-ENTRY-001"},
+        "children": []
+      }
+    ]
   }
 }
 ```
 
-表单规则（位于根外壳 `rules`）：
+模板页面独立成 page，例如移动表单指向外部模板实体：
 
 ```json
 {
-  "id": "1G5ODO8YN0QW",
-  "kind": "FormRule",
-  "enabled": true,
-  "description": "收款币种锁定",
-  "preDescription": "isdiffcur = false",
-  "ruleType": "FormRule",
-  "preCondition": "isdiffcur = false",
-  "seq": 1,
-  "trueActions": [
-    {
-      "id": "1MKSAGB22RBV",
-      "kind": "LockFieldAction",
-      "actionType": "LockFieldAction",
-      "ret": 251,
-      "description": "锁定字段",
-      "fieldIds": ["du2uqgjcK8"]
-    }
-  ],
-  "falseActions": [
-    {
-      "id": "1MKSAGB24S3V",
-      "kind": "UnlockFieldAction",
-      "actionType": "UnlockFieldAction",
-      "ret": 251,
-      "description": "解锁字段",
-      "fieldIds": ["du2uqgjcK8"]
-    }
-  ]
+  "id": "mobForm:demo_paybill_mob",
+  "view": "mobForm",
+  "origin": "MobMeta",
+  "modeType": "MobileBillFormModel",
+  "key": "demo_paybill_mob",
+  "name": "示例付款单移动表单",
+  "entityId": "DEMO-ENTITY-TPL",
+  "layoutRoot": "DEMO-MOB-ROOT",
+  "entityFromTemplate": true
 }
 ```
 
-## 3.5 操作、参数、校验、插件（真实摘录）
-
-```json
-{
-  "id": "b599405400000eac",
-  "key": "delete",
-  "name": "删除",
-  "kind": "Operation",
-  "operationType": "delete",
-  "logEnabled": true,
-  "permissionItem": {"itemId": "4715e1f1000000ac", "index": 0},
-  "parameters": [
-    {
-      "kind": "DelParameter",
-      "props": {"operationKey": "next", "listDelScope": "seldata"}
-    }
-  ],
-  "validations": [
-    {
-      "id": "1d11920c000004ac",
-      "kind": "ConditionValidation",
-      "ruleType": "FormValidate",
-      "enabled": true,
-      "description": "合法性校验",
-      "message": "只能删除暂存的数据。",
-      "expression": "billstatus = 'A'",
-      "keyword": "billstatus"
-    },
-    {
-      "id": "1+9OXACHMV3M",
-      "kind": "ConditionValidation",
-      "ruleType": "FormValidate",
-      "enabled": true,
-      "description": "下游单据存在性校验",
-      "message": "存在下游单据，不能删除。",
-      "expression": "IsPush()",
-      "trueThrow": true
-    }
-  ],
-  "bizRules": [],
-  "plugins": [
-    {
-      "className": "kd.bos.coderule.CodeRuleDeleteOp",
-      "kind": "server",
-      "container": "Plugins",
-      "enabled": true
-    },
-    {
-      "className": "kd.fi.cas.opplugin.payapply.PayApplyInvalidOp",
-      "kind": "server",
-      "container": "Plugins",
-      "enabled": true,
-      "order": 1
-    },
-    {
-      "className": "kd.fi.cas.opplugin.payapply.PayApplyDelDraftOp",
-      "kind": "server",
-      "container": "Plugins",
-      "enabled": true,
-      "description": "付款申请单票据信息删除",
-      "order": 2
-    },
-    {
-      "className": "kd.cmhk.image.jk.service.DestroyImageOpPlugin",
-      "kind": "server",
-      "container": "Plugins",
-      "enabled": true,
-      "description": "对接影像系统",
-      "order": 3
-    }
-  ]
-}
-```
-
-## 3.6 页面、模板页面与控件树（真实摘录）
-
-```json
-{
-  "id": "pcList:cardviewdesigner",
-  "view": "pcList",
-  "origin": "ListMeta",
-  "modeType": "BillListCardViewModel",
-  "key": "cardviewdesigner",
-  "name": "付款申请单",
-  "entityId": "1G4PRG/KA6WK",
-  "layoutRoot": "b599405400000aac",
-  "entityFromTemplate": false
-}
-```
-
-```json
-{
-  "id": "ly3FCeIeSA",
-  "key": "payeecurrency",
-  "name": "申请币别",
-  "kind": "FieldAp",
-  "index": 1,
-  "bind": {"fieldId": "ly3FCeIeSA"},
-  "props": {"fireUpdEvt": true},
-  "children": []
-}
-```
-
-单据体控件（一级控件引用分录）：
-
-```json
-{
-  "id": "4pHV8JwpXb",
-  "key": "apcaseinfo",
-  "name": "案件信息",
-  "kind": "EntryAp",
-  "bind": {"entryId": "4pHV8JwpXb"},
-  "lock": "edit,new,view,audit,submit",
-  "props": {"showSeq": true, "autoRowHeight": true, "showSelChexkbox": true},
-  "children": [
-    {
-      "id": "wNNd1QYd1M",
-      "key": "casenumber",
-      "name": "案件编码",
-      "kind": "EntryFieldAp",
-      "index": 1,
-      "bind": {"fieldId": "wNNd1QYd1M"},
-      "children": []
-    }
-  ]
-}
-```
-
-页面与模板关系：
+## 3.7 关系图（合成样例摘录）
 
 ```json
 [
-  {"type": "pageEntity", "from": "page:pcForm:cas_payapplybill", "to": "entity:1G4PRG/KA6WK", "via": "FormMetadata/EntityId", "resolved": true},
-  {"type": "pageEntity", "from": "page:mobForm:cas_payapplybill_mob", "to": "entity:2PKNIG6QGCCI", "via": "FormMetadata/EntityId", "resolved": false},
-  {"type": "pageTemplate", "from": "page:pcForm:cas_payapplybill", "to": "page:pcList:cardviewdesigner", "via": "ListMeta"},
-  {"type": "pageTemplate", "from": "page:pcForm:cas_payapplybill", "to": "page:mobForm:cas_payapplybill_mob", "via": "MobMeta"},
-  {"type": "pageTemplate", "from": "page:pcForm:cas_payapplybill", "to": "page:mobList:cardviewdesigner", "via": "MobListMeta"}
+  {"type": "pageEntity", "from": "page:pcForm:demo_paybill", "to": "entity:DEMO-ENTITY-001", "via": "FormMetadata/EntityId", "resolved": true},
+  {"type": "pageEntity", "from": "page:mobForm:demo_paybill_mob", "to": "entity:DEMO-ENTITY-TPL", "via": "FormMetadata/EntityId", "resolved": false},
+  {"type": "pageTemplate", "from": "page:pcForm:demo_paybill", "to": "page:pcList:demo_paybill_list", "via": "ListMeta"},
+  {"type": "controlField", "from": "control:pcForm:demo_paybill/DEMO-CTL-NUMBER", "to": "field:DEMO-FIELD-NUMBER", "via": "FieldId", "resolved": true},
+  {"type": "controlEntry", "from": "control:pcForm:demo_paybill/DEMO-CTL-ENTRY", "to": "entry:DEMO-ENTRY-001", "via": "EntryId", "resolved": true},
+  {"type": "extElementLock", "from": "ext:Field", "to": "entity:DEMO-ENTITY-001", "via": "MainOrg", "lockType": "lock", "resolved": true, "scope": "entity"}
 ]
 ```
 
-## 3.7 关系图（真实摘录）
+## 3.8 扩展结构（合成样例摘录）
 
-```json
-[
-  {"type": "controlField", "from": "control:pcForm:cas_payapplybill/ly3FCeIeSA", "to": "field:ly3FCeIeSA", "via": "FieldId", "resolved": true},
-  {"type": "listColumnField", "from": "control:pcList:cardviewdesigner/b5994054000011ac", "to": "fieldKey:billno", "via": "ListFieldId", "resolved": true},
-  {"type": "controlEntry", "from": "control:pcForm:cas_payapplybill/4pHV8JwpXb", "to": "entry:4pHV8JwpXb", "via": "EntryId", "resolved": true},
-  {"type": "controlOperation", "from": "control:pcForm:cas_payapplybill/OIH3zXe3q8", "to": "operation:delete", "via": "OperationKey", "resolved": true},
-  {"type": "fieldBaseData", "from": "field:mGJPp5Qux7", "to": "entity:68bde9ca00000eac", "via": "entityId", "resolved": false},
-  {"type": "extElementLock", "from": "ext:Field", "to": "entity:1G4PRG/KA6WK", "via": "MainOrg", "lockType": "lock", "resolved": true, "scope": "entity"}
-]
-```
-
-## 3.8 扩展结构（真实摘录）
-
-`cas_payapplybill` 的扩展元素（只列代表项）：
+表单文档 `extensions`：
 
 ```json
 {
@@ -762,20 +633,8 @@
       "type": "Field",
       "items": [
         {
-          "id": "fkLSWPFYto",
-          "props": [
-            {"id": "CurrencyFieldId", "lockType": "lock"},
-            {"id": "AmountPrecisionType", "lockType": "lock"}
-          ]
-        }
-      ]
-    },
-    {
-      "type": "Operation",
-      "items": [
-        {
-          "id": "b599405400000dac",
-          "props": [{"id": "network", "lockType": "lock"}]
+          "id": "DEMO-FIELD-NUMBER",
+          "props": [{"id": "MainOrg", "lockType": "lock"}]
         }
       ]
     }
@@ -783,35 +642,15 @@
 }
 ```
 
-外部继承规则（`8b4t_cas_paybill_ext`，目标不在当前文件规则集中）：
+部署文档没有扩展元素，输出 `extensions: {"extElements": []}`；控件树中悬空的扩展控件保留在
+`pages[].orphanControls`（见第六部分）。
 
-```json
-{
-  "type": "FormRule",
-  "items": [
-    {
-      "id": "00305e8b000005ac",
-      "props": [{"id": "5/2ST2+DWKYD", "lockType": "unlock"}]
-    }
-  ]
-}
-```
+## 3.9 其他类型说明
 
-对应关系保留 `resolved=false, external=true`。
-
-## 3.9 其他类型代表文档
-
-| modeType | 关键差异在示例中的落点 |
-|---|---|
-| BaseFormModel | 根外壳 `BasedataFormAp`；`capabilities.numberFieldId/nameFieldId/forbidStatusName` |
-| DynamicFormModel | 仅 `pcForm`；实体 167 字段、2 分录 |
-| MobileBillFormModel | `MobileBillFormAp`；`mobForm/mobList` 两页；移动实体 `cas_transferapply` |
-| WidgetFormModel | 根 `FormAp`；0 字段、0 操作、16 控件；CardListColumnAp 绑定 `listFieldKey` |
-| LogBillFormModel | `LogBillFormAp`；8 字段；`defaultPageSetting` |
-| ReportFormModel | `ReportFormAp`；`ReportListAp` + `ReportQueryPlugin`；`DataControl` 关系 |
-| ParameterFormModel_application | `ParameterFormAp`；ParameterEntity 27 字段；无列表模板 |
-
----
+仓库合成 fixtures 目前覆盖 `BillFormModel`（表单+配对实体）与 `DeployMetadata`（部署）。
+其他 modeType 无需改变统一信封：按根标签与 `ModelType` 填充 `classification`，
+类型专属属性归入 `props/capabilities/permissions/extensions`，未识别属性保留在原始属性集合中，
+不凭名称虚构结构。
 
 # 第四部分：属性说明文档
 
@@ -976,7 +815,7 @@
 | key | string | 是 | 操作 Key（控件引用键） | Operation/Key |
 | name | string | 是 | 操作名称 | Operation/Name |
 | kind | string | 是 | 固定 Operation | 生成器 |
-| operationType | string | 是 | 操作类型（71 种实测） | Operation/OperationType |
+| operationType | string | 是 | 操作类型（原样保留） | Operation/OperationType |
 | logEnabled | boolean | 条件 | 是否记录日志 | Operation/LogEnable |
 | messageEnabled | boolean | 条件 | 是否启用操作消息 | Operation/OpMessageEnable |
 | confirmMessage | string | 条件 | 确认消息 | ConfirmMsg |
@@ -1036,7 +875,7 @@
 | falseActions | array | 条件 | 条件不成立动作 | FalseActions |
 | actions[].id | string | 是 | 动作 Id | Action/Id |
 | actions[].kind | string | 是 | 动作标签 | Action 标签 |
-| actions[].actionType | string | 是 | 动作类型（15 种实测） | ActionType |
+| actions[].actionType | string | 是 | 动作类型（原样保留） | ActionType |
 | actions[].ret | integer | 条件 | 返回码 | Ret |
 | actions[].description | string | 条件 | 动作说明 | Description |
 | actions[].fieldIds | array | 条件 | 目标字段 Id | Fields/FieldId |
@@ -1115,48 +954,44 @@
 
 | 检查项 | 结论 | 证据 |
 |---|---|---|
-| modeType 覆盖 | 通过 | 10/10 实际 modeType；8 种根文档 + 3 种模板角色（MobileBillFormModel 双重角色） |
-| 功能分区合理性 | 通过 | 12 分区均有 XML 结构依据与计数；无按文件/按 modeType 硬切 |
-| 业务对象层级正确性 | 通过 | 9 个主对象、25 个分录、0 子分录；字段 0 孤儿；页面/模板分离 |
-| 控件与字段属性分离 | 通过 | 控件仅 bind 摘要；字段必录/长度/默认值只在实体字段 |
-| 属性重复/信息丢失 | 通过（有边界） | 无重复展开；纯样式属性丢弃；unmapped=0；外部引用保留 false |
+| 统一信封覆盖 | 通过 | 表单+实体合并文档与部署文档均输出同一顶层结构 |
+| 功能分区合理性 | 通过 | 业务对象/页面/关系/扩展/部署分区各司其职，不按文件平铺 |
+| 业务对象层级正确性 | 通过 | 主实体 → 分录 → 字段保留层级；页面/模板页面分离 |
+| 控件与字段属性分离 | 通过 | 控件仅保留布局与 `bind` 摘要；字段属性归实体字段 |
+| 属性重复/信息丢失 | 通过（有边界） | 不重复展开；未识别 XML 属性保留在原始属性集合；外部引用保留 `resolved=false` |
 | 复杂嵌套表达 | 通过 | 控件 children 递归；模板独立页面；关系图跨分区 |
-| 扩展性 | 通过 | 新增 modeType 只影响 classification/可选能力；新增属性入 props/unmapped |
+| 扩展性 | 通过 | 新 modeType 只影响 classification/可选能力；新属性进入对应容器 |
 | AI 检索与二开适用性 | 通过 | 稳定键路径、唯一 Id、关系可图遍历、插件可按类聚合 |
 
 ## 5.2 设计过程中发现并已调整的问题
 
 | 问题 | 风险 | 调整 |
 |---|---|---|
-| 最初把 ListMeta/MobMeta/MobListMeta 当作控件子节点 | 控件树层级错误、模板控件重复 | 改为独立 page，宿主通过 pageTemplate 关联 |
-| 模板 key 相同（两个 cardviewdesigner） | 页面 Id 冲突 | page id 采用 `view:key`，冲突再追加 Id |
-| 统一用 FieldId→Key 解析 | 965 条控件绑定全部错位 | 实测区分 `fieldId→Id`、`listFieldKey→Key`、`fieldName→路径` |
+| 把 ListMeta/MobMeta/MobListMeta 当作控件子节点 | 控件树层级错误、模板控件重复 | 改为独立 page，宿主通过 `pageTemplate` 关联 |
+| 模板 key 相同 | 页面 Id 冲突 | page id 采用 `view:key`，冲突再追加 Id |
+| 统一用 FieldId→Key 解析 | 控件绑定错位 | 区分 `fieldId→Id`、`listFieldKey→Key`、`fieldName→路径` |
 | 操作 Key 截断导致 controlOperation 伪未解析 | 关系误报 | 先对实体全部 Operation 建 Key 索引，再做控件关系 |
 | ExtElement Field 指向实体 PkId | 字段命名空间误判 | 建 PkId→实体 Id 映射，输出 entity + `scope=entity` |
 | XML 布尔值以字符串输出 | 类型不一致 | true/false 统一 boolean；true-only 属性才输出 true |
-| 复杂结构节点落入 unmapped（tips/dropdown/filter 等） | 信息丢失 | 增加专用解析并归一化；最终 unmapped=0 |
+| 复杂结构节点落入 unmapped | 信息丢失 | 增加专用解析并归一化 |
 | ReportPlugin 与 ReportQueryPlugin 重复 | 插件重复计数 | 同类名去重，保留 container 来源 |
 | 空能力/权限/操作/规则节点缺失 | AI 键路径不稳定 | 业务对象、分录、操作统一空容器 |
 
 ## 5.3 残余限制（明确已知）
 
-1. **外部规则 1 条未解析**：`8b4t_cas_paybill_ext` 的 `FormRule:00305e8b000005ac` 是父级/继承规则，不在当前文件规则集内，保留 `resolved=false, external=true`。
-2. **移动实体缺失**：付款申请单 MobMeta 指向 `2PKNIG6QGCCI`，语料未提供该实体文件；`pageEntity` 2 条、`controlEntity` 7 条未解析。这是语料边界，不是结构缺陷。
-3. **基础资料实体未随包**：`fieldBaseData` 212 条全部指向语料外实体（如 `68bde9ca00000eac`）；`fieldCurrency` 25 条、`fieldOrg` 6 条跨实体未解析。
-4. **平台/路径列**：列表列 22 条 `fseq`、`creator.number`、`applyorg.name` 等不对应实体字段；过滤 70 条路径键未解析，均保留原值。
-5. **动态操作**：`submit_test` 1 条在实体操作集中不存在，可能由扩展动态注册；保留 false。
-6. **modeType 范围**：知识库提到 22 种 ModelType，本语料实际仅出现 10 种；本设计只对实测 10 种做完整覆盖，其余按同一信封扩展，不凭名称虚构结构。
-7. **裁剪**：`cas_payapplybill` 控件 1053→705、`8b4t_cas_paybill_ext` 控件 1730→730、操作 210→150；示例通过 stats 与 truncated 明示，完整抽取时取消上限。
-8. **`8b4t_cas_otherpaybill` 未单独成文档**：与 `cas_payapplybill` 共用实体，属同模式变体；不影响 modeType/分区/层级结论。
-9. **未做部署验证**：结构正确不等于可部署；示例只验证 XML→JSON 的结构保真与引用解析，不验证运行时行为。
-10. **部分实体无 tableName**：9 个实体中 5 个有物理表名；无表名的为模板/虚拟/卡片类实体，属源数据事实，不做补造。
+1. **合成样例覆盖范围有限**：仓库 fixtures 仅含 `BillFormModel` 表单+实体与一个部署文件，不覆盖其他 modeType 与复杂扩展；其他类型的解析路径由通用逻辑处理，需在补充样本后逐步验证。
+2. **模板实体未随包**：表单样例的 `mobForm` 指向 `DEMO-ENTITY-TPL`，语料未提供该实体；`pageEntity` 关系保留 `resolved=false`，属语料边界。
+3. **外部引用未解析**：`inheritPath`、`parentId/masterId` 等指向基础包，样例中不对应实体，保留原值。
+4. **裁剪**：转换器含控件/操作数量上限与 `truncated` 标记；合成样例未触发裁剪（`truncated=false`），完整抽取时取消上限。
+5. **未做部署验证**：结构正确不等于可部署；样例只验证 XML→JSON 的结构保真与引用解析，不验证运行时行为。
+6. **部署顺序未覆盖反向样例**：现有 `.dym` 样例为表单设计在前，配对逻辑通过两遍匹配消除顺序依赖，但尚无“实体设计在前”的合成样本佐证。
+7. **物理表名可选**：非物理实体可能没有 `tableName`，属源数据事实，不做补造。
 
 ## 5.4 最终判断
 
-该结构满足任务的核心目标：
+该结构满足当前实现与后续二开辅助的核心目标：
 
-- 全量覆盖实际出现的 10 种 modeType，并正确表达模板型 modeType 的非根角色；
-- 按元数据功能划分为 12 个稳定分区，而不是按 XML 文件或 modeType 平铺；
+- 表单与实体合并、部署文件分别落到同一信封的对应分区；
 - 业务对象、分录、字段、页面、控件、操作、插件、规则、权限、关系各有明确归属；
 - 公共属性统一，类型专属属性隔离到 `props/ref/capabilities/permissions/extensions`；
 - 树形层级全部有 `ParentId/Index` 或容器归属依据，没有虚构父子关系；
@@ -1169,8 +1004,8 @@
 
 # 第六部分：本地部署元数据（DeployMetadata）补充设计
 
-> 本节于 2026-12-04 基于 `Metadata/loca/` 下 3 份真实 `.dym` 文件补充，
-> 对应 `metadata local --file <path>` 的 JSON 输出。
+> 本节依据合成 fixture `metadata/loca/demo_paybill.dym` 补充，
+> 对应 `metadata local --file <path>` 与部署样例示例文件的 JSON 输出。
 
 ## 6.1 语料与结构事实
 
@@ -1228,39 +1063,68 @@
 | `parentId` | XML 中的原始 `ParentId` |
 | `xmlAttributes` | 控件节点全部 XML 属性（如 `action`、`oid`），避免信息丢失 |
 
-## 6.5 示例（`8b4t_bei_intelpay_ext.dym` 实测摘录）
+## 6.5 示例（合成样例 `demo_paybill.dym` 摘录）
 
 ```json
 {
-  "docId": "8b4t_bei_intelpay_ext",
+  "docId": "demo_paybill",
   "meta": {
-    "sources": [{"path": ".../8b4t_bei_intelpay_ext.dym", "rootTag": "DeployMetadata", "role": "deploy"}],
+    "sources": [{"path": "metadata/loca/demo_paybill.dym", "rootTag": "DeployMetadata", "role": "deploy"}],
     "schemaVersion": "1.0.0",
     "truncated": false,
     "stats": {"designs": 2, "forms": 1, "entities": 1},
     "views": []
   },
-  "identity": {"key": "8b4t_bei_intelpay_ext", "id": "2W+Q5A/WIBPK", "version": "1795580697608", "language": "..."},
+  "identity": {
+    "key": "demo_paybill",
+    "id": "DEMO-DEPLOY-001",
+    "masterId": "DEMO-MASTER",
+    "bizAppId": "DEMO-APP",
+    "version": "1.0",
+    "language": "false"
+  },
   "classification": {"domain": "deploy", "role": "deploy", "views": [], "hasEntityLayer": true, "hasLayout": true},
   "businessObjects": [],
   "pages": [],
   "relations": [],
   "extensions": {"extElements": []},
   "deploy": {
-    "id": "2W+Q5A/WIBPK",
-    "version": "1795580697608",
-    "bosVersion": "1.0",
+    "id": "DEMO-DEPLOY-001",
+    "version": "1.0",
     "designs": [
-      {"role": "form", "kind": "DesignFormMeta", "number": "8b4t_bei_intelpay_ext", "design": {"...": "..."}, "document": {"pages": ["..."], "businessObjects": ["..."]}},
-      {"role": "entity", "kind": "DesignEntityMeta", "number": "8b4t_bei_intelpay_ext", "design": {"...": "..."}, "document": {}}
+      {
+        "role": "form",
+        "kind": "DesignFormMeta",
+        "design": {"role": "form", "kind": "DesignFormMeta", "number": "demo_paybill", "id": "DEMO-FORM-001", "modelType": "BillFormModel", "entityId": "DEMO-ENTITY-001"},
+        "document": {"pages": ["4 个页面"], "businessObjects": ["1 个主实体"]}
+      },
+      {
+        "role": "entity",
+        "kind": "DesignEntityMeta",
+        "design": {"role": "entity", "kind": "DesignEntityMeta", "number": "demo_paybill", "id": "DEMO-ENTITY-001"}
+      }
     ]
   }
 }
 ```
 
+表单设计项内嵌文档的 `pcForm` 页面包含孤儿控件：
+
+```json
+{
+  "id": "DEMO-CTL-ORPHAN",
+  "key": "forphan",
+  "name": "孤控件",
+  "kind": "TextField",
+  "index": 10,
+  "children": [],
+  "parentId": "DEMO-MISSING-CONTAINER"
+}
+```
+
 ## 6.6 残余限制
 
-1. 3 份语料均为「表单设计在前、实体设计在后」，未覆盖实体设计在前的顺序；
-   当前实现下配对结果挂在表单设计项，与顺序无关，但未用实体在前的样本实测。
+1. 现有合成 `.dym` 为「表单设计在前、实体设计在后」，未覆盖实体设计在前的顺序；
+   当前实现通过两遍配对消除顺序依赖，但尚无实体在前的合成样本实测。
 2. 部署文档不表达设计项之间的版本/依赖关系（XML 未提供）。
 3. `DataXml` 内嵌元数据按普通表单/实体规则转换，未验证部署后运行时行为。

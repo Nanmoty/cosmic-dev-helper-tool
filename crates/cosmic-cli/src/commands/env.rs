@@ -1,5 +1,7 @@
 //! 环境命令：init/add/list/show/test 与规划中的 remove/default。
 
+use std::io::Read;
+
 use serde_json::json;
 
 use cosmic_common::auth::AuthSession;
@@ -18,7 +20,7 @@ pub fn run(runtime: Runtime, cli: &Cli, action: EnvAction) -> Result<RunOutput, 
         EnvAction::Init => init(runtime, cli),
         EnvAction::Add(args) => add(runtime, cli, args),
         EnvAction::List => list(runtime, cli),
-        EnvAction::Show { id } => show(runtime, cli, &id),
+        EnvAction::Show { id, show_secrets } => show(runtime, cli, &id, show_secrets),
         EnvAction::Test { id } => test(runtime, cli, &id),
         EnvAction::Remove { .. } => planned("env remove", "删除环境"),
         EnvAction::Default { .. } => planned("env default", "设置默认环境"),
@@ -61,6 +63,7 @@ fn init(runtime: Runtime, cli: &Cli) -> Result<RunOutput, CosmicError> {
 fn add(runtime: Runtime, cli: &Cli, args: EnvAddArgs) -> Result<RunOutput, CosmicError> {
     let setup = Setup::load(runtime, cli, true)?;
     let bundle = setup.bundle()?;
+    let app_secret = resolve_app_secret(&args)?;
     let environment = EnvironmentConfig {
         id: args.id.clone(),
         name: Some(args.name),
@@ -68,7 +71,7 @@ fn add(runtime: Runtime, cli: &Cli, args: EnvAddArgs) -> Result<RunOutput, Cosmi
         sql_api_url: args.sql_api_url,
         user: args.user,
         app_id: args.app_id,
-        app_secret: args.app_secret,
+        app_secret,
         tenantid: Some(args.tenantid),
         account_id: Some(args.account_id),
         lib_dir: args.lib_dir,
@@ -119,18 +122,61 @@ fn list(runtime: Runtime, cli: &Cli) -> Result<RunOutput, CosmicError> {
     Ok(RunOutput::json(json!({ "environments": items })))
 }
 
-fn show(runtime: Runtime, cli: &Cli, id: &str) -> Result<RunOutput, CosmicError> {
+fn show(
+    runtime: Runtime,
+    cli: &Cli,
+    id: &str,
+    show_secrets: bool,
+) -> Result<RunOutput, CosmicError> {
     let setup = Setup::load(runtime, cli, true)?;
     let bundle = setup.bundle()?;
     let environment = find_environment(bundle, id)?;
     let effective = config::effective_environment(bundle, id, &setup.runtime.tool_dir)?;
-    Ok(
-        RunOutput::json(environment.to_json_value()).with_env(&EnvContext {
-            env_id: id.to_string(),
-            effective,
-            workspace: config::resolve_workspace(None, None, bundle, id, false)?,
-        }),
-    )
+    let mut value = environment.to_json_value();
+    if !show_secrets && let Some(object) = value.as_object_mut() {
+        object.remove("appSecret");
+    }
+    Ok(RunOutput::json(value).with_env(&EnvContext {
+        env_id: id.to_string(),
+        effective,
+        workspace: config::resolve_workspace(None, None, bundle, id, false)?,
+    }))
+}
+
+/// 按 `--app-secret-stdin` → `--app-secret` → `COSMIC_APP_SECRET` 解析应用密钥。
+fn resolve_app_secret(args: &EnvAddArgs) -> Result<Option<String>, CosmicError> {
+    if args.app_secret_stdin {
+        let mut buffer = String::new();
+        std::io::stdin().read_to_string(&mut buffer).map_err(|err| {
+            CosmicError::new("INVALID_ARGUMENT", format!("读取标准输入失败：{err}")).with_hint(
+                "通过管道向 --app-secret-stdin 提供应用密钥，例如 Get-Content secret.txt | cosmic env add --app-secret-stdin ...",
+            )
+        })?;
+        return parse_secret_buffer(&buffer).map(Some);
+    }
+    if let Some(secret) = args
+        .app_secret
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        return Ok(Some(secret.to_string()));
+    }
+    Ok(std::env::var("COSMIC_APP_SECRET")
+        .ok()
+        .map(|value| value.trim().to_string())
+        .filter(|value| !value.is_empty()))
+}
+
+fn parse_secret_buffer(buffer: &str) -> Result<String, CosmicError> {
+    let secret = buffer.trim();
+    if secret.is_empty() {
+        return Err(
+            CosmicError::new("INVALID_ARGUMENT", "--app-secret-stdin 未读取到应用密钥")
+                .with_hint("通过管道向 --app-secret-stdin 提供应用密钥。"),
+        );
+    }
+    Ok(secret.to_string())
 }
 
 fn test(runtime: Runtime, cli: &Cli, id: &str) -> Result<RunOutput, CosmicError> {

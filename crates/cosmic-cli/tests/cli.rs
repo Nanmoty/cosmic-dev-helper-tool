@@ -1,4 +1,4 @@
-//! CLI 集成测试：信封、退出码、只读守卫、真实元数据 XML 与 lib 索引。
+//! CLI 集成测试：信封、退出码、只读守卫、元数据样本与 lib 索引。
 
 use std::fs;
 use std::io::Write;
@@ -12,17 +12,17 @@ use tempfile::TempDir;
 
 const VALID_CONFIG: &str = r#"{
   "user": "tester",
-  "appId": "Develop_Tool",
+  "appId": "demo_app",
   "appSecret": "fake-secret",
-  "defaultEnv": "cmhk_uat"
+  "defaultEnv": "demo_uat"
 }"#;
 
 const VALID_ENVIRONMENTS: &str = r#"[
   {
-    "id": "cmhk_uat",
+    "id": "demo_uat",
     "name": "测试环境",
     "domain": "https://example.com/ierp",
-    "tenantid": "cmhk-ierp",
+    "tenantid": "demo-ierp",
     "accountId": "acct"
   }
 ]"#;
@@ -261,7 +261,7 @@ fn env_list_returns_environments() {
     let assert = cosmic(home.path()).args(["env", "list"]).assert().code(0);
     let json = stdout_json(&assert);
     assert_success(&json);
-    assert_eq!(json["data"]["environments"][0]["id"], "cmhk_uat");
+    assert_eq!(json["data"]["environments"][0]["id"], "demo_uat");
     assert_eq!(
         json["data"]["environments"][0]["default"],
         Value::Bool(true)
@@ -280,24 +280,37 @@ fn env_list_hides_environment_level_secret() {
     write_home_config(home.path(), VALID_CONFIG, Some(&environments));
     let assert = cosmic(home.path()).args(["env", "list"]).assert().code(0);
     let json = stdout_json(&assert);
-    assert_eq!(json["data"]["environments"][0]["id"], "cmhk_uat");
+    assert_eq!(json["data"]["environments"][0]["id"], "demo_uat");
     assert!(json["data"]["environments"][0].get("appSecret").is_none());
     assert!(!String::from_utf8_lossy(&assert.get_output().stdout).contains("env-only-secret"));
 }
 
 #[test]
-fn env_show_returns_full_config_and_env_meta() {
+fn env_show_redacts_secret_by_default() {
     let home = TempDir::new().expect("temp");
-    write_home_config(home.path(), VALID_CONFIG, Some(VALID_ENVIRONMENTS));
+    let environments = VALID_ENVIRONMENTS.replace(
+        "\"accountId\": \"acct\"",
+        "\"accountId\": \"acct\", \"appSecret\": \"env-only-secret\"",
+    );
+    write_home_config(home.path(), VALID_CONFIG, Some(&environments));
     let assert = cosmic(home.path())
-        .args(["env", "show", "--id", "cmhk_uat"])
+        .args(["env", "show", "--id", "demo_uat"])
         .assert()
         .code(0);
     let json = stdout_json(&assert);
     assert_success(&json);
-    assert_eq!(json["data"]["id"], "cmhk_uat");
-    assert_eq!(json["data"]["tenantid"], "cmhk-ierp");
-    assert_eq!(json["execution"]["env"], "cmhk_uat");
+    assert_eq!(json["data"]["id"], "demo_uat");
+    assert_eq!(json["data"]["tenantid"], "demo-ierp");
+    assert!(json["data"]["appSecret"].is_null());
+    assert!(!String::from_utf8_lossy(&assert.get_output().stdout).contains("env-only-secret"));
+    assert_eq!(json["execution"]["env"], "demo_uat");
+
+    let assert = cosmic(home.path())
+        .args(["env", "show", "--id", "demo_uat", "--show-secrets"])
+        .assert()
+        .code(0);
+    let json = stdout_json(&assert);
+    assert_eq!(json["data"]["appSecret"], "env-only-secret");
 }
 
 #[test]
@@ -343,6 +356,68 @@ fn env_add_invalid_domain_writes_nothing() {
 }
 
 #[test]
+fn env_add_secret_argument_conflict_is_exit_2() {
+    let home = TempDir::new().expect("temp");
+    write_home_config(home.path(), VALID_CONFIG, None);
+    let assert = cosmic(home.path())
+        .args([
+            "env",
+            "add",
+            "--id",
+            "new_env",
+            "--name",
+            "新环境",
+            "--domain",
+            "https://example.com/ierp",
+            "--account-id",
+            "acct",
+            "--tenantid",
+            "ierp",
+            "--app-secret",
+            "inline-secret",
+            "--app-secret-stdin",
+        ])
+        .assert()
+        .code(2);
+    assert_eq!(
+        stdout_json(&assert)["error"]["code"],
+        Value::String("INVALID_ARGUMENT".into())
+    );
+    assert!(!home.path().join("config/environments.json").exists());
+}
+
+#[test]
+fn env_add_empty_stdin_secret_is_rejected() {
+    let home = TempDir::new().expect("temp");
+    write_home_config(home.path(), VALID_CONFIG, None);
+    let assert = cosmic(home.path())
+        .args([
+            "env",
+            "add",
+            "--id",
+            "new_env",
+            "--name",
+            "新环境",
+            "--domain",
+            "https://example.com/ierp",
+            "--account-id",
+            "acct",
+            "--tenantid",
+            "ierp",
+            "--app-secret-stdin",
+        ])
+        .write_stdin("")
+        .assert()
+        .code(2);
+    let json = stdout_json(&assert);
+    assert_eq!(
+        json["error"]["code"],
+        Value::String("INVALID_ARGUMENT".into())
+    );
+    assert!(!home.path().join("config/environments.json").exists());
+}
+
+#[test]
 fn duplicate_env_ids_are_rejected() {
     let home = TempDir::new().expect("temp");
     let duplicated = r#"[
@@ -373,7 +448,7 @@ fn output_flag_writes_identical_envelope() {
 #[test]
 fn metadata_local_output_writes_identical_envelope() {
     let home = TempDir::new().expect("temp");
-    let path = metadata_file("forms/tsate_api_log.xml");
+    let path = metadata_file("forms/demo_paybill.xml");
     let out_path = home.path().join("metadata.json");
     let assert = cosmic(home.path())
         .args(["metadata", "local", "--file"])
@@ -385,7 +460,7 @@ fn metadata_local_output_writes_identical_envelope() {
     assert_stdout_matches_output(&assert, &out_path);
     let json = stdout_json(&assert);
     assert_success(&json);
-    assert_eq!(json["data"]["docId"], "tsate_api_log");
+    assert_eq!(json["data"]["docId"], "demo_paybill");
 }
 
 #[test]
@@ -417,8 +492,8 @@ fn metadata_remote_commands_require_env() {
     let home = TempDir::new().expect("temp");
     write_home_config(home.path(), VALID_CONFIG, Some(VALID_ENVIRONMENTS));
     for args in [
-        vec!["metadata", "form", "--form", "cas_payapplybill"],
-        vec!["metadata", "entity", "--entity", "1G4PRG/KA6WK"],
+        vec!["metadata", "form", "--form", "demo_paybill"],
+        vec!["metadata", "entity", "--entity", "DEMO-ENTITY-001"],
     ] {
         let assert = cosmic(home.path()).args(args).assert().code(2);
         let json = stdout_json(&assert);
@@ -436,9 +511,9 @@ fn metadata_remote_commands_require_env() {
 }
 
 #[test]
-fn metadata_local_form_real_xml() {
+fn metadata_local_form_fixture() {
     let home = TempDir::new().expect("temp");
-    let path = metadata_file("forms/cas_payapplybill.xml");
+    let path = metadata_file("forms/demo_paybill.xml");
     let assert = cosmic(home.path())
         .args(["metadata", "local", "--file"])
         .arg(&path)
@@ -449,8 +524,8 @@ fn metadata_local_form_real_xml() {
     let data = &json["data"];
     assert_eq!(json["execution"]["command"], "metadata.local");
     assert!(json["execution"]["env"].is_null());
-    assert_eq!(data["docId"], "cas_payapplybill");
-    assert_eq!(data["identity"]["entityId"], "1G4PRG/KA6WK");
+    assert_eq!(data["docId"], "demo_paybill");
+    assert_eq!(data["identity"]["entityId"], "DEMO-ENTITY-001");
     assert_eq!(data["classification"]["role"], "form");
     assert_eq!(data["classification"]["domain"], "bill");
     assert_eq!(data["meta"]["schemaVersion"], "1.0.0");
@@ -465,9 +540,9 @@ fn metadata_local_form_real_xml() {
         .map(|view| view["view"].as_str().expect("view"))
         .collect();
     assert_eq!(views, ["pcForm", "pcList", "mobForm", "mobList"]);
-    assert_eq!(pages[0]["entityId"], "1G4PRG/KA6WK");
+    assert_eq!(pages[0]["entityId"], "DEMO-ENTITY-001");
     // 模板页面的 EntityId 与表单根 EntityId 不同，页面与实体保持分离。
-    assert_eq!(pages[2]["entityId"], "2PKNIG6QGCCI");
+    assert_eq!(pages[2]["entityId"], "DEMO-ENTITY-TPL");
     assert_ne!(pages[2]["entityId"], data["identity"]["entityId"]);
 
     assert_unique(pages.iter().map(|page| page["id"].to_string()));
@@ -482,9 +557,9 @@ fn metadata_local_form_real_xml() {
     let xml = fs::read_to_string(&path).expect("form xml");
     assert_eq!(
         first_tag_text(&xml, "EntityId").as_deref(),
-        Some("1G4PRG/KA6WK")
+        Some("DEMO-ENTITY-001")
     );
-    assert!(xml.contains("<EntityId>2PKNIG6QGCCI</EntityId>"));
+    assert!(xml.contains("<EntityId>DEMO-ENTITY-TPL</EntityId>"));
     for page in pages {
         let key = page["key"].as_str().expect("page key");
         assert!(
@@ -495,9 +570,9 @@ fn metadata_local_form_real_xml() {
 }
 
 #[test]
-fn metadata_local_entity_real_xml() {
+fn metadata_local_entity_fixture() {
     let home = TempDir::new().expect("temp");
-    let path = metadata_file("entities/8b4t_cas_paybill_ext.xml");
+    let path = metadata_file("entities/demo_paybill.xml");
     let assert = cosmic(home.path())
         .args(["metadata", "local", "--file"])
         .arg(&path)
@@ -506,8 +581,8 @@ fn metadata_local_entity_real_xml() {
     let json = stdout_json(&assert);
     assert_success(&json);
     let data = &json["data"];
-    assert_eq!(data["docId"], "2K5IJJLXW2U9");
-    assert_eq!(data["identity"]["entityId"], "2K5IJJLXW2U9");
+    assert_eq!(data["docId"], "DEMO-ENTITY-001");
+    assert_eq!(data["identity"]["entityId"], "DEMO-ENTITY-001");
     assert_eq!(data["classification"]["role"], "entity");
     assert_eq!(data["classification"]["domain"], "bill");
     assert!(data["pages"].as_array().expect("pages").is_empty());
@@ -515,10 +590,10 @@ fn metadata_local_entity_real_xml() {
     let objects = data["businessObjects"].as_array().expect("bos");
     assert_eq!(objects.len(), 1);
     let object = &objects[0];
-    assert_eq!(object["id"], "2K5IJJLXW2U9");
+    assert_eq!(object["id"], "DEMO-ENTITY-001");
     assert_eq!(object["kind"], "BillEntity");
     let entries = object["entries"].as_array().expect("entries");
-    assert_eq!(entries.len(), 8);
+    assert_eq!(entries.len(), 1);
     let fields = object["fields"].as_array().expect("fields");
     assert!(!fields.is_empty());
     let operations = object["operations"].as_array().expect("operations");
@@ -533,7 +608,7 @@ fn metadata_local_entity_real_xml() {
             field_ids.push(field["id"].as_str().expect("field id").to_string());
         }
     }
-    assert_eq!(field_ids.len(), 680);
+    assert_eq!(field_ids.len(), 4);
     assert_unique(field_ids.iter().cloned());
     assert_unique(
         operations
@@ -542,7 +617,7 @@ fn metadata_local_entity_real_xml() {
     );
 
     let xml = fs::read_to_string(&path).expect("entity xml");
-    assert!(xml.contains("<Id>2K5IJJLXW2U9</Id>"));
+    assert!(xml.contains("<Id>DEMO-ENTITY-001</Id>"));
     let first_field_name = fields[0]["name"].as_str().expect("field name");
     assert!(
         xml.contains(first_field_name),
@@ -551,9 +626,9 @@ fn metadata_local_entity_real_xml() {
 }
 
 #[test]
-fn metadata_local_deploy_real_dym() {
+fn metadata_local_deploy_fixture() {
     let home = TempDir::new().expect("temp");
-    let path = metadata_file("loca/8b4t_bei_intelpay_ext.dym");
+    let path = metadata_file("loca/demo_paybill.dym");
     let assert = cosmic(home.path())
         .args(["metadata", "local", "--file"])
         .arg(&path)
@@ -562,7 +637,7 @@ fn metadata_local_deploy_real_dym() {
     let json = stdout_json(&assert);
     assert_success(&json);
     let data = &json["data"];
-    assert_eq!(data["docId"], "8b4t_bei_intelpay_ext");
+    assert_eq!(data["docId"], "demo_paybill");
     assert_eq!(data["classification"]["role"], "deploy");
     assert_eq!(data["meta"]["stats"]["designs"], Value::from(2));
     assert_eq!(data["meta"]["stats"]["forms"], Value::from(1));
@@ -573,7 +648,7 @@ fn metadata_local_deploy_real_dym() {
     assert_eq!(designs[0]["role"], "form");
     assert_eq!(designs[1]["role"], "entity");
     let document = &designs[0]["document"];
-    assert_eq!(document["docId"], "8b4t_bei_intelpay_ext");
+    assert_eq!(document["docId"], "demo_paybill");
     let pages = document["pages"].as_array().expect("pages");
     assert!(!pages.is_empty());
     // 扩展表单的控件可能引用基础表单容器，保留为 orphanControls。
@@ -640,14 +715,14 @@ fn lib_init_reports_partial_success_with_exit_8() {
     let lib_dir = home.path().join("lib");
     fs::create_dir_all(&lib_dir).expect("lib dir");
     let jar = write_zip(&[("com/foo/Bar.class", b"bytes")]);
-    fs::write(lib_dir.join("cas-api-1.0.jar"), jar).expect("good jar");
+    fs::write(lib_dir.join("demo-api-1.0.jar"), jar).expect("good jar");
     fs::write(lib_dir.join("broken.jar"), b"not a zip").expect("broken jar");
     let environments = format!(
         r#"[{{
-          "id": "cmhk_uat",
+          "id": "demo_uat",
           "name": "测试环境",
           "domain": "https://example.com/ierp",
-          "tenantid": "cmhk-ierp",
+          "tenantid": "demo-ierp",
           "accountId": "acct",
           "lib_dir": "{}"
         }}]"#,
@@ -705,10 +780,10 @@ fn lib_find_supports_package_and_jar_filters() {
     .expect("b jar");
     let environments = format!(
         r#"[{{
-          "id": "cmhk_uat",
+          "id": "demo_uat",
           "name": "测试环境",
           "domain": "https://example.com/ierp",
-          "tenantid": "cmhk-ierp",
+          "tenantid": "demo-ierp",
           "accountId": "acct",
           "lib_dir": "{}"
         }}]"#,
@@ -761,10 +836,10 @@ fn lib_sync_preview_reports_jar_list() {
     .expect("a jar");
     let environments = format!(
         r#"[{{
-          "id": "cmhk_uat",
+          "id": "demo_uat",
           "name": "测试环境",
           "domain": "https://example.com/ierp",
-          "tenantid": "cmhk-ierp",
+          "tenantid": "demo-ierp",
           "accountId": "acct",
           "lib_dir": "{}"
         }}]"#,
@@ -843,7 +918,7 @@ fn lib_source_reads_sources_jar() {
     let lib_dir = home.path().join("lib");
     fs::create_dir_all(&lib_dir).expect("lib dir");
     fs::write(
-        lib_dir.join("cas-api-1.0-sources.jar"),
+        lib_dir.join("demo-api-1.0-sources.jar"),
         write_zip(&[(
             "com/foo/Bar.java",
             b"package com.foo;\npublic class Bar {}\n",
@@ -852,10 +927,10 @@ fn lib_source_reads_sources_jar() {
     .expect("sources jar");
     let environments = format!(
         r#"[{{
-          "id": "cmhk_uat",
+          "id": "demo_uat",
           "name": "测试环境",
           "domain": "https://example.com/ierp",
-          "tenantid": "cmhk-ierp",
+          "tenantid": "demo-ierp",
           "accountId": "acct",
           "lib_dir": "{}"
         }}]"#,
@@ -874,7 +949,7 @@ fn lib_source_reads_sources_jar() {
     assert_eq!(data["className"], "com.foo.Bar");
     assert_eq!(data["packageName"], "com.foo");
     assert_eq!(data["sourceInfo"]["sourceType"], "sources_jar");
-    assert_eq!(data["sourceInfo"]["jarName"], "cas-api-1.0-sources.jar");
+    assert_eq!(data["sourceInfo"]["jarName"], "demo-api-1.0-sources.jar");
     assert_eq!(data["sourceInfo"]["cached"], Value::Bool(true));
     assert_eq!(data["sourceInfo"]["truncated"], Value::Bool(false));
     assert!(
@@ -902,7 +977,7 @@ fn lib_source_reads_sources_jar() {
             "--jar-id",
             "x",
             "--jar-name",
-            "cas-api-1.0-sources.jar",
+            "demo-api-1.0-sources.jar",
         ])
         .assert()
         .code(2);

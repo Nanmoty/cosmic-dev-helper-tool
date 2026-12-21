@@ -8,7 +8,7 @@ use super::util::{
     put_str, scalar_props, text,
 };
 
-/// 字段标签到语义类型映射（实测 40 类）。
+/// 字段标签到语义类型映射（按标签分类映射）。
 pub fn data_type(kind: &str) -> &'static str {
     match kind {
         "AccountField" => "account",

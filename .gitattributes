@@ -1,0 +1,12 @@
+# Binary assets
+*.exe binary
+*.jar binary
+*.dll binary
+*.pdb binary
+*.db binary
+
+# Text files use LF except Windows scripting helpers
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf

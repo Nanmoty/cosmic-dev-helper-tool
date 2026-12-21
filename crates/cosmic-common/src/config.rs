@@ -738,7 +738,7 @@ fn resolve_timeout(global: &GlobalConfig) -> Result<u64, CosmicError> {
 
 /// 解析工作区路径。
 ///
-/// 顺序：显式参数 → `COSMIC_WORKSPACE` → 当前环境注册表 → 向上查找 `Merchants/cmssc`。
+/// 顺序：显式参数 → `COSMIC_WORKSPACE` → 当前环境注册表；未命中时返回 `None`。
 /// `required` 为真时，显式路径不存在会报 `WORKSPACE_NOT_FOUND`。
 pub fn resolve_workspace(
     cli_workspace: Option<&Path>,
@@ -768,23 +768,7 @@ pub fn resolve_workspace(
     {
         return Ok(Some(canonical));
     }
-    Ok(find_cmssc_from_cwd())
-}
-
-fn find_cmssc_from_cwd() -> Option<PathBuf> {
-    let mut cursor = fs::canonicalize(env::current_dir().ok()?).ok()?;
-    loop {
-        if cursor.ends_with(Path::new("Merchants").join("cmssc")) {
-            return Some(cursor);
-        }
-        let candidate = cursor.join("Merchants").join("cmssc");
-        if candidate.is_dir() {
-            return canonical_dir(&candidate);
-        }
-        if !cursor.pop() {
-            return None;
-        }
-    }
+    Ok(None)
 }
 
 /// 写回环境配置与（可选）工作区注册表，并在需要时更新默认环境。
@@ -926,8 +910,8 @@ mod tests {
 
     fn sample_global() -> GlobalConfig {
         GlobalConfig {
-            user: Some("13800000000".into()),
-            app_id: Some("Develop_Tool".into()),
+            user: Some("tester".into()),
+            app_id: Some("demo_app".into()),
             app_secret: Some("secret".into()),
             ..Default::default()
         }
@@ -935,10 +919,10 @@ mod tests {
 
     fn sample_env() -> EnvironmentConfig {
         EnvironmentConfig {
-            id: "cmhk_uat".into(),
-            name: Some("招商局UAT".into()),
+            id: "demo_uat".into(),
+            name: Some("示例UAT".into()),
             domain: Some("https://example.com/ierp/".into()),
-            tenantid: Some("cmhk-ierp".into()),
+            tenantid: Some("demo-ierp".into()),
             account_id: Some("acct".into()),
             ..Default::default()
         }
@@ -995,8 +979,8 @@ mod tests {
             warnings: Vec::new(),
         };
         let effective =
-            effective_environment(&bundle, "cmhk_uat", Path::new("C:/tool")).expect("effective");
-        assert_eq!(effective.user, "13800000000");
+            effective_environment(&bundle, "demo_uat", Path::new("C:/tool")).expect("effective");
+        assert_eq!(effective.user, "tester");
         assert_eq!(effective.domain, "https://example.com/ierp");
         assert_eq!(effective.token_expire_seconds, 7200);
         assert_eq!(effective.http_timeout_seconds, 60);
@@ -1009,7 +993,7 @@ mod tests {
         let environments = dir.path().join("environments.json");
         fs::write(
             &config,
-            r#"{"user":"u","appId":"Develop_Tool","appSecret":"s"}"#,
+            r#"{"user":"u","appId":"demo_app","appSecret":"s"}"#,
         )
         .expect("config");
         fs::write(
@@ -1038,7 +1022,7 @@ mod tests {
     fn environment_selection_priority() {
         let workspace = tempfile::tempdir().expect("workspace");
         let mut global = sample_global();
-        global.default_env = Some("cmhk_uat".into());
+        global.default_env = Some("demo_uat".into());
         let mut other = sample_env();
         other.id = "other".into();
         let bundle = ConfigBundle {
@@ -1061,8 +1045,8 @@ mod tests {
             "other"
         );
         assert_eq!(
-            select_environment(&bundle, None, Some("cmhk_uat"), None).expect("env var"),
-            "cmhk_uat"
+            select_environment(&bundle, None, Some("demo_uat"), None).expect("env var"),
+            "demo_uat"
         );
         assert_eq!(
             select_environment(&bundle, None, None, Some(workspace.path())).expect("workspace"),
@@ -1070,7 +1054,7 @@ mod tests {
         );
         assert_eq!(
             select_environment(&bundle, None, None, None).expect("default"),
-            "cmhk_uat"
+            "demo_uat"
         );
         let err = select_environment(&bundle, Some("missing"), None, None).expect_err("unknown");
         assert_eq!(err.code, "ENV_NOT_FOUND");

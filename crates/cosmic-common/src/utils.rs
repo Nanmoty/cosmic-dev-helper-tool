@@ -183,11 +183,11 @@ mod tests {
 
     #[test]
     fn validators_follow_design() {
-        assert!(is_valid_env_id("cmhk_uat"));
+        assert!(is_valid_env_id("demo_uat"));
         assert!(!is_valid_env_id("../evil"));
-        assert!(is_valid_metadata_key("cas_payapplybill"));
-        assert!(!is_valid_metadata_key("1G4PRG/KA6WK"));
-        assert!(is_valid_entity_id("1G4PRG/KA6WK"));
+        assert!(is_valid_metadata_key("demo_paybill"));
+        assert!(!is_valid_metadata_key("DEMO/E1"));
+        assert!(is_valid_entity_id("DEMO/E1"));
         assert!(!is_valid_entity_id("ab"));
         assert!(is_valid_db_route("sys.meta"));
         assert!(!is_valid_db_route("sys meta"));
@@ -210,8 +210,11 @@ mod tests {
 
     #[test]
     fn artifact_stem_matches_sources_variant() {
-        assert_eq!(jar_artifact_stem("cas-api-1.0.jar"), "cas-api-1.0");
-        assert_eq!(jar_artifact_stem("cas-api-1.0-sources.jar"), "cas-api-1.0");
+        assert_eq!(jar_artifact_stem("demo-api-1.0.jar"), "demo-api-1.0");
+        assert_eq!(
+            jar_artifact_stem("demo-api-1.0-sources.jar"),
+            "demo-api-1.0"
+        );
     }
 
     #[test]

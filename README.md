@@ -19,6 +19,7 @@ cargo build --release
 ```
 
 产物：`target/release/cosmic.exe`。也可用 `cargo run -- <args>` 调试。
+发布二进制校验和可使用 Git Bash 的 `sha256sum target/release/cosmic.exe` 生成。
 
 ## 配置
 
@@ -32,18 +33,27 @@ cargo build --release
 | `config/workspaces-registry.json` | 环境 id ↔ 本地项目工作区路径 |
 
 仓库只提交 `config/*.example.json`；实际配置被 `.gitignore` 忽略，请复制示例后填写。
-`appSecret` 允许以明文存放在本地配置中，但**不会**出现在日志与 stdout（`env show` 例外，
-它用于回显配置）。
+`appSecret` 允许以明文存放在本地配置中，但**不会**出现在日志与 stdout；
+`env show` 默认隐藏 `appSecret`，仅显式传入 `--show-secrets` 时才回显。
+新增环境推荐通过标准输入或环境变量提供密钥，避免密钥进入 shell 历史：
+
+```powershell
+Get-Content secret.txt | cosmic env add --app-secret-stdin ...   # 或设置 COSMIC_APP_SECRET
+```
+
+`env add` 应用密钥来源顺序：`--app-secret-stdin` → `--app-secret`（不推荐，仅兼容）→ `COSMIC_APP_SECRET`。
 
 ```powershell
 copy config\config.example.json config\config.json
 copy config\environments.example.json config\environments.json
 copy config\workspaces-registry.example.json config\workspaces-registry.json
-cosmic env test --id cmhk_uat
+cosmic env test --id demo_uat
 ```
 
 环境选择优先级：`--env` → `COSMIC_ENV` → 工作区（`--workspace`/`COSMIC_WORKSPACE`）
 注册表反查 → `defaultEnv` → 唯一环境；多个候选且未显式指定时报错，不静默选择。
+工作区路径解析顺序：`--workspace` → `COSMIC_WORKSPACE` → 当前环境的注册表条目；
+未命中时返回 `None`，不再从当前目录向上扫描固定目录名。
 
 ## 命令
 
@@ -92,8 +102,14 @@ cosmic lib init|sync|find|source
 ```powershell
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
-cargo test
+cargo test --workspace --all-targets
 ```
 
-真实环境冒烟测试不在默认测试内，需自行准备 `cmhk_uat` 配置后运行
-`cosmic env test --id cmhk_uat`。
+测试使用 `metadata/` 下的合成 fixtures，不依赖真实环境或客户元数据。
+真实环境冒烟测试不在默认测试内，需自行准备 `demo_uat` 配置后运行
+`cosmic env test --id demo_uat`。CI 配置见 `.github/workflows/ci.yml`。
+
+## 许可证与第三方组件
+
+- 本项目采用 [MIT License](LICENSE)。
+- 内嵌 CFR 0.152 反编译器的许可与声明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
