@@ -1,26 +1,14 @@
 [
   {
     "id": "demo_uat",
-    "name": "示例UAT",
-    "domain": "https://cosmic-uat.example.com/ierp",
-    "sql_api_url": "/kapi/v2/demo/demo_devportal_ext/AI-Tool",
+    "name": "示例环境-myfu1e",
+    "domain": "https://myfu1e.example.com/ierp",
+    "sql_api_url": "/kapi/v2/wycl2u/d1x44h_ext/AI-Tool",
     "user": "<登录用户>",
     "appId": "demo_app",
     "appSecret": "<应用密钥>",
     "tenantid": "demo-ierp",
     "accountId": "<accountId>",
-    "lib_dir": "D:/Kingdee/Projects/demo/mservice-cosmic/lib"
-  },
-  {
-    "id": "local_barcode",
-    "name": "本地条码环境",
-    "domain": "http://127.0.0.1:8081/ierp",
-    "sql_api_url": "/kapi/v2/demo/demo_devportal/AI-Tool",
-    "user": "",
-    "appId": "",
-    "appSecret": null,
-    "tenantid": "ierp",
-    "accountId": "<accountId>",
-    "lib_dir": "D:/Kingdee/Projects/demo/mservice-cosmic/lib"
+    "lib_dir": "D:/Workspaces/wycl2u/mservice-cosmic/lib"
   }
 ]
